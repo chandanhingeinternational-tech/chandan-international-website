@@ -219,8 +219,61 @@ section{padding:55px 6%}
 <p>© 2026 Chandan International. All Rights Reserved.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+
 <script>
-document.getElementById("enquiryForm").addEventListener("submit",function(e){
+ 
+emailjs.init({
+  publicKey: "giNx0OyJ_XOHVWP5v"
+});
+ 
+
+document.getElementById("enquiryForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const country = document.getElementById("country").value;
+    const type = document.getElementById("type").value;
+    const product = document.getElementById("product").value;
+    const message = document.getElementById("message").value;
+
+    const subject = "Business Inquiry - Chandan International";
+
+    const body =
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nCountry: " + country +
+        "\nInquiry Type: " + type +
+        "\nProduct: " + product +
+        "\nMessage: " + message;
+
+    const whatsappURL =
+        "https://wa.me/919764409105?text=" +
+        encodeURIComponent(subject + "\n\n" + body);
+
+    window.open(whatsappURL, "_blank");
+
+    try {
+        await emailjs.send(
+            "service_2yuwvuo",
+            "template_m0cr1dk",
+            {
+                name: name,
+                email: email,
+                message: body
+            }
+        );
+
+        alert("Inquiry sent successfully!");
+
+    } catch (error) {
+        alert("Email could not be sent. Please try WhatsApp.");
+        console.error(error);
+    }
+});
+
 e.preventDefault();
 const email="chandanhinge.international@gmail.com";
 const subject=encodeURIComponent("Business Enquiry - Chandan International");
