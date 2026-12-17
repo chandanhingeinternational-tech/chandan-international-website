@@ -4,72 +4,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fashion & Accessories | Chandan International</title>
+<title>Indian Bindi & Jewellery | Chandan International</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#26334a}
-header{background:#101c3b;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:bold}
-.logo span{color:#e9ad52}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{background:linear-gradient(120deg,#101c3b,#68466d);color:white;padding:75px 8%;text-align:center}
-.hero h1{font-size:38px}
-.hero p{line-height:1.8;max-width:700px;margin:20px auto}
-section{padding:45px 7%;text-align:center}
-h2{color:#172b50}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:30px}
-.card{background:white;padding:28px 20px;border-radius:12px;box-shadow:0 4px 15px #0001}
-.card h3{color:#1b365e}
-.card p{color:#68748a;line-height:1.7;font-size:14px}
-.btn{display:inline-block;background:#dba34c;color:#101c3b;padding:13px 25px;border-radius:5px;text-decoration:none;font-weight:bold;margin-top:15px}
-footer{background:#101c3b;color:white;text-align:center;padding:25px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fffaf6;color:#292331;line-height:1.6}
+header{background:#17152e;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:bold;color:#f3bd76}
+nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
+.hero{padding:75px 8%;background:linear-gradient(120deg,#321c45,#713b60,#a75c62);color:white}
+.hero small{color:#ffd69d;letter-spacing:2px;font-weight:bold}
+.hero h1{font-size:42px;line-height:1.2;margin:15px 0}
+.hero p{max-width:650px;color:#f5e8ed}
+.btn{display:inline-block;background:#e6ae69;color:#25172d;padding:12px 23px;border-radius:5px;text-decoration:none;font-weight:bold;margin-top:22px}
+section{padding:55px 8%}
+.heading{text-align:center;margin-bottom:32px}
+.heading h2{font-size:30px;color:#542d50}
+.heading p{color:#716873;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:white;border-radius:12px;padding:25px 20px;box-shadow:0 4px 18px #4d304015;border:1px solid #f0e3df}
+.art{height:115px;border-radius:9px;background:linear-gradient(135deg,#f7d6d5,#f4e6c8);display:flex;align-items:center;justify-content:center;font-size:55px;margin-bottom:17px}
+.card h3{color:#623b5c;margin-bottom:8px}
+.card p{font-size:14px;color:#706775}
+.tag{display:inline-block;background:#f8e9e8;color:#813f62;padding:5px 10px;border-radius:20px;font-size:12px;margin-bottom:10px}
+.jewellery{background:#f6eff4}
+.info{background:#30213b;color:white;text-align:center}
+.info h2{color:#f3c58d;margin-bottom:12px}
+.info p{max-width:700px;margin:auto;color:#eee0e9}
+footer{background:#17152e;color:#ddd;text-align:center;padding:22px;font-size:13px}
+footer a{color:#f3bd76;text-decoration:none}
+@media(max-width:600px){
+.hero h1{font-size:32px}
+header{justify-content:center}
+nav{text-align:center}
+nav a{display:inline-block;margin:5px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">CHANDAN <span>INTERNATIONAL</span></div>
+<div class="logo">CHANDAN INTERNATIONAL</div>
 <nav>
 <a href="index.html">Home</a>
-<a href="index.html">Products</a>
-<a href="import-services.html">Services</a>
-<a href="business-enquiries.html">Contact</a>
+<a href="#bindi">Bindi</a>
+<a href="#jewellery">Jewellery</a>
+<a href="#inquiry">Contact</a>
 </nav>
 </header>
+
 <div class="hero">
-<h1>Fashion & Accessories</h1>
-<p>Discover fashion and accessory sourcing opportunities from India. We welcome enquiries from international buyers looking for Indian suppliers.</p>
-<a class="btn" href="business-enquiries.html">Request a Quote</a>
+<small>INDIAN TRADITION • GLOBAL TRADE</small>
+<h1>Indian Bindi &<br>Traditional Jewellery</h1>
+<p>Connecting India's traditional beauty products with international markets. Explore our bindi collections, artificial jewellery and customised product sourcing opportunities.</p>
+<a class="btn" href="#bindi">Explore Bindi Collection</a>
 </div>
-<section>
-<h2>Fashion & Accessories Categories</h2>
-<p>Explore potential sourcing categories from India.</p>
+
+<section id="bindi">
+<div class="heading">
+<span class="tag">OUR MAIN PRODUCT CATEGORY</span>
+<h2>Indian Bindi Collection</h2>
+<p>Traditional and designer bindi sourcing opportunities from India.</p>
+</div>
 <div class="grid">
 <div class="card">
-<h3>Artificial Jewellery</h3>
-<p>Enquire about necklaces, earrings, pendants and other fashion jewellery.</p>
+<div class="art">🔴</div>
+<h3>Plain Bindi</h3>
+<p>Everyday traditional bindi styles in different shapes, colours and sizes.</p>
 </div>
 <div class="card">
-<h3>Fashion Accessories</h3>
-<p>Explore accessories and fashion-related products for international markets.</p>
+<div class="art">💎</div>
+<h3>Designer Bindi</h3>
+<p>Decorative bindi designs for fashion, celebrations and special occasions.</p>
 </div>
 <div class="card">
-<h3>Traditional Accessories</h3>
-<p>Discover traditional Indian fashion accessories and decorative products.</p>
+<div class="art">✨</div>
+<h3>Velvet Bindi</h3>
+<p>Traditional velvet-finish bindi designs in attractive colours.</p>
 </div>
 <div class="card">
-<h3>Beauty Accessories</h3>
-<p>Share your requirements for beauty and personal styling accessories.</p>
+<div class="art">👰</div>
+<h3>Bridal Stone Bindi</h3>
+<p>Embellished bindi styles for bridal wear, weddings and festive occasions.</p>
+</div>
+<div class="card">
+<div class="art">🌸</div>
+<h3>Fancy Bindi</h3>
+<p>Decorative and fashionable bindi varieties for different customer preferences.</p>
+</div>
+<div class="card">
+<div class="art">🌙</div>
+<h3>Chandrakor Bindi</h3>
+<p>Traditional crescent-shaped Maharashtrian bindi designs.</p>
 </div>
 </div>
 </section>
-<section>
-<h2>Looking for Indian Fashion Suppliers?</h2>
-<p>Send us your product requirements, quantity and destination country.</p>
-<a class="btn" href="business-enquiries.html">Send Business Enquiry</a>
+
+<section id="jewellery" class="jewellery">
+<div class="heading">
+<span class="tag">SECONDARY PRODUCT CATEGORY</span>
+<h2>Artificial Jewellery</h2>
+<p>Indian traditional and fashion jewellery sourcing for international buyers.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="art">📿</div>
+<h3>Necklace Sets</h3>
+<p>Traditional and fashion necklace collections.</p>
+</div>
+<div class="card">
+<div class="art">💎</div>
+<h3>Earrings</h3>
+<p>Fashion, ethnic and traditional earring styles.</p>
+</div>
+<div class="card">
+<div class="art">✨</div>
+<h3>Pendants</h3>
+<p>Decorative pendants and jewellery accessories.</p>
+</div>
+<div class="card">
+<div class="art">👑</div>
+<h3>Bridal Jewellery</h3>
+<p>Traditional jewellery sourcing for wedding collections.</p>
+</div>
+</div>
 </section>
+
+<section class="info">
+<h2>Wholesale & International Sourcing</h2>
+<p>Chandan International aims to connect international buyers with Indian manufacturers and suppliers. Product selection, specifications, pricing and order quantities can be discussed according to buyer requirements.</p>
+<a class="btn" href="#inquiry">Send an Inquiry</a>
+</section>
+
+<section id="inquiry">
+<div class="heading">
+<h2>Business Enquiries</h2>
+<p>Interested in Indian Bindi or Artificial Jewellery?</p>
+<p>Contact Chandan International for product sourcing and wholesale enquiries.</p>
+<a class="btn" href="index.html">Back to Home</a>
+</div>
+</section>
+
 <footer>
-<p>© 2026 Chandan International. All Rights Reserved.</p>
-<p>India | Global Import & Export Business</p>
+<p>© 2026 Chandan International | Import & Export Business</p>
+<p>India • Connecting with Global Markets</p>
 </footer>
+
 </body>
 </html>
