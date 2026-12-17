@@ -232,7 +232,7 @@ const body=encodeURIComponent(
 "\nProduct: "+document.getElementById("product").value+
 "\nMessage: "+document.getElementById("message").value
 );
-window.location.href="mailto:"+email+"?subject="+subject+"&body="+body;
+window.location.href = "https://wa.me/919764409105?text=" + encodeURIComponent(subject + "\n\n" + body);
 });
 </script>
 
