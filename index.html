@@ -206,7 +206,32 @@ document.getElementById("productCards").innerHTML =
 <div class="card"><div class="symbol">💼</div><h3>Business Enquiries</h3><p>Building long-term relationships with buyers, sellers and business partners.</p></div>
 </div>
 </section>
+<script>
+const serviceLinks = [
+  ["Export Services", "export-services.html"],
+  ["Import Services", "import-services.html"],
+  ["Global Sourcing", "global-sourcing.html"],
+  ["Trade Coordination", "trade-coordination.html"],
+  ["Logistics Coordination", "logistic-coordination.html"],
+  ["Business Enquiries", "business-inquiry.html"]
+];
 
+document.querySelectorAll("#services .card").forEach(card => {
+  const title = card.querySelector("h3");
+  if (!title) return;
+
+  const service = serviceLinks.find(item =>
+    item[0].toLowerCase() === title.textContent.trim().toLowerCase()
+  );
+
+  if (service) {
+    card.style.cursor = "pointer";
+    card.addEventListener("click", () => {
+      window.location.href = service[1];
+    });
+  }
+});
+</script>
 <section class="markets" id="markets">
 <div class="section-title">
 <h2>Our Global Markets</h2>
