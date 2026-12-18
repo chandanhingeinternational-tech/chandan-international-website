@@ -278,19 +278,7 @@ document.getElementById("enquiryForm").addEventListener("submit", async function
     }
 });
 
-e.preventDefault();
-const email="chandanhinge.international@gmail.com";
-const subject=encodeURIComponent("Business Enquiry - Chandan International");
-const body=encodeURIComponent(
-"Name: "+document.getElementById("name").value+
-"\nEmail: "+document.getElementById("email").value+
-"\nCountry: "+document.getElementById("country").value+
-"\nEnquiry Type: "+document.getElementById("type").value+
-"\nProduct: "+document.getElementById("product").value+
-"\nMessage: "+document.getElementById("message").value
-);
-window.location.href = "https://wa.me/919764409105?text=" + encodeURIComponent(subject + "\n\n" + body);
-});
+
 </script>
 
 </body>
