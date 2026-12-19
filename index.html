@@ -4,120 +4,202 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Chandan International - Import and Export, Global Trade and International Sourcing from India.">
-<title>Chandan International | Import & Export</title>
+<title>Chandan International | Import Export Global Trade</title>
+<meta name="description" content="Chandan International - Indian Bindi, Traditional Tikli and Jewellery Exporter. Connecting India with Global Markets.">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;color:#243247;background:#fff;line-height:1.7}
-:root{--navy:#102b46;--gold:#c99a45;--light:#f4f7fa}
-header{background:var(--navy);color:white;padding:15px 7%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;position:sticky;top:0;z-index:10}
-.logo{font-size:23px;font-weight:bold;color:#fff}
-.logo span{color:var(--gold)}
-nav{display:flex;flex-wrap:wrap;gap:15px}
-nav a{color:white;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--gold)}
-.hero{min-height:570px;padding:100px 8%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(8,30,52,.94),rgba(8,30,52,.55)),url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=85') center/cover}
-.hero-content{max-width:720px}
-.hero h1{font-size:48px;line-height:1.2;margin-bottom:20px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:#17233d;background:#fff}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+
+:root{
+--navy:#061638;
+--blue:#073d91;
+--gold:#f9bd16;
+--white:#fff;
+}
+
+header{
+background:var(--navy);
+color:white;
+border-bottom:3px solid var(--gold);
+position:sticky;top:0;z-index:1000;
+}
+.navbar{
+max-width:1400px;margin:auto;padding:12px 3%;
+display:flex;align-items:center;justify-content:space-between;
+gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:90px;height:70px;object-fit:contain}
+.brand-text{font-weight:bold;font-size:21px;line-height:1.2}
+.brand-text span{display:block;color:var(--gold);font-size:13px}
+nav{display:flex;align-items:center;gap:25px}
+nav>a,.dropbtn{
+color:white;font-weight:bold;font-size:15px;
+background:none;border:0;cursor:pointer;padding:12px 0;
+}
+nav>a:hover,.dropbtn:hover{color:var(--gold)}
+nav .active{color:var(--gold);border-bottom:3px solid var(--gold)}
+.dropdown{position:relative}
+.dropdown-content{
+display:none;position:absolute;top:100%;left:0;
+min-width:225px;background:white;color:#15213a;
+box-shadow:0 8px 25px #0003;border-radius:7px;
+overflow:hidden;
+}
+.dropdown-content a{
+display:block;padding:12px 15px;border-bottom:1px solid #eee;
+font-size:14px;
+}
+.dropdown-content a:hover{background:#fff2c7;color:#063b89}
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content{display:block}
+.wa-top{
+background:#ffc400;color:#111;padding:13px 19px;
+border-radius:10px;font-weight:bold;white-space:nowrap;
+}
+.menu-toggle{
+display:none;background:none;color:white;border:0;
+font-size:27px;cursor:pointer;
+}
+
+/* HERO */
+.hero{
+min-height:650px;
+background:
+linear-gradient(110deg,rgba(0,20,65,.83),rgba(0,40,110,.35)),
+linear-gradient(180deg,#0751b0,#126bc1 55%,#f4a74d);
+position:relative;overflow:hidden;
+display:flex;align-items:center;justify-content:center;
+text-align:center;color:white;padding:55px 20px;
+}
+.hero:before{
+content:"";position:absolute;inset:0;
+background:
+radial-gradient(ellipse at 50% 80%,#ffbd4b88,transparent 38%),
+linear-gradient(135deg,transparent 35%,#ffffff12 36%,transparent 60%);
+}
+.hero-content{position:relative;z-index:2;width:100%;max-width:1100px}
+.hero-logo{
+width:150px;height:115px;object-fit:contain;
+margin-bottom:10px;
+}
+.hero h1{
+font-size:clamp(38px,7vw,75px);
+font-weight:900;line-height:1.05;
+text-shadow:2px 4px 12px #001333;
+}
 .hero h1 span{color:var(--gold)}
-.hero p{font-size:18px;margin-bottom:28px}
-.btn{display:inline-block;background:var(--gold);color:#102b46;padding:13px 25px;text-decoration:none;font-weight:bold;border-radius:4px;margin:5px}
-.btn.outline{background:transparent;border:1px solid white;color:white}
-section{padding:75px 8%}
-.section-title{text-align:center;margin-bottom:40px}
-.section-title h2{font-size:32px;color:var(--navy)}
-.section-title p{color:#718096}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.about img{width:100%;border-radius:8px}
-.about h2{font-size:32px;color:var(--navy);margin-bottom:15px}
-.light{background:var(--light)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.card{background:white;padding:28px;border-radius:8px;box-shadow:0 4px 18px #102b4610;border-bottom:3px solid var(--gold)}
-.card .symbol{font-size:32px;margin-bottom:12px}
-.card h3{color:var(--navy);margin-bottom:10px}
-.card p{color:#64748b;font-size:14px}
-.markets{background:var(--navy);color:white;text-align:center}
-.markets h2{color:white}
-.market-list{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin-top:25px}
-.market-list span{border:1px solid #ffffff55;padding:12px 22px;border-radius:4px}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:25px;text-align:center}
-.why div{padding:20px}
-.why strong{display:block;color:var(--gold);font-size:30px}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.contact-info{background:var(--navy);color:white;padding:35px;border-radius:8px}
-.contact-info h3{color:var(--gold);margin-bottom:15px}
-form{display:grid;gap:13px}
-input,textarea,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:4px;font-size:15px}
-textarea{min-height:120px}
-button{background:var(--navy);color:white;padding:14px;border:0;border-radius:4px;font-size:16px;cursor:pointer}
-button:hover{background:var(--gold);color:var(--navy)}
-footer{background:#091d30;color:#cbd5e1;padding:40px 8%;text-align:center}
-footer h2{color:white;margin-bottom:10px}
-footer a{color:var(--gold);text-decoration:none}
-@media(max-width:750px){
-header{justify-content:center}
-nav{justify-content:center}
-.hero{padding:75px 7%;min-height:500px}
-.hero h1{font-size:35px}
-.about,.contact{grid-template-columns:1fr}
-section{padding:55px 6%}
+.tagline{
+font-size:clamp(17px,3vw,25px);
+font-weight:bold;letter-spacing:2px;margin:18px 0 30px;
 }
- .whatsapp-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: #25D366;
-    color: #ffffff;
-    padding: 15px 28px;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid #25D366;
-    transition: 0.3s;
+.hero-description{font-size:18px;line-height:1.7;margin-bottom:25px}
+.search-box{
+background:white;max-width:950px;margin:25px auto;
+padding:8px;border-radius:50px;
+display:flex;align-items:center;gap:8px;
+box-shadow:0 8px 25px #0004;
 }
+.search-box input{
+flex:1;min-width:0;border:0;outline:0;
+padding:15px 18px;color:#222;font-size:16px;
+border-radius:40px;
+}
+.search-box button{
+background:var(--gold);border:0;border-radius:40px;
+padding:16px 30px;font-weight:bold;cursor:pointer;
+}
+.search-box button:hover{background:#e9a900}
+.search-message{min-height:24px;font-weight:bold;color:#fff}
+.hero-buttons{
+display:flex;justify-content:center;flex-wrap:wrap;
+gap:15px;margin-top:20px;
+}
+.hero-buttons a{
+padding:15px 25px;border-radius:8px;
+background:var(--gold);color:#111;font-weight:bold;
+}
+.hero-buttons a.secondary{background:white;color:var(--navy)}
 
-.whatsapp-btn:hover {
-    background:#25D366;
-    color: #ffffff;
+/* SECTIONS */
+section.content-section{padding:65px 5%;text-align:center}
+.section-title{font-size:32px;color:var(--navy);margin-bottom:15px}
+.section-subtitle{color:#647087;margin-bottom:35px}
+.cards{
+max-width:1200px;margin:auto;
+display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
 }
-.btn.whatsapp-btn {
-    background-color: #25D366 !important;
-    color: #ffffff !important;
-    border-color: #25D366 !important;
-} 
- .product-link {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
+.card{
+padding:27px 20px;background:white;
+border:1px solid #e4e9f1;border-radius:12px;
+box-shadow:0 5px 20px #071c3b12;
+transition:.25s;
 }
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px #071c3b20}
+.card .symbol{font-size:38px;margin-bottom:12px}
+.card h3{color:var(--navy);margin-bottom:12px}
+.card p{color:#647087;line-height:1.6;margin-bottom:15px}
+.card a{color:#0752a5;font-weight:bold}
 
-.product-link .card {
-  height: 100%;
-  cursor: pointer;
-  transition: transform 0.2s ease;
+.about-section{background:#f3f6fb}
+.about-inner{
+max-width:1050px;margin:auto;line-height:1.8;
 }
+.about-inner p{color:#526078;font-size:16px;margin:15px 0}
+.contact-section{background:#071a3c;color:white}
+.contact-section .section-title{color:white}
+.contact-section p{line-height:1.9}
+.contact-links{
+display:flex;justify-content:center;flex-wrap:wrap;
+gap:15px;margin-top:25px;
+}
+.contact-links a{
+background:var(--gold);color:#111;
+padding:14px 23px;border-radius:8px;font-weight:bold;
+}
+.whatsapp-float{
+position:fixed;bottom:22px;right:20px;z-index:900;
+background:#16a34a;color:white;padding:15px 20px;
+border-radius:9px;font-weight:bold;
+box-shadow:0 5px 15px #0004;
+}
+footer{background:#03102b;color:white;text-align:center;padding:25px 15px}
+footer p{margin:7px}
 
-.product-link:hover .card {
-  transform: translateY(-6px);
+/* MOBILE */
+@media(max-width:900px){
+.navbar{flex-wrap:wrap}
+.menu-toggle{display:block}
+nav{
+display:none;width:100%;flex-direction:column;
+align-items:stretch;gap:0;padding:10px 0;
 }
-/* Welcome heading size */
-.hero-content > p:first-child {
-    font-size: 22px;
-    font-weight: 700;
+nav.show{display:flex}
+nav>a,.dropbtn{display:block;text-align:left;padding:13px}
+.dropdown-content{
+position:static;box-shadow:none;
+background:#10264c;color:white;
+display:none;
 }
-
-/* Equal size buttons */
-.btn {
-    min-width: 150px;
-    min-height: 48px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
+.dropdown-content a{color:white;border-color:#29416a}
+.dropdown.open .dropdown-content{display:block}
+.wa-top{display:none}
+.cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+.brand img{width:65px;height:55px}
+.brand-text{font-size:16px}
+.hero{min-height:570px}
+.hero-logo{width:110px;height:85px}
+.search-box{border-radius:15px;flex-wrap:wrap}
+.search-box input{width:100%;flex:auto}
+.search-box button{width:100%}
+.cards{grid-template-columns:1fr}
+.section-title{font-size:26px}
 }
 </style>
 </head>
@@ -125,272 +207,220 @@ section{padding:55px 6%}
 <body>
 
 <header>
-<div class="logo">
-  CHANDAN <span>INTERNATIONAL</span>
-  <small>IMPORT • EXPORT • GLOBAL TRADE</small>
+<div class="navbar">
+<a href="index.html" class="brand">
+<img src="9cb481ad-7c51-44a9-8a1a-5f554490ac73.jpg" alt="Chandan International Logo">
+<div class="brand-text">
+CHANDAN INTERNATIONAL
+<span>IMPORT • EXPORT • GLOBAL TRADE</span>
 </div>
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About Us</a>
-<a href="#products">Products</a>
-<a href="#services">Services</a>
-<a href="#markets">Markets</a>
-<a href="#quality">Quality</a>
+</a>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+<nav id="mainNav">
+<a class="active" href="index.html">Home</a>
+<a href="#about">About</a>
+
+<div class="dropdown">
+<button class="dropbtn" type="button">Products ▾</button>
+<div class="dropdown-content">
+<a href="sticker-bindi.html">Sticker Bindi</a>
+<a href="plain-bindi.html">Plain Bindi</a>
+<a href="velvet-bindi.html">Velvet Bindi</a>
+<a href="fancy-bindi.html">Fancy Bindi</a>
+<a href="bridal-stone-bindi.html">Bridal Stone Bindi</a>
+<a href="chandra-kor-tikli.html">ChandraKaur Tikli</a>
+<a href="multicolor-bindi.html">Multicolor Bindi</a>
+<a href="traditional-tikli.html">Traditional Tikli</a>
+<a href="earrings.html">Earrings</a>
+<a href="necklace.html">Necklace</a>
+<a href="pendants.html">Pendants</a>
+</div>
+</div>
+
+<div class="dropdown">
+<button class="dropbtn" type="button">Services ▾</button>
+<div class="dropdown-content">
+<a href="import-services.html">Import Services</a>
+<a href="export-services.html">Export Services</a>
+<a href="global-sourcing.html">Global Sourcing</a>
+<a href="logistic-coordination.html">Logistic Coordination</a>
+<a href="trade-coordination.html">Trade Coordination</a>
+</div>
+</div>
+
+<a href="business-enquiries.html">Inquiry</a>
 <a href="#contact">Contact</a>
 </nav>
+
+<a class="wa-top" href="https://wa.me/919764409105" target="_blank">🟢 WhatsApp Us</a>
+</div>
 </header>
 
-<div class="hero" id="home">
+<main>
+<section class="hero">
 <div class="hero-content">
-<p>WELCOME TO CHANDAN INTERNATIONAL</p>
-<h1>Your Trusted Partner in <span>Global Trade</span></h1>
-<p>Connecting India with the world through international import, export and sourcing opportunities.</p>
-<a href="#products" class="btn">Explore Products</a>
-<a href="#contact" class="btn outline">Contact Us</a>
- 
-<a href="https://wa.me/919764409105" class="btn whatsapp-btn" target="_blank">
-  <svg width="25" height="25" viewBox="0 0 24 24" fill="white" aria-hidden="true">
-    <path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 23.5 11.5c0-3-1.1-5.8-3-8zM12 21a9.5 9.5 0 0 1-4.8-1.3l-.4-.2-3.5.9.9-3.4-.2-.4A9.5 9.5 0 1 1 12 21zm5.2-7.1c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a7.8 7.8 0 0 1-2.3-1.4 8.6 8.6 0 0 1-1.6-2c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.2c-.3-.6-.6-.5-.8-.5h-.7c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a13 13 0 0 0 5 4.4c.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4z"/>
-  </svg>
-  WhatsApp Inquiry <span>→</span>
+
+<img class="hero-logo"
+src="9cb481ad-7c51-44a9-8a1a-5f554490ac73.jpg"
+alt="Chandan International Logo">
+
+<h1>CHANDAN <span>INTERNATIONAL</span></h1>
+
+<div class="tagline">IMPORT • EXPORT • GLOBAL TRADE</div>
+
+<p class="hero-description">
+Connecting India with Global Markets<br>
+Your Trusted Partner in International Trade
+</p>
+
+<div class="search-box">
+<input id="productSearch" type="search"
+placeholder="Search Products... (e.g. Bindi, Necklace, Pendant, Earrings)">
+<button type="button" id="searchButton">🔍 Search</button>
+</div>
+<p class="search-message" id="searchMessage" aria-live="polite"></p>
+
+<div class="hero-buttons">
+<a href="#products">Explore Products</a>
+<a href="business-enquiries.html" class="secondary">Business Inquiry</a>
+<a href="mailto:chandanhinge.international@gmail.com" class="secondary">Email Inquiry</a>
+</div>
+
+</div>
+</section>
+
+<section class="content-section" id="products">
+<h2 class="section-title">Our Products</h2>
+<p class="section-subtitle">Explore our traditional Indian products and jewellery collections.</p>
+
+<div class="cards">
+<div class="card"><div class="symbol">🔴</div><h3>Bindi Collection</h3><p>Traditional, plain, fancy and designer bindis.</p><a href="sticker-bindi.html">Explore Bindi →</a></div>
+<div class="card"><div class="symbol">💎</div><h3>Bridal Stone Bindi</h3><p>Beautiful bridal and decorative stone bindi designs.</p><a href="bridal-stone-bindi.html">Explore Collection →</a></div>
+<div class="card"><div class="symbol">🌙</div><h3>Traditional Tikli</h3><p>Traditional Indian tikli and ChandraKaur collections.</p><a href="chandra-kor-tikli.html">Explore Tikli →</a></div>
+<div class="card"><div class="symbol">✨</div><h3>Earrings</h3><p>Traditional and fashionable earrings.</p><a href="earrings.html">Explore Earrings →</a></div>
+<div class="card"><div class="symbol">📿</div><h3>Necklaces</h3><p>Indian traditional necklace collections.</p><a href="necklace.html">Explore Necklaces →</a></div>
+<div class="card"><div class="symbol">💠</div><h3>Pendants</h3><p>Decorative pendants and jewellery.</p><a href="pendants.html">Explore Pendants →</a></div>
+</div>
+</section>
+
+<section class="content-section about-section" id="about">
+<div class="about-inner">
+<h2 class="section-title">About Chandan International</h2>
+<p>
+Chandan International is an India-based Import and Export business
+focused on connecting Indian products with international buyers.
+</p>
+<p>
+Our primary product categories include traditional Indian Bindis,
+Tikli and Fashion Jewellery. We aim to build reliable business
+relationships with buyers, suppliers and trading partners worldwide.
+</p>
+<a href="business-enquiries.html" style="color:#0752a5;font-weight:bold">
+Contact Us for Business Inquiry →
 </a>
-<a href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international@gmail.com" class="btn" target="_blank">Email Inquiry</a>
-
-</div>
-</div>
-
-<section id="about">
-<div class="about">
-<div>
-<h2>About Chandan International</h2>
-<p>Chandan International is an India-based import and export business focused on connecting buyers and suppliers across international markets.</p>
-<p>Our aim is to build reliable business relationships, understand customer requirements and facilitate international trade opportunities.</p>
-<p>We believe in transparent communication, professional service and long-term business partnerships.</p>
-<a href="#contact" class="btn">Connect With Us</a>
-</div>
-<img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="International logistics and warehouse">
 </div>
 </section>
 
-
-<section class="light" id="products">
-  <div class="section-title">
-    <h2>Our Products</h2>
-    <p>Explore our traditional Indian products</p>
-  </div>
-
-  <div class="cards" id="productCards"></div>
-</section>
-
-<script>
-const products = [
-  ["Sticker Bindi", "sticker-bindi.html", "🔴"],
-  ["Plain Bindi", "plain-bindi.html", "🔴"],
-  ["Velvet Bindi", "velvet-bindi.html", "🌺"],
-  ["Fancy Bindi", "fancy-bindi.html", "✨"],
-  ["Bridal Stone Bindi", "bridal-stone-bindi.html", "💎"],
-  ["ChandraKaur Tikli", "chandra-kor-tikli.html", "🌙"],
-  ["Multicolor Bindi", "multicolor-bindi.html", "🌈"],
-  ["Traditional Tikli", "traditional-tikli.html", "🌸"],
-  ["Earrings", "earrings.html", "💍"],
-  ["Necklaces", "necklaces.html", "📿"],
-  ["Pendants", "pendants.html", "💠"]
-];
-
-document.getElementById("productCards").innerHTML =
-  products.map(([name, page, symbol]) => `
-    <a href="${page}" class="product-link">
-      <div class="card">
-        <div class="symbol">${symbol}</div>
-        <h3>${name}</h3>
-        <p>Explore our ${name} collection</p>
-      </div>
-    </a>
-  `).join("");
-</script>
-
-
-<section id="services">
-<div class="section-title">
-<h2>Our Services</h2>
-<p>International trade solutions</p>
-</div>
+<section class="content-section">
+<h2 class="section-title">Our Services</h2>
+<p class="section-subtitle">Supporting international trade and business connections.</p>
 <div class="cards">
-<div class="card"><div class="symbol">🚢</div><h3>Export Services</h3><p>Export enquiries, supplier coordination and product sourcing from India.</p></div>
-<div class="card"><div class="symbol">🌐</div><h3>Import Services</h3><p>Support for exploring international products and supplier opportunities.</p></div>
-<div class="card"><div class="symbol">🤝</div><h3>Global Sourcing</h3><p>Connecting buyer requirements with potential suppliers.</p></div>
-<div class="card"><div class="symbol">📋</div><h3>Trade Coordination</h3><p>Communication and coordination for international trade enquiries.</p></div>
-<div class="card"><div class="symbol">📦</div><h3>Logistics Coordination</h3><p>Coordination enquiries regarding shipping and logistics partners.</p></div>
-<div class="card"><div class="symbol">💼</div><h3>Business Enquiries</h3><p>Building long-term relationships with buyers, sellers and business partners.</p></div>
-</div>
-</section>
-<script>
-const serviceLinks = [
-  ["Export Services", "export-services.html"],
-  ["Import Services", "import-services.html"],
-  ["Global Sourcing", "global-sourcing.html"],
-  ["Trade Coordination", "trade-coordination.html"],
-  ["Logistics Coordination", "logistics-coordination.html"],
-  ["Business Enquiries", "business-enquiries.html"]
-];
-
-document.querySelectorAll("#services .card").forEach(card => {
-  const title = card.querySelector("h3");
-  if (!title) return;
-
-  const service = serviceLinks.find(item =>
-    item[0].toLowerCase() === title.textContent.trim().toLowerCase()
-  );
-
-  if (service) {
-    card.style.cursor = "pointer";
-    card.addEventListener("click", () => {
-      window.location.href = service[1];
-    });
-  }
-});
-</script>
-<section class="markets" id="markets">
-<div class="section-title">
-<h2>Our Global Markets</h2>
-<p style="color:#d5dfeb">Exploring international business opportunities</p>
-</div>
-<div class="market-list">
-<span>🇮🇳 India</span>
-<span>🇨🇦 Canada</span>
-<span>🇬🇧 United Kingdom</span>
-<span>🇦🇪 UAE</span>
-<span>🇲🇾 Malaysia</span>
-<span>🇱🇰 Sri Lanka</span>
-<span>🇧🇩 Bangladesh</span>
-<span>🌍 Other Markets</span>
-</div>
-<p style="margin-top:25px;color:#d5dfeb">These are target markets for business development, not a claim of established offices or existing operations.</p>
-</section>
-
-<section id="quality">
-<div class="section-title">
-<h2>Quality & Business Standards</h2>
-<p>Our approach to responsible international trade</p>
-</div>
-<div class="cards">
-<div class="card"><h3>Product Verification</h3><p>Understanding product specifications and buyer requirements.</p></div>
-<div class="card"><h3>Transparent Communication</h3><p>Clear communication throughout business enquiries.</p></div>
-<div class="card"><h3>Documentation Awareness</h3><p>Attention to applicable trade and shipping documentation.</p></div>
-<div class="card"><h3>Customer Focus</h3><p>Understanding individual buyer and supplier requirements.</p></div>
+<div class="card"><div class="symbol">🌍</div><h3>Export Services</h3><p>Connecting Indian products with global buyers.</p><a href="export-services.html">Read More →</a></div>
+<div class="card"><div class="symbol">📦</div><h3>Import Services</h3><p>Import business and sourcing coordination.</p><a href="import-services.html">Read More →</a></div>
+<div class="card"><div class="symbol">🚢</div><h3>Logistics Coordination</h3><p>Trade and shipment coordination support.</p><a href="logistic-coordination.html">Read More →</a></div>
 </div>
 </section>
 
-<section class="light">
-<div class="section-title"><h2>Why Choose Chandan International?</h2></div>
-<div class="why">
-<div><strong>01</strong><h3>Customer Focus</h3><p>Understanding your needs</p></div>
-<div><strong>02</strong><h3>Global Vision</h3><p>International trade ambitions</p></div>
-<div><strong>03</strong><h3>Transparency</h3><p>Clear business communication</p></div>
-<div><strong>04</strong><h3>Partnership</h3><p>Long-term business relationships</p></div>
+<section class="content-section contact-section" id="contact">
+<h2 class="section-title">Contact Chandan International</h2>
+<p>For product enquiries, business opportunities and international trade.</p>
+<div class="contact-links">
+<a href="https://wa.me/919764409105" target="_blank">WhatsApp Inquiry</a>
+<a href="mailto:chandanhinge.international@gmail.com">Email Us</a>
+<a href="business-enquiries.html">Business Inquiry Form</a>
 </div>
 </section>
+</main>
 
-<section id="contact">
-<div class="section-title">
-<h2>Contact Us</h2>
-<p>Let's discuss your international trade requirements</p>
-</div>
-<div class="contact">
-<div class="contact-info">
-<h3>Chandan International</h3>
-<p>Import & Export Business</p>
-<br>
-<p><b>Location:</b> India</p>
-<p><b>Email:</b> chandanhinge.international@gmail.com</p>
-<p><b>WhatsApp:</b> +91 9764409105</p>
-<br>
-<p>Buyers, suppliers, distributors and business partners are welcome to contact us.</p>
-</div>
-<form id="enquiryForm">
-<input type="text" id="name" placeholder="Your Full Name" required>
-<input type="email" id="email" placeholder="Your Email Address" required>
-<input type="text" id="country" placeholder="Your Country">
-<select id="type">
-<option>Buyer Enquiry</option>
-<option>Supplier Enquiry</option>
-<option>Import Enquiry</option>
-<option>Export Enquiry</option>
-<option>Other Business Enquiry</option>
-</select>
-<input type="text" id="product" placeholder="Product / Requirement">
-<textarea id="message" placeholder="Write your message here..." required></textarea>
-<button type="submit">Send Business Enquiry</button>
-</form>
-</div>
-</section>
+<a class="whatsapp-float" href="https://wa.me/919764409105" target="_blank">
+WhatsApp Inquiry →
+</a>
 
 <footer>
-<h2>CHANDAN INTERNATIONAL</h2>
-<p>Connecting India to Global Markets</p>
-<p>Import | Export | Global Sourcing</p>
-<br>
-<p><a href="#home">Home</a> | <a href="#about">About</a> | <a href="#products">Products</a> | <a href="#contact">Contact</a></p>
-<br>
-<p>© 2026 Chandan International. All Rights Reserved.</p>
+<p><strong>CHANDAN INTERNATIONAL</strong></p>
+<p>Import • Export • Global Trade</p>
+<p>© <span id="year"></span> Chandan International. All Rights Reserved.</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-
 <script>
- 
-emailjs.init({
-  publicKey: "giNx0OyJ_XOHVWP5v"
+const productPages = {
+"bindi":"sticker-bindi.html",
+"sticker bindi":"sticker-bindi.html",
+"plain bindi":"plain-bindi.html",
+"velvet bindi":"velvet-bindi.html",
+"fancy bindi":"fancy-bindi.html",
+"bridal stone bindi":"bridal-stone-bindi.html",
+"stone bindi":"bridal-stone-bindi.html",
+"chandrakaur":"chandra-kor-tikli.html",
+"chandrakor":"chandra-kor-tikli.html",
+"tikli":"traditional-tikli.html",
+"traditional tikli":"traditional-tikli.html",
+"multicolor bindi":"multicolor-bindi.html",
+"earring":"earrings.html",
+"earrings":"earrings.html",
+"jhumka":"earrings.html",
+"necklace":"necklace.html",
+"pendant":"pendants.html",
+"pendants":"pendants.html"
+};
+
+function searchProduct(){
+ const input=document.getElementById("productSearch");
+ const message=document.getElementById("searchMessage");
+ const query=input.value.trim().toLowerCase();
+
+ if(!query){
+  message.textContent="Please enter a product name.";
+  input.focus();
+  return;
+ }
+
+ if(productPages[query]){
+  window.location.href=productPages[query];
+  return;
+ }
+
+ const match=Object.keys(productPages).find(
+  key=>key.includes(query)||query.includes(key)
+ );
+
+ if(match){
+  window.location.href=productPages[match];
+ }else{
+  message.textContent="Product not found. Please contact us for assistance.";
+ }
+}
+
+document.getElementById("searchButton").addEventListener("click",searchProduct);
+document.getElementById("productSearch").addEventListener("keydown",function(e){
+ if(e.key==="Enter")searchProduct();
 });
- 
 
-document.getElementById("enquiryForm").addEventListener("submit", async function(e) {
-    e.preventDefault();
-
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const country = document.getElementById("country").value;
-    const type = document.getElementById("type").value;
-    const product = document.getElementById("product").value;
-    const message = document.getElementById("message").value;
-
-    const subject = "Business Inquiry - Chandan International";
-
-    const body =
-        "Name: " + name +
-        "\nEmail: " + email +
-        "\nCountry: " + country +
-        "\nInquiry Type: " + type +
-        "\nProduct: " + product +
-        "\nMessage: " + message;
-
-    const whatsappURL =
-        "https://wa.me/919764409105?text=" +
-        encodeURIComponent(subject + "\n\n" + body);
-
-    window.open(whatsappURL, "_blank");
-
-    try {
-        await emailjs.send(
-            "service_2yuwvuo",
-            "template_m0cr1dk",
-            {
-                name: name,
-                email: email,
-                message: body
-            }
-        );
-
-        alert("Inquiry sent successfully!");
-
-    } catch (error) {
-        alert("Email could not be sent. Please try WhatsApp.");
-        console.error(error);
-    }
+document.getElementById("menuToggle").addEventListener("click",function(){
+ document.getElementById("mainNav").classList.toggle("show");
 });
 
+document.querySelectorAll(".dropbtn").forEach(function(button){
+ button.addEventListener("click",function(){
+  if(window.innerWidth<=900){
+   button.parentElement.classList.toggle("open");
+  }
+ });
+});
 
+document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 
 </body>
