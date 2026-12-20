@@ -3,40 +3,233 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bridal Stone Bindi | Chandan International</title>
+
+<title>Bridal Stone Bindi Collection | Chandan International</title>
+
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#fff8f5;color:#333}
-header{background:#74143b;color:white;text-align:center;padding:30px 15px}
-main{max-width:950px;margin:30px auto;padding:20px}
-h2{color:#74143b}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:white;padding:22px;border-radius:12px;text-align:center;box-shadow:0 2px 10px #ddd}
-.icon{font-size:38px}
-a{color:#74143b;font-weight:bold}
-footer{text-align:center;background:#74143b;color:white;padding:18px}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff8f5;
+    color: #333;
+}
+
+header {
+    background: linear-gradient(135deg,#74143b,#a83262);
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+}
+
+header h1 {
+    font-size: 34px;
+    margin: 0 0 12px;
+}
+
+header p {
+    font-size: 16px;
+    margin: 0;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+h2 {
+    color: #74143b;
+    text-align: center;
+    font-size: 28px;
+}
+
+.intro {
+    text-align: center;
+    max-width: 850px;
+    margin: 15px auto 35px;
+    line-height: 1.7;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border: 2px solid #ead1dc;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(116,20,59,0.12);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card h3 {
+    color: #74143b;
+    font-size: 21px;
+    margin: 5px 0 10px;
+}
+
+.card p {
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.enquiry {
+    text-align: center;
+    margin: 45px 0 25px;
+}
+
+.enquiry a,
+.back-link {
+    display: inline-block;
+    background: #74143b;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back {
+    text-align: center;
+    margin: 30px 0;
+}
+
+footer {
+    background: #74143b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+@media(max-width:850px) {
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+}
+
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Bridal Stone Bindi Collection</h1>
-<p>Chandan International | Indian Traditional Products</p>
+    <h1>Bridal Stone Bindi Collection</h1>
+    <p>Chandan International | Indian Traditional Products</p>
 </header>
+
 <main>
+
 <h2>Bridal Bindi Designs</h2>
-<p>Explore traditional and decorative stone-style bindi categories for weddings, celebrations and special occasions. Designs and product options can be discussed according to buyer requirements.</p>
+
+<p class="intro">
+Explore our beautiful collection of traditional Indian bridal stone bindis.
+Discover different designs for weddings, celebrations and special occasions.
+</p>
+
 <div class="grid">
-<div class="card"><div class="icon">💎</div><h3>Red Stone Bindi</h3><p>Red stone-style designs.</p></div>
-<div class="card"><div class="icon">✨</div><h3>White Stone Bindi</h3><p>Elegant white stone-style designs.</p></div>
-<div class="card"><div class="icon">🌸</div><h3>Floral Bridal Bindi</h3><p>Flower-inspired decorative styles.</p></div>
-<div class="card"><div class="icon">👑</div><h3>Traditional Bridal Bindi</h3><p>Traditional occasion-wear designs.</p></div>
-<div class="card"><div class="icon">💠</div><h3>Designer Stone Bindi</h3><p>Decorative designer patterns.</p></div>
-<div class="card"><div class="icon">❤️</div><h3>Wedding Bindi Sets</h3><p>Options for wedding celebrations.</p></div>
+
+    <div class="card">
+        <img src="bindi-model-1.jpg" alt="Red Stone Bindi Model">
+        <div class="card-content">
+            <h3>Red Stone Bindi</h3>
+            <p>Beautiful red stone decorative bridal bindi designs.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="bindi-model-2.jpg" alt="White Stone Bindi Model">
+        <div class="card-content">
+            <h3>White Stone Bindi</h3>
+            <p>Elegant white stone bindi designs for special occasions.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="bindi-model-3.jpg" alt="Floral Bridal Bindi Model">
+        <div class="card-content">
+            <h3>Floral Bridal Bindi</h3>
+            <p>Beautiful flower-inspired traditional bindi patterns.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="bindi-model-4.jpg" alt="Traditional Bridal Bindi Model">
+        <div class="card-content">
+            <h3>Traditional Bridal Bindi</h3>
+            <p>Traditional Indian bindi designs for bridal wear.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="bindi-model-5.jpg" alt="Designer Stone Bindi Model">
+        <div class="card-content">
+            <h3>Designer Stone Bindi</h3>
+            <p>Attractive designer stone bindi patterns.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="bindi-model-6.jpg" alt="Wedding Bindi Model">
+        <div class="card-content">
+            <h3>Wedding Bindi Sets</h3>
+            <p>Beautiful bindi designs for wedding celebrations.</p>
+        </div>
+    </div>
+
 </div>
-<h2>Wholesale Enquiries</h2>
-<p>For product details, bulk requirements and sourcing enquiries, please contact us.</p>
-<p><a href="business-enquiries.html">Send a Business Enquiry</a></p>
-<p><a href="fashion-accessories.html">← Back to Bindi & Jewellery</a></p>
+
+<div class="enquiry">
+    <h2>Wholesale Enquiries</h2>
+    <p>Contact us for product details, bulk orders and international sourcing.</p>
+    <a href="business-enquiries.html">Send a Business Enquiry</a>
+</div>
+
+<div class="back">
+    <a class="back-link" href="fashion-accessories.html">
+        ← Back to Bindi & Jewellery
+    </a>
+</div>
+
 </main>
-<footer>© Chandan International</footer>
+
+<footer>
+    © Chandan International | Import • Export • Global Trade
+</footer>
+
 </body>
 </html>
