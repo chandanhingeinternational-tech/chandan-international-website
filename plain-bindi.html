@@ -8,20 +8,24 @@
 <title>Plain Bindi Collection | Chandan International</title>
 
 <style>
-*{box-sizing:border-box}
+*{
+    box-sizing:border-box;
+}
 
 body{
     margin:0;
     font-family:Arial,sans-serif;
     background:#fff8f6;
     color:#30243a;
-    line-height:1.7;
+    line-height:1.4;
 }
+
+/* HEADER */
 
 header{
     background:#20162f;
     color:white;
-    padding:22px 7%;
+    padding:10px 5%;
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -31,109 +35,137 @@ header{
 header h2{
     color:#edc27e;
     margin:0;
+    font-size:20px;
 }
 
 nav a{
     color:white;
     text-decoration:none;
-    margin:8px;
+    margin:6px;
+    font-size:13px;
 }
 
-nav a:hover{color:#edc27e}
+nav a:hover{
+    color:#edc27e;
+}
+
+/* COMPACT HERO */
 
 .hero{
     background:linear-gradient(120deg,#492344,#9a5267);
     color:white;
     text-align:center;
-    padding:75px 20px;
+    padding:12px 10px;
 }
 
-.hero h1{font-size:38px}
-
-.container{
-    max-width:1150px;
-    margin:auto;
-    padding:45px 20px;
+.hero h1{
+    font-size:23px;
+    margin:0 0 5px;
 }
 
-.section-title{
-    text-align:center;
-    color:#492344;
-    font-size:30px;
-}
-
-.section-description{
-    text-align:center;
-    margin-bottom:35px;
-}
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:25px;
-}
-
-.card{
-    background:white;
-    padding:18px;
-    border-radius:12px;
-    text-align:center;
-    box-shadow:0 3px 15px #0001;
-    transition:0.3s;
-    overflow:hidden;
-}
-
-.card:hover{
-    transform:translateY(-5px);
-    box-shadow:0 7px 22px #0002;
-}
-
-.card img{
-    width:100%;
-    height:130px;
-    object-fit:cover;
-    object-position:center 30%;
-    border-radius:9px;
-    display:block;
-}
-
-.card h3{
-    color:#8c3e60;
-    margin:15px 0 5px;
-    font-size:19px;
-}
-
-.card p{
-    font-size:14px;
-    color:#655b66;
-    margin:5px 0;
+.hero p{
+    font-size:12px;
+    margin:4px 0;
 }
 
 .btn{
     display:inline-block;
     background:#e9b875;
     color:#28172f;
-    padding:12px 25px;
+    padding:6px 15px;
     border-radius:5px;
     text-decoration:none;
     font-weight:bold;
-    margin-top:15px;
+    font-size:12px;
+    margin-top:5px;
 }
 
-.btn:hover{background:#dca45b}
+/* PRODUCT SECTION */
+
+.container{
+    max-width:1150px;
+    margin:auto;
+    padding:10px 15px 20px;
+}
+
+.section-title{
+    text-align:center;
+    color:#492344;
+    font-size:22px;
+    margin:0 0 3px;
+}
+
+.section-description{
+    text-align:center;
+    font-size:12px;
+    margin:0 0 10px;
+}
+
+/* SIX MODEL GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px;
+}
+
+.card{
+    background:white;
+    padding:8px;
+    border-radius:9px;
+    text-align:center;
+    box-shadow:0 3px 12px #0001;
+    overflow:hidden;
+}
+
+.card img{
+    width:100%;
+    height:105px;
+    object-fit:cover;
+    object-position:center 30%;
+    border-radius:7px;
+    display:block;
+}
+
+.card h3{
+    color:#8c3e60;
+    margin:5px 0 2px;
+    font-size:14px;
+    line-height:1.3;
+}
+
+.card p{
+    font-size:11px;
+    color:#655b66;
+    margin:2px 0;
+}
+
+/* ENQUIRY */
 
 .cta{
     text-align:center;
     background:#30203c;
     color:white;
-    padding:45px 20px;
+    padding:25px 15px;
 }
+
+.cta h2{
+    font-size:20px;
+    margin:0 0 5px;
+}
+
+.cta p{
+    font-size:13px;
+}
+
+/* FOOTER */
 
 footer{
     text-align:center;
     background:#20162f;
     color:white;
-    padding:25px;
+    padding:18px;
+    font-size:12px;
 }
 
 footer a{
@@ -141,37 +173,86 @@ footer a{
     text-decoration:none;
 }
 
-@media(max-width:750px){
-    .grid{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:15px;
-    }
+/* LAPTOP AND MOBILE */
 
-    .hero h1{font-size:29px}
+@media(max-width:600px){
 
-    .card{padding:10px}
-
-    .card img{height:130px}
-
-    .card h3{font-size:15px}
-
-    .card p{font-size:12px}
-}
-
-@media(max-width:450px){
     header{
+        padding:9px 10px;
         justify-content:center;
         text-align:center;
     }
 
-    nav{margin-top:12px}
+    header h2{
+        font-size:17px;
+    }
+
+    nav{
+        margin-top:5px;
+    }
+
+    nav a{
+        font-size:11px;
+        margin:4px;
+    }
+
+    .hero{
+        padding:10px 8px;
+    }
+
+    .hero h1{
+        font-size:19px;
+    }
+
+    .hero p{
+        font-size:10px;
+    }
+
+    .container{
+        padding:8px 8px 15px;
+    }
+
+    .section-title{
+        font-size:19px;
+    }
+
+    .section-description{
+        font-size:10px;
+        margin-bottom:8px;
+    }
+
+    .grid{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:7px;
+    }
+
+    .card{
+        padding:5px;
+    }
+
+    .card img{
+        height:90px;
+    }
+
+    .card h3{
+        font-size:11px;
+        margin:4px 0;
+    }
+
+    .card p{
+        font-size:9px;
+    }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
+
 <h2>CHANDAN INTERNATIONAL</h2>
 
 <nav>
@@ -179,120 +260,135 @@ footer a{
 <a href="fashion-accessories.html">Bindi & Jewellery</a>
 <a href="business-enquiries.html">Contact</a>
 </nav>
+
 </header>
 
+
+<!-- SMALL HERO SECTION -->
+
 <section class="hero">
+
 <h1>Indian Plain Bindi Collection</h1>
 
 <p>Traditional Indian Bindis for Everyday Wear and Global Markets</p>
 
-<p>
-Explore our beautiful collection of traditional
-Indian plain sticker bindis.
-</p>
-
 <a class="btn" href="business-enquiries.html">
 Wholesale Enquiry
 </a>
+
 </section>
+
+
+<!-- SIX MODEL COLLECTION -->
 
 <div class="container">
 
-<h2 class="section-title">Our Plain Bindi Collection</h2>
+<h2 class="section-title">
+Our Plain Bindi Collection
+</h2>
 
 <p class="section-description">
-Explore different styles, colours and designs
-of traditional Indian plain sticker bindis.
+Explore Our Traditional Indian Plain Sticker Bindis
 </p>
 
 <div class="grid">
 
+
 <!-- 1 ROUND PLAIN BINDI -->
+
 <div class="card">
+
 <img
 src="54dfc994-6f47-421d-ab14-7345f14c9d88.png"
 alt="Round Plain Bindi Model">
 
 <h3>Round Plain Bindi</h3>
 
-<p>
-Classic round red sticker bindis
-for everyday and traditional wear.
-</p>
+<p>Classic Round Red Bindi</p>
+
 </div>
 
+
 <!-- 2 BLACK BINDI -->
+
 <div class="card">
+
 <img
 src="85d53e7d-0282-4f45-b56d-317e5b1d12de.png"
 alt="Black Bindi Model">
 
 <h3>Black Bindi</h3>
 
-<p>
-Elegant black round sticker bindis
-for daily traditional wear.
-</p>
+<p>Traditional Black Bindi</p>
+
 </div>
 
+
 <!-- 3 RED BINDI -->
+
 <div class="card">
+
 <img
 src="6af0fd2f-fe25-4538-ab51-2b0c0bfa72db.png"
 alt="Red Bindi Model">
 
 <h3>Red Bindi</h3>
 
-<p>
-Beautiful red round sticker bindis
-in traditional Indian style.
-</p>
+<p>Classic Red Sticker Bindi</p>
+
 </div>
 
+
 <!-- 4 SMALL DAILY WEAR BINDI -->
+
 <div class="card">
+
 <img
 src="c763e85b-a318-4963-acc1-3c6d1413f723.png"
 alt="Small Daily Wear Bindi Model">
 
 <h3>Small Daily Wear Bindi</h3>
 
-<p>
-Tiny red sticker bindis
-for simple everyday looks.
-</p>
+<p>Tiny Everyday Bindi</p>
+
 </div>
 
+
 <!-- 5 MULTICOLOUR BINDI -->
+
 <div class="card">
+
 <img
 src="5faa9a92-93e1-4d0f-b6fd-7db3a16544a7.png"
 alt="Multicolour Bindi Model">
 
 <h3>Multicolour Bindi</h3>
 
-<p>
-Attractive multicolour sticker bindis
-for beautiful everyday styling.
-</p>
+<p>Colourful Sticker Bindi</p>
+
 </div>
 
+
 <!-- 6 TRADITIONAL BINDI -->
+
 <div class="card">
+
 <img
 src="9f6419a2-1d8b-4d46-b717-9ccfcb757032.png"
 alt="Traditional Bindi Model">
 
 <h3>Traditional Bindi</h3>
 
-<p>
-Beautiful traditional Indian
-decorative bindi designs.
-</p>
+<p>Traditional Indian Bindi</p>
+
 </div>
+
 
 </div>
 </div>
+
+
+<!-- ENQUIRY SECTION -->
 
 <section class="cta">
 
@@ -308,6 +404,9 @@ Send Business Enquiry
 </a>
 
 </section>
+
+
+<!-- FOOTER -->
 
 <footer>
 
