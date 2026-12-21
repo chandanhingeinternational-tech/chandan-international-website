@@ -1,76 +1,253 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Artificial Earrings Collection | Chandan International</title>
+
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#fff8f5;color:#333}
-header{background:#743b70;color:white;text-align:center;padding:30px 15px}
-main{max-width:950px;margin:30px auto;padding:20px}
-h2{color:#743b70}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:white;padding:22px;border-radius:12px;text-align:center;box-shadow:0 2px 10px #ddd}
-.icon{font-size:38px}
-a{color:#743b70;font-weight:bold}
-footer{text-align:center;background:#743b70;color:white;padding:18px}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff8f5;
+    color: #333;
+}
+
+header {
+    background: linear-gradient(120deg, #18243e, #743b70);
+    color: white;
+    text-align: center;
+    padding: 22px 15px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin: 5px 0;
+}
+
+header p {
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+nav {
+    background: #171717;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav strong {
+    color: #e8c58a;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px 20px;
+}
+
+h2 {
+    color: #743b70;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #666;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+}
+
+.card h3 {
+    color: #743b70;
+    font-size: 19px;
+    margin: 13px 5px 7px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #666;
+    padding: 0 10px 12px;
+}
+
+.enquiry {
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 30px;
+    background: #f0e7f5;
+    border-radius: 12px;
+}
+
+.button {
+    display: inline-block;
+    background: #743b70;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    background: #743b70;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 25px;
+}
+
+@media(max-width: 750px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 480px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 250px;
+    }
+}
 </style>
 </head>
+
 <body>
+
+<nav>
+    <strong>CHANDAN INTERNATIONAL</strong>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="fashion-accessories.html">Products</a>
+        <a href="contact-us.html">Contact</a>
+    </div>
+</nav>
+
 <header>
-<h1>Artificial Earrings Collection</h1>
-<p>Chandan International | Indian Fashion Jewellery</p>
+    <h1>Artificial Earrings Collection</h1>
+    <p>Chandan International | Indian Fashion Jewellery</p>
 </header>
 
 <main>
-<h2>Our Earrings Categories</h2>
-<p>Explore artificial and fashion earrings inspired by traditional Indian designs, modern styles and special occasions. Product options can be discussed according to buyer requirements.</p>
+
+<h2>Our Earrings Collection</h2>
+
+<p class="intro">
+Explore our beautiful artificial earrings collection.
+Traditional elegance and modern fashion for global buyers.
+</p>
 
 <div class="grid">
+
+<!-- STUD EARRINGS -->
 <div class="card">
-<div class="icon">💎</div>
+<img src="a_close_up_portrait_photo_of_a_young_south_asian_i.png"
+alt="Stud Earrings Model">
 <h3>Stud Earrings</h3>
-<p>Simple and elegant stud styles.</p>
+<p>Elegant and sparkling stud earrings.</p>
 </div>
 
+<!-- JHUMKA EARRINGS -->
 <div class="card">
-<div class="icon">✨</div>
+<img src="a_close_up_portrait_photograph_clean_studio_like.png"
+alt="Jhumka Earrings Model">
 <h3>Jhumka Earrings</h3>
-<p>Traditional Indian jhumka designs.</p>
+<p>Beautiful traditional Indian gold jhumkas.</p>
 </div>
 
+<!-- TRADITIONAL EARRINGS -->
 <div class="card">
-<div class="icon">🌸</div>
+<img src="a_crisp_high_resolution_studio_like_portrait_of.png"
+alt="Traditional Earrings Model">
 <h3>Traditional Earrings</h3>
-<p>Classic ethnic jewellery styles.</p>
+<p>Classic ethnic earrings with elegant designs.</p>
 </div>
 
+<!-- PARTY WEAR -->
 <div class="card">
-<div class="icon">💖</div>
+<img src="a_close_up_portrait_of_a_young_south_asian_indian.png"
+alt="Party Wear Earrings Model">
 <h3>Party Wear Earrings</h3>
-<p>Decorative styles for special occasions.</p>
+<p>Stylish sparkling earrings for special occasions.</p>
 </div>
 
+<!-- BRIDAL EARRINGS -->
 <div class="card">
-<div class="icon">👑</div>
+<img src="a_crisp_studio_lit_close_up_portrait_of_a_young.png"
+alt="Bridal Earrings Model">
 <h3>Bridal Earrings</h3>
-<p>Wedding and celebration designs.</p>
+<p>Beautiful bridal jewellery for weddings.</p>
 </div>
 
+<!-- HOOP EARRINGS -->
 <div class="card">
-<div class="icon">🌙</div>
+<img src="a_crisp_high_resolution_studio_style_portrait_of.png"
+alt="Hoop Earrings Model">
 <h3>Hoop Earrings</h3>
-<p>Modern circular earring styles.</p>
-</div>
+<p>Modern and fashionable circular earrings.</p>
 </div>
 
+</div>
+
+<div class="enquiry">
 <h2>Wholesale Enquiries</h2>
-<p>For product details, bulk requirements and sourcing enquiries, please contact us.</p>
-<p><a href="business-enquiries.html">Send a Business Enquiry</a></p>
-<p><a href="fashion-accessories.html">← Back to Bindi & Jewellery</a></p>
+<p>Contact us for bulk orders, product details and international enquiries.</p>
+<a class="button" href="business-enquiries.html">
+Send Business Enquiry
+</a>
+</div>
+
+<p style="text-align:center;margin-top:25px;">
+<a href="fashion-accessories.html">← Back to Bindi & Jewellery</a>
+</p>
+
 </main>
 
-<footer>© Chandan International</footer>
+<footer>
+© Chandan International | Import • Export • Global Trade
+</footer>
+
 </body>
 </html>
