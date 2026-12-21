@@ -1,90 +1,210 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Chandra Kor Tikli Collection | Chandan International</title>
 
+<!-- PRELOAD SIX MODEL PHOTOS -->
+<link rel="preload" as="image" href="traditional%20chandra%20kor.webp">
+<link rel="preload" as="image" href="stone%20chandra%20kor.webp">
+<link rel="preload" as="image" href="gold-tone%20chandra%20kor.webp">
+<link rel="preload" as="image" href="Red%20chandra%20kor.webp">
+<link rel="preload" as="image" href="designer%20chandra%20kor.webp">
+<link rel="preload" as="image" href="bridal%20chandra%20kor.webp">
+
 <style>
-body{
-font-family:Arial,sans-serif;
-margin:0;
-background:#fff8f5;
-color:#333;
+
+*{
+    box-sizing:border-box;
 }
+
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    background:#fff8f5;
+    color:#333;
+}
+
+/* HEADER */
 
 header{
-background:#7b1746;
-color:white;
-text-align:center;
-padding:30px 15px;
+    background:linear-gradient(135deg,#7b1746,#a83265);
+    color:white;
+    text-align:center;
+    padding:18px 12px;
 }
 
+header h1{
+    margin:0;
+    font-size:26px;
+}
+
+header p{
+    margin:7px 0 0;
+    font-size:14px;
+}
+
+/* MAIN */
+
 main{
-max-width:950px;
-margin:30px auto;
-padding:20px;
+    max-width:1100px;
+    margin:12px auto;
+    padding:10px 15px;
 }
 
 h2{
-color:#7b1746;
+    color:#7b1746;
+    text-align:center;
+    font-size:22px;
+    margin:5px 0 8px;
 }
+
+.intro{
+    text-align:center;
+    font-size:13px;
+    line-height:1.5;
+    margin:0 0 14px;
+    color:#666;
+}
+
+/* THREE BOXES ABOVE AND THREE BELOW */
 
 .grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:18px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:13px;
+    align-items:stretch;
 }
+
+/* RECTANGLE BOX */
 
 .card{
-background:white;
-padding:22px;
-border-radius:12px;
-text-align:center;
-box-shadow:0 2px 10px #ddd;
+    background:white;
+    padding:8px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.12);
+    border:1px solid #f0e3e8;
+    overflow:hidden;
 }
+
+/* COMPLETE MODEL PHOTO */
 
 .card img{
-width:100%;
-height:270px;
-object-fit:contain;
-object-position:center centre;
-border-radius:8px;
-display:block;
-margin-bottom:10px;
+    display:block;
+    width:100%;
+    height:220px;
+    object-fit:contain;
+    object-position:center center;
+    background:#fff;
+    border-radius:8px;
 }
 
+/* PRODUCT NAME */
+
 .card h3{
-color:#7b1746;
+    color:#7b1746;
+    font-size:15px;
+    margin:9px 2px 5px;
+}
+
+.card p{
+    color:#666;
+    font-size:12px;
+    margin:0 0 5px;
+    line-height:1.4;
+}
+
+/* WHOLESALE ENQUIRY */
+
+.enquiry{
+    text-align:center;
+    margin:16px 0 12px;
+}
+
+.enquiry h2{
+    font-size:20px;
+}
+
+.enquiry p{
+    font-size:13px;
 }
 
 a{
-color:#7b1746;
-font-weight:bold;
+    color:#7b1746;
+    font-weight:bold;
+    text-decoration:none;
 }
 
-footer{
-text-align:center;
-background:#7b1746;
-color:white;
-padding:18px;
+.back{
+    text-align:center;
+    margin:12px 0;
+    font-size:14px;
 }
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    background:#7b1746;
+    color:white;
+    padding:14px;
+    font-size:13px;
+}
+
+/* TABLET AND MOBILE */
+
+@media(max-width:700px){
+
+    .grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+
+    .card img{
+        height:200px;
+    }
+
+    header h1{
+        font-size:21px;
+    }
+
+}
+
+@media(max-width:380px){
+
+    .card img{
+        height:170px;
+    }
+
+    .card h3{
+        font-size:13px;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
+
 <h1>Chandra Kor Tikli Collection</h1>
+
 <p>Chandan International | Traditional Indian Products</p>
+
 </header>
 
 <main>
 
 <h2>Traditional Maharashtrian Chandra Kor Tikli</h2>
 
-<p>
+<p class="intro">
 Explore traditional crescent-shaped Chandra Kor Tikli designs
 inspired by Maharashtrian culture and Indian festive wear.
 Product options can be discussed according to buyer requirements.
@@ -92,49 +212,125 @@ Product options can be discussed according to buyer requirements.
 
 <div class="grid">
 
+<!-- 1 TRADITIONAL CHANDRA KOR -->
+
 <div class="card">
-<img src="traditional chandra kor.webp"
-alt="Traditional Chandra Kor Tikli Model">
+
+<img
+src="traditional%20chandra%20kor.webp"
+alt="Traditional Chandra Kor Tikli Model"
+loading="eager"
+fetchpriority="high"
+width="400"
+height="220">
+
 <h3>Traditional Chandra Kor</h3>
+
 <p>Classic crescent-shaped tikli styles.</p>
+
 </div>
 
+
+<!-- 2 STONE CHANDRA KOR -->
+
 <div class="card">
-<img src="stone chandra kor.webp"
-alt="Stone Chandra Kor Tikli Model">
+
+<img
+src="stone%20chandra%20kor.webp"
+alt="Stone Chandra Kor Tikli Model"
+loading="eager"
+fetchpriority="high"
+width="400"
+height="220">
+
 <h3>Stone Chandra Kor</h3>
+
 <p>Decorative stone-style designs.</p>
+
 </div>
 
+
+<!-- 3 GOLD-TONE CHANDRA KOR -->
+
 <div class="card">
-<img src="gold-tone chandra kor.webp"
-alt="Gold-Tone Chandra Kor Tikli Model">
+
+<img
+src="gold-tone%20chandra%20kor.webp"
+alt="Gold Tone Chandra Kor Tikli Model"
+loading="eager"
+fetchpriority="high"
+width="400"
+height="220">
+
 <h3>Gold-Tone Chandra Kor</h3>
+
 <p>Traditional gold-tone appearance.</p>
+
 </div>
 
+
+<!-- 4 RED CHANDRA KOR -->
+
 <div class="card">
-<img src="Red chandra kor.webp"
-alt="Red Chandra Kor Tikli Model">
+
+<img
+src="Red%20chandra%20kor.webp"
+alt="Red Chandra Kor Tikli Model"
+loading="eager"
+fetchpriority="high"
+width="400"
+height="220">
+
 <h3>Red Chandra Kor</h3>
+
 <p>Traditional red colour options.</p>
+
 </div>
 
+
+<!-- 5 DESIGNER CHANDRA KOR -->
+
 <div class="card">
-<img src="designer chandra kor.webp"
-alt="Designer Chandra Kor Tikli Model">
+
+<img
+src="designer%20chandra%20kor.webp"
+alt="Designer Chandra Kor Tikli Model"
+loading="eager"
+fetchpriority="high"
+width="400"
+height="220">
+
 <h3>Designer Chandra Kor</h3>
+
 <p>Decorative designer patterns.</p>
+
 </div>
+
+
+<!-- 6 BRIDAL CHANDRA KOR -->
 
 <div class="card">
-<img src="bridal chandra kor.webp"
-alt="Bridal Chandra Kor Tikli Model">
+
+<img
+src="bridal%20chandra%20kor.webp"
+alt="Bridal Chandra Kor Tikli Model"
+loading="eager"
+fetchpriority="high"
+width="400"
+height="220">
+
 <h3>Bridal Chandra Kor</h3>
+
 <p>Special occasion and bridal styles.</p>
+
 </div>
 
 </div>
+
+
+<!-- WHOLESALE ENQUIRIES -->
+
+<section class="enquiry">
 
 <h2>Wholesale Enquiries</h2>
 
@@ -143,19 +339,31 @@ For product details, bulk requirements and sourcing enquiries,
 please contact us.
 </p>
 
-<p>
-<a href="business-enquiries.html">Send a Business Enquiry</a>
-</p>
+<a href="business-enquiries.html">
+Send a Business Enquiry →
+</a>
 
-<p>
-<a href="fashion-accessories.html">← Back to Bindi & Jewellery</a>
-</p>
+</section>
+
+
+<!-- BACK LINK -->
+
+<div class="back">
+
+<a href="fashion-accessories.html">
+← Back to Bindi & Jewellery
+</a>
+
+</div>
 
 </main>
 
 <footer>
-© Chandan International
+
+© Chandan International | All Rights Reserved
+
 </footer>
 
 </body>
 </html>
+```
