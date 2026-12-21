@@ -19,152 +19,225 @@ body {
     color: #333;
 }
 
-header {
-    background: linear-gradient(120deg, #18243e, #743b70);
-    color: white;
-    text-align: center;
-    padding: 22px 15px;
-}
-
-header h1 {
-    font-size: 28px;
-    margin: 5px 0;
-}
-
-header p {
-    margin: 8px 0;
-    font-size: 15px;
-}
+/* NAVIGATION */
 
 nav {
     background: #171717;
-    padding: 15px;
+    padding: 17px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 nav strong {
     color: #e8c58a;
+    font-size: 19px;
+    letter-spacing: 1px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
     margin-left: 18px;
+    font-size: 14px;
 }
 
+nav a:hover {
+    color: #e8c58a;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(120deg, #18243e, #743b70);
+    color: white;
+    text-align: center;
+    padding: 32px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin: 5px 0 10px;
+}
+
+header p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* MAIN */
+
 main {
-    max-width: 1200px;
+    max-width: 1250px;
     margin: auto;
-    padding: 25px 20px;
+    padding: 35px 22px;
 }
 
 h2 {
     color: #743b70;
     text-align: center;
-    margin-bottom: 10px;
+    font-size: 27px;
+    margin-bottom: 12px;
 }
 
 .intro {
     text-align: center;
-    margin-bottom: 25px;
     color: #666;
+    line-height: 1.7;
+    margin-bottom: 32px;
 }
+
+/* PRODUCT GRID */
 
 .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 25px;
 }
+
+/* PRODUCT CARD */
 
 .card {
     background: white;
-    border-radius: 13px;
+    border-radius: 15px;
     overflow: hidden;
     text-align: center;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-    transition: transform 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.18);
 }
 
+/* MODEL IMAGES */
+
 .card img {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    object-position: center 30%;
     display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    background: #f5eee9;
 }
+
+/* CARD TEXT */
 
 .card h3 {
     color: #743b70;
-    font-size: 19px;
-    margin: 13px 5px 7px;
+    font-size: 21px;
+    margin: 17px 8px 8px;
 }
 
 .card p {
-    font-size: 14px;
+    font-size: 15px;
     color: #666;
-    padding: 0 10px 12px;
+    line-height: 1.6;
+    padding: 0 15px 15px;
 }
+
+/* ENQUIRY */
 
 .enquiry {
     text-align: center;
-    padding: 30px 15px;
-    margin-top: 30px;
+    padding: 35px 15px;
+    margin-top: 40px;
     background: #f0e7f5;
-    border-radius: 12px;
+    border-radius: 15px;
 }
 
 .button {
     display: inline-block;
     background: #743b70;
     color: white;
-    padding: 12px 25px;
-    border-radius: 6px;
+    padding: 14px 28px;
+    border-radius: 7px;
     text-decoration: none;
     font-weight: bold;
+    margin-top: 10px;
 }
+
+.button:hover {
+    background: #54244f;
+}
+
+/* BACK LINK */
+
+.back-link {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.back-link a {
+    color: #743b70;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* FOOTER */
 
 footer {
     background: #743b70;
     color: white;
     text-align: center;
-    padding: 18px;
-    margin-top: 25px;
+    padding: 20px;
+    margin-top: 30px;
 }
 
-@media(max-width: 750px) {
+/* TABLET */
+
+@media(max-width: 850px) {
     .grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media(max-width: 480px) {
+/* MOBILE */
+
+@media(max-width: 550px) {
+    nav {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
     .grid {
         grid-template-columns: 1fr;
     }
 
-    .card img {
-        height: 250px;
+    main {
+        padding: 25px 15px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
     <strong>CHANDAN INTERNATIONAL</strong>
+
     <div>
         <a href="index.html">Home</a>
         <a href="fashion-accessories.html">Products</a>
         <a href="contact-us.html">Contact</a>
     </div>
 </nav>
+
+<!-- HEADER -->
 
 <header>
     <h1>Artificial Earrings Collection</h1>
@@ -173,78 +246,164 @@ footer {
 
 <main>
 
-<h2>Our Earrings Collection</h2>
+<h2>Our Beautiful Earrings Collection</h2>
 
 <p class="intro">
-Explore our beautiful artificial earrings collection.
-Traditional elegance and modern fashion for global buyers.
+Discover our elegant collection of artificial and fashion earrings.
+Traditional Indian beauty meets modern international fashion.
 </p>
 
 <div class="grid">
 
-<!-- STUD EARRINGS -->
+<!-- 1. STUD EARRINGS -->
+
 <div class="card">
-<img src="Elegant%20Stud%20Earrings%20Portrait%283%29.png"
-alt="Stud Earrings Model">
+
+<img
+src="Elegant%20Stud%20Earrings%20Portrait.png"
+alt="Beautiful Model Wearing Stud Earrings"
+loading="eager">
+
 <h3>Stud Earrings</h3>
-<p>Elegant and sparkling stud earrings.</p>
-</div>
 
-<!-- JHUMKA EARRINGS -->
-<div class="card">
-<img src="Elegant%20Jhumka%20Earrings%20Portrait%283%29.png"
-alt="Jhumka Earrings Model">
-<h3>Jhumka Earrings</h3>
-<p>Beautiful traditional Indian gold jhumkas.</p>
-</div>
-
-<!-- TRADITIONAL EARRINGS -->
-<div class="card">
-<img src="Traditional%20Indian%20Earrings%20Elegance.webp"
-alt="Traditional Earrings Model">
-<h3>Traditional Earrings</h3>
-<p>Classic ethnic earrings with elegant designs.</p>
-</div>
-
-<!-- PARTY WEAR -->
-<div class="card">
-<img src="Elegant%20Party%20Wear%20Earrings%20Portrait%282%29.png"
-alt="Party Wear Earrings Model">
-<h3>Party Wear Earrings</h3>
-<p>Stylish sparkling earrings for special occasions.</p>
-</div>
-
-<!-- BRIDAL EARRINGS -->
-<div class="card">
-<img src="Elegant%20Bridal%20Jewelry%20Portrait%281%29.png"
-alt="Bridal Earrings Model">
-<h3>Bridal Earrings</h3>
-<p>Beautiful bridal jewellery for weddings.</p>
-</div>
-
-<!-- HOOP EARRINGS -->
-<div class="card">
-<img src="Radiant%20Hoop%20Earrings%20Portrait%281%29.png"
-alt="Hoop Earrings Model">
-<h3>Hoop Earrings</h3>
-<p>Modern and fashionable circular earrings.</p>
-</div>
-
-</div>
-
-<div class="enquiry">
-<h2>Wholesale Enquiries</h2>
-<p>Contact us for bulk orders, product details and international enquiries.</p>
-<a class="button" href="business-enquiries.html">
-Send Business Enquiry
-</a>
-</div>
-
-<p style="text-align:center;margin-top:25px;">
-<a href="fashion-accessories.html">← Back to Bindi & Jewellery</a>
+<p>
+Elegant, sparkling and beautiful stud earrings
+for everyday wear and special occasions.
 </p>
 
+</div>
+
+
+<!-- 2. JHUMKA EARRINGS -->
+
+<div class="card">
+
+<img
+src="Elegant%20Jhumka%20Earrings%20Portrait.png"
+alt="Beautiful Model Wearing Traditional Jhumka Earrings"
+loading="eager">
+
+<h3>Jhumka Earrings</h3>
+
+<p>
+Beautiful Indian gold-tone jhumkas with
+traditional designs and elegant detailing.
+</p>
+
+</div>
+
+
+<!-- 3. TRADITIONAL EARRINGS -->
+
+<div class="card">
+
+<img
+src="Traditional%20Indian%20Earrings%20Elegance.png"
+alt="Beautiful Model Wearing Traditional Indian Earrings"
+loading="eager">
+
+<h3>Traditional Earrings</h3>
+
+<p>
+Classic Indian ethnic earrings inspired by
+traditional jewellery and cultural elegance.
+</p>
+
+</div>
+
+
+<!-- 4. PARTY WEAR EARRINGS -->
+
+<div class="card">
+
+<img
+src="Elegant%20Party%20Wear%20Earrings%20Portrait.png"
+alt="Beautiful Model Wearing Party Wear Earrings"
+loading="eager">
+
+<h3>Party Wear Earrings</h3>
+
+<p>
+Stylish and sparkling statement earrings
+for parties, celebrations and special events.
+</p>
+
+</div>
+
+
+<!-- 5. BRIDAL EARRINGS -->
+
+<div class="card">
+
+<img
+src="Elegant%20Bridal%20Jewelry%20Portrait.png"
+alt="Beautiful Bride Wearing Bridal Earrings"
+loading="eager">
+
+<h3>Bridal Earrings</h3>
+
+<p>
+Royal bridal earrings with beautiful stones,
+pearls and traditional wedding designs.
+</p>
+
+</div>
+
+
+<!-- 6. HOOP EARRINGS -->
+
+<div class="card">
+
+<img
+src="Radiant%20Hoop%20Earrings%20Portrait.png"
+alt="Beautiful Model Wearing Hoop Earrings"
+loading="eager">
+
+<h3>Hoop Earrings</h3>
+
+<p>
+Modern and fashionable circular earrings
+for elegant everyday and party looks.
+</p>
+
+</div>
+
+</div>
+
+
+<!-- WHOLESALE ENQUIRY -->
+
+<div class="enquiry">
+
+<h2>Wholesale Enquiries</h2>
+
+<p>
+Looking for artificial earrings in bulk?
+Contact Chandan International for product
+details, wholesale requirements and export enquiries.
+</p>
+
+<a class="button" href="business-enquiries.html">
+Send Business Enquiry →
+</a>
+
+</div>
+
+
+<!-- BACK LINK -->
+
+<div class="back-link">
+
+<a href="fashion-accessories.html">
+← Back to Bindi & Jewellery
+</a>
+
+</div>
+
 </main>
+
+
+<!-- FOOTER -->
 
 <footer>
 © Chandan International | Import • Export • Global Trade
