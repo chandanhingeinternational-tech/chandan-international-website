@@ -1,42 +1,302 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Velvet Bindi Collection | Chandan International</title>
+
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#fff8f5;color:#333}
-header{background:#702044;color:white;text-align:center;padding:30px 15px}
-main{max-width:950px;margin:30px auto;padding:20px}
-h2{color:#702044}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:white;padding:22px;border-radius:12px;text-align:center;box-shadow:0 2px 10px #ddd}
-.icon{font-size:38px}
-a{color:#702044;font-weight:bold}
-footer{text-align:center;background:#702044;color:white;padding:18px}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff8f5;
+    color: #30243a;
+}
+
+header {
+    background: linear-gradient(135deg, #702044, #a52b65);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 29px;
+}
+
+header p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 28px 18px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    color: #702044;
+    font-size: 23px;
+}
+
+.section-title p {
+    color: #666;
+    font-size: 14px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+    text-align: center;
+    padding-bottom: 16px;
+}
+
+.photo-link {
+    display: block;
+    width: 100%;
+    background: #f5e9ef;
+}
+
+.photo-link img {
+    display: block;
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    object-position: center 38%;
+    cursor: pointer;
+}
+
+.card h3 {
+    color: #702044;
+    font-size: 17px;
+    margin: 15px 8px 6px;
+}
+
+.card p {
+    color: #666;
+    font-size: 13px;
+    margin: 0 8px;
+}
+
+.click-note {
+    display: inline-block;
+    margin-top: 12px;
+    color: #a32960;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.enquiry {
+    margin-top: 35px;
+    padding: 22px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.enquiry h2 {
+    color: #702044;
+}
+
+.enquiry a {
+    display: inline-block;
+    background: #d7a923;
+    color: #241b12;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #702044;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+footer {
+    margin-top: 30px;
+    padding: 18px;
+    text-align: center;
+    background: #702044;
+    color: white;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .photo-link img {
+        height: 210px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery {
+        gap: 12px;
+    }
+
+    .photo-link img {
+        height: 165px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Velvet Bindi Collection</h1>
-<p>Chandan International | Indian Traditional Products</p>
+    <h1>Velvet Bindi Collection</h1>
+    <p>Chandan International | Indian Traditional Products</p>
 </header>
+
 <main>
-<h2>Our Velvet Bindi Categories</h2>
-<p>Explore soft-finish velvet-style bindi options in traditional colours and designs. Product options can be discussed according to buyer requirements.</p>
-<div class="grid">
-<div class="card"><div class="icon">🔴</div><h3>Red Velvet Bindi</h3><p>Classic red colour styles.</p></div>
-<div class="card"><div class="icon">⚫</div><h3>Black Velvet Bindi</h3><p>Traditional black styles.</p></div>
-<div class="card"><div class="icon">🌸</div><h3>Maroon Velvet Bindi</h3><p>Elegant maroon colour options.</p></div>
-<div class="card"><div class="icon">🟢</div><h3>Green Velvet Bindi</h3><p>Traditional green styles.</p></div>
-<div class="card"><div class="icon">✨</div><h3>Decorative Velvet Bindi</h3><p>Decorative design options.</p></div>
-<div class="card"><div class="icon">🌈</div><h3>Multicolour Velvet Bindi</h3><p>Different colour choices.</p></div>
+
+<div class="section-title">
+    <h2>Our Velvet Bindi Collection</h2>
+    <p>
+        Explore our beautiful velvet bindi collection
+        in traditional colours and decorative designs.
+    </p>
 </div>
-<h2>Wholesale Enquiries</h2>
-<p>For product details, bulk requirements and sourcing enquiries, please contact us.</p>
-<p><a href="business-enquiries.html">Send a Business Enquiry</a></p>
-<p><a href="fashion-accessories.html">← Back to Bindi & Jewellery</a></p>
+
+<div class="gallery">
+
+    <!-- 1 RED VELVET BINDI -->
+    <div class="card">
+        <a class="photo-link"
+           href="Red%20Velvet%20Bindi.png" target="_blank">
+            <img src="Red%20Velvet%20Bindi.png"
+                 alt="Red Velvet Bindi Model"
+                 loading="eager">
+        </a>
+        <h3>Red Velvet Bindi</h3>
+        <p>Classic red velvet styles</p>
+        <span class="click-note">Click Photo to View</span>
+    </div>
+
+    <!-- 2 BLACK VELVET BINDI -->
+    <div class="card">
+        <a class="photo-link"
+           href="Black%20Velvet%20Bindi.png" target="_blank">
+            <img src="Black%20Velvet%20Bindi.png"
+                 alt="Black Velvet Bindi Model"
+                 loading="eager">
+        </a>
+        <h3>Black Velvet Bindi</h3>
+        <p>Elegant traditional black styles</p>
+        <span class="click-note">Click Photo to View</span>
+    </div>
+
+    <!-- 3 MAROON VELVET BINDI -->
+    <div class="card">
+        <a class="photo-link"
+           href="Maroon%20Velvet%20Bindi.png" target="_blank">
+            <img src="Maroon%20Velvet%20Bindi.png"
+                 alt="Maroon Velvet Bindi Model"
+                 loading="eager">
+        </a>
+        <h3>Maroon Velvet Bindi</h3>
+        <p>Beautiful maroon colour styles</p>
+        <span class="click-note">Click Photo to View</span>
+    </div>
+
+    <!-- 4 GREEN VELVET BINDI -->
+    <div class="card">
+        <a class="photo-link"
+           href="Green%20Velvet%20Bindi.png" target="_blank">
+            <img src="Green%20Velvet%20Bindi.png"
+                 alt="Green Velvet Bindi Model"
+                 loading="eager">
+        </a>
+        <h3>Green Velvet Bindi</h3>
+        <p>Traditional green colour styles</p>
+        <span class="click-note">Click Photo to View</span>
+    </div>
+
+    <!-- 5 DECORATIVE VELVET BINDI -->
+    <div class="card">
+        <a class="photo-link"
+           href="Decorative%20Velvet%20Bindi.png" target="_blank">
+            <img src="Decorative%20Velvet%20Bindi.png"
+                 alt="Decorative Velvet Bindi Model"
+                 loading="eager">
+        </a>
+        <h3>Decorative Velvet Bindi</h3>
+        <p>Beautiful decorative designs</p>
+        <span class="click-note">Click Photo to View</span>
+    </div>
+
+    <!-- 6 MULTICOLOUR VELVET BINDI -->
+    <div class="card">
+        <a class="photo-link"
+           href="Multicolour%20Velvet%20Bindi.png" target="_blank">
+            <img src="Multicolour%20Velvet%20Bindi.png"
+                 alt="Multicolour Velvet Bindi Model"
+                 loading="eager">
+        </a>
+        <h3>Multicolour Velvet Bindi</h3>
+        <p>Different colourful designs</p>
+        <span class="click-note">Click Photo to View</span>
+    </div>
+
+</div>
+
+<div class="enquiry">
+    <h2>Wholesale Enquiries</h2>
+    <p>
+        For product details, bulk requirements and
+        business enquiries, please contact us.
+    </p>
+    <a href="business-enquiries.html">
+        Send Business Enquiry →
+    </a>
+</div>
+
+<a class="back-link" href="fashion-accessories.html">
+    ← Back to Bindi & Jewellery
+</a>
+
 </main>
-<footer>© Chandan International</footer>
+
+<footer>
+    © 2026 Chandan International |
+    Import • Export • Global Trade
+</footer>
+
 </body>
 </html>
