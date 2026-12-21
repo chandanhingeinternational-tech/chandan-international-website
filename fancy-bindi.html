@@ -1,42 +1,317 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Fancy Bindi Collection | Chandan International</title>
+
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#fff8f5;color:#333}
-header{background:#8b1745;color:white;text-align:center;padding:30px 15px}
-main{max-width:950px;margin:30px auto;padding:20px}
-h2{color:#8b1745}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:white;padding:22px;border-radius:12px;text-align:center;box-shadow:0 2px 10px #ddd}
-.icon{font-size:38px}
-a{color:#8b1745;font-weight:bold}
-footer{text-align:center;background:#8b1745;color:white;padding:18px}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff8f5;
+    color: #30243a;
+}
+
+header {
+    background: linear-gradient(135deg, #74143e, #a52b65);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 29px;
+}
+
+header p {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 28px 18px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    font-size: 23px;
+    color: #791744;
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* THREE MODELS IN EACH ROW */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+    text-align: center;
+    padding-bottom: 16px;
+    transition: box-shadow 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+
+/* MODEL PHOTOS */
+
+.photo-link {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: #f5e9ef;
+}
+
+.photo-link img {
+    display: block;
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    object-position: center 38%;
+    cursor: pointer;
+}
+
+.card h3 {
+    color: #801744;
+    font-size: 17px;
+    margin: 15px 8px 6px;
+}
+
+.card p {
+    color: #666;
+    font-size: 13px;
+    margin: 0 8px;
+}
+
+.click-note {
+    display: inline-block;
+    margin-top: 12px;
+    color: #a32960;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.enquiry {
+    margin-top: 35px;
+    padding: 22px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.enquiry h2 {
+    color: #801744;
+}
+
+.enquiry a {
+    display: inline-block;
+    background: #d7a923;
+    color: #241b12;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 30px;
+    padding: 18px;
+    text-align: center;
+    background: #74143e;
+    color: white;
+    font-size: 13px;
+}
+
+/* TABLET */
+
+@media (max-width: 750px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .photo-link img {
+        height: 210px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .photo-link img {
+        height: 165px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Fancy Bindi Collection</h1>
-<p>Chandan International | Indian Traditional Products</p>
+    <h1>Fancy Bindi Collection</h1>
+    <p>Chandan International | Indian Traditional Products</p>
 </header>
+
 <main>
-<h2>Our Fancy Bindi Categories</h2>
-<p>Explore decorative and traditional fancy bindi styles for different occasions. Product options can be discussed according to buyer requirements.</p>
-<div class="grid">
-<div class="card"><div class="icon">💎</div><h3>Stone Fancy Bindi</h3><p>Decorative stone-style designs.</p></div>
-<div class="card"><div class="icon">✨</div><h3>Designer Bindi</h3><p>Attractive designer patterns.</p></div>
-<div class="card"><div class="icon">🌸</div><h3>Floral Bindi</h3><p>Flower-inspired designs.</p></div>
-<div class="card"><div class="icon">🔴</div><h3>Traditional Fancy Bindi</h3><p>Traditional Indian styles.</p></div>
-<div class="card"><div class="icon">🌈</div><h3>Multicolour Fancy Bindi</h3><p>Colourful decorative options.</p></div>
-<div class="card"><div class="icon">👰</div><h3>Occasion Wear Bindi</h3><p>Styles for festive and special occasions.</p></div>
-</div>
-<h2>Wholesale Enquiries</h2>
-<p>For product details, bulk requirements and sourcing enquiries, please contact us.</p>
-<p><a href="business-enquiries.html">Send a Business Enquiry</a></p>
-<p><a href="fashion-accessories.html">← Back to Bindi & Jewellery</a></p>
+
+    <div class="section-title">
+        <h2>Our Fancy Bindi Collection</h2>
+        <p>
+            Explore our beautiful traditional and designer
+            fancy bindi collections.
+        </p>
+    </div>
+
+    <div class="gallery">
+
+        <!-- 1. STONE FANCY BINDI -->
+        <div class="card">
+            <a class="photo-link"
+               href="Stone%20Fancy%20Bindi%20Beauty%20Ad.png"
+               target="_blank">
+                <img
+                src="Stone%20Fancy%20Bindi%20Beauty%20Ad.png"
+                alt="Stone Fancy Bindi Model"
+                loading="eager">
+            </a>
+            <h3>Stone Fancy Bindi</h3>
+            <p>Beautiful stone-style designs</p>
+            <span class="click-note">Click Photo to View</span>
+        </div>
+
+        <!-- 2. DESIGNER BINDI -->
+        <div class="card">
+            <a class="photo-link"
+               href="Designer%20Bindi%20Beauty%20Close-Up.png"
+               target="_blank">
+                <img
+                src="Designer%20Bindi%20Beauty%20Close-Up.png"
+                alt="Designer Bindi Model"
+                loading="eager">
+            </a>
+            <h3>Designer Bindi</h3>
+            <p>Attractive designer patterns</p>
+            <span class="click-note">Click Photo to View</span>
+        </div>
+
+        <!-- 3. FLORAL BINDI -->
+        <div class="card">
+            <a class="photo-link"
+               href="Floral%20Bindi%20Beauty%20Portrait.png"
+               target="_blank">
+                <img
+                src="Floral%20Bindi%20Beauty%20Portrait.png"
+                alt="Floral Bindi Model"
+                loading="eager">
+            </a>
+            <h3>Floral Bindi</h3>
+            <p>Beautiful flower-inspired designs</p>
+            <span class="click-note">Click Photo to View</span>
+        </div>
+
+        <!-- 4. TRADITIONAL FANCY BINDI -->
+        <div class="card">
+            <a class="photo-link"
+               href="Traditional%20Fancy%20Bindi%20Beauty%20Ad.png"
+               target="_blank">
+                <img
+                src="Traditional%20Fancy%20Bindi%20Beauty%20Ad.png"
+                alt="Traditional Fancy Bindi Model"
+                loading="eager">
+            </a>
+            <h3>Traditional Fancy Bindi</h3>
+            <p>Elegant traditional Indian styles</p>
+            <span class="click-note">Click Photo to View</span>
+        </div>
+
+        <!-- 5. MULTICOLOUR FANCY BINDI -->
+        <div class="card">
+            <a class="photo-link"
+               href="Multicolour%20Fancy%20Bindi%20Beauty%20Close-Up.png"
+               target="_blank">
+                <img
+                src="Multicolour%20Fancy%20Bindi%20Beauty%20Close-Up.png"
+                alt="Multicolour Fancy Bindi Model"
+                loading="eager">
+            </a>
+            <h3>Multicolour Fancy Bindi</h3>
+            <p>Colourful decorative bindi designs</p>
+            <span class="click-note">Click Photo to View</span>
+        </div>
+
+        <!-- 6. OCCASION WEAR BINDI -->
+        <div class="card">
+            <a class="photo-link"
+               href="Occasion%20Wear%20Bindi%20Beauty%20Portrait.png"
+               target="_blank">
+                <img
+                src="Occasion%20Wear%20Bindi%20Beauty%20Portrait.png"
+                alt="Occasion Wear Bindi Model"
+                loading="eager">
+            </a>
+            <h3>Occasion Wear Bindi</h3>
+            <p>Special festive and occasion designs</p>
+            <span class="click-note">Click Photo to View</span>
+        </div>
+
+    </div>
+
+    <div class="enquiry">
+        <h2>Wholesale Enquiries</h2>
+        <p>
+            For product details, bulk orders and business enquiries,
+            please contact Chandan International.
+        </p>
+        <a href="business-enquiries.html">
+            Send Business Enquiry →
+        </a>
+    </div>
+
 </main>
-<footer>© Chandan International</footer>
+
+<footer>
+    © 2026 Chandan International | Import • Export • Global Trade
+</footer>
+
 </body>
 </html>
