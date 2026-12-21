@@ -55,7 +55,10 @@ main {
 .section-title p {
     color: #666;
     font-size: 14px;
+    line-height: 1.6;
 }
+
+/* PRODUCT GALLERY */
 
 .gallery {
     display: grid;
@@ -75,6 +78,7 @@ main {
 .photo-link {
     display: block;
     width: 100%;
+    overflow: hidden;
     background: #f5e9ef;
 }
 
@@ -97,6 +101,7 @@ main {
     color: #666;
     font-size: 13px;
     margin: 0 8px;
+    line-height: 1.5;
 }
 
 .click-note {
@@ -106,6 +111,8 @@ main {
     font-size: 12px;
     font-weight: bold;
 }
+
+/* ENQUIRY */
 
 .enquiry {
     margin-top: 35px;
@@ -117,6 +124,11 @@ main {
 
 .enquiry h2 {
     color: #702044;
+}
+
+.enquiry p {
+    color: #555;
+    line-height: 1.6;
 }
 
 .enquiry a {
@@ -131,7 +143,7 @@ main {
 
 .back-link {
     display: inline-block;
-    margin-top: 20px;
+    margin-top: 22px;
     color: #702044;
     font-weight: bold;
     text-decoration: none;
@@ -146,6 +158,8 @@ footer {
     font-size: 13px;
 }
 
+/* TABLET */
+
 @media (max-width: 750px) {
     .gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -156,6 +170,8 @@ footer {
         height: 210px;
     }
 }
+
+/* MOBILE */
 
 @media (max-width: 480px) {
     .gallery {
@@ -196,92 +212,125 @@ footer {
 
 <div class="gallery">
 
-    <!-- 1 RED VELVET BINDI -->
-    <div class="card">
-        <a class="photo-link"
-           href="Red%20Velvet%20Bindi.png" target="_blank">
-            <img src="Red%20Velvet%20Bindi.png"
-                 alt="Red Velvet Bindi Model"
-                 loading="eager">
-        </a>
-        <h3>Red Velvet Bindi</h3>
-        <p>Classic red velvet styles</p>
-        <span class="click-note">Click Photo to View</span>
-    </div>
+<!-- 1 BLACK VELVET BINDI -->
 
-    <!-- 2 BLACK VELVET BINDI -->
-    <div class="card">
-        <a class="photo-link"
-           href="Black%20Velvet%20Bindi.png" target="_blank">
-            <img src="Black%20Velvet%20Bindi.png"
-                 alt="Black Velvet Bindi Model"
-                 loading="eager">
-        </a>
-        <h3>Black Velvet Bindi</h3>
-        <p>Elegant traditional black styles</p>
-        <span class="click-note">Click Photo to View</span>
-    </div>
+<div class="card">
+    <a class="photo-link"
+       href="Black%20Velvet%20Bindi%20Beauty%20Ad.png"
+       target="_blank">
+        <img
+        src="Black%20Velvet%20Bindi%20Beauty%20Ad.png"
+        alt="Black Velvet Bindi Model"
+        loading="eager">
+    </a>
 
-    <!-- 3 MAROON VELVET BINDI -->
-    <div class="card">
-        <a class="photo-link"
-           href="Maroon%20Velvet%20Bindi.png" target="_blank">
-            <img src="Maroon%20Velvet%20Bindi.png"
-                 alt="Maroon Velvet Bindi Model"
-                 loading="eager">
-        </a>
-        <h3>Maroon Velvet Bindi</h3>
-        <p>Beautiful maroon colour styles</p>
-        <span class="click-note">Click Photo to View</span>
-    </div>
+    <h3>Black Velvet Bindi</h3>
+    <p>Elegant traditional black styles</p>
+    <span class="click-note">Click Photo to View</span>
+</div>
 
-    <!-- 4 GREEN VELVET BINDI -->
-    <div class="card">
-        <a class="photo-link"
-           href="Green%20Velvet%20Bindi.png" target="_blank">
-            <img src="Green%20Velvet%20Bindi.png"
-                 alt="Green Velvet Bindi Model"
-                 loading="eager">
-        </a>
-        <h3>Green Velvet Bindi</h3>
-        <p>Traditional green colour styles</p>
-        <span class="click-note">Click Photo to View</span>
-    </div>
 
-    <!-- 5 DECORATIVE VELVET BINDI -->
-    <div class="card">
-        <a class="photo-link"
-           href="Decorative%20Velvet%20Bindi.png" target="_blank">
-            <img src="Decorative%20Velvet%20Bindi.png"
-                 alt="Decorative Velvet Bindi Model"
-                 loading="eager">
-        </a>
-        <h3>Decorative Velvet Bindi</h3>
-        <p>Beautiful decorative designs</p>
-        <span class="click-note">Click Photo to View</span>
-    </div>
+<!-- 2 DECORATIVE VELVET BINDI -->
 
-    <!-- 6 MULTICOLOUR VELVET BINDI -->
-    <div class="card">
-        <a class="photo-link"
-           href="Multicolour%20Velvet%20Bindi.png" target="_blank">
-            <img src="Multicolour%20Velvet%20Bindi.png"
-                 alt="Multicolour Velvet Bindi Model"
-                 loading="eager">
-        </a>
-        <h3>Multicolour Velvet Bindi</h3>
-        <p>Different colourful designs</p>
-        <span class="click-note">Click Photo to View</span>
-    </div>
+<div class="card">
+    <a class="photo-link"
+       href="Decorative%20Velvet%20Bindi%20Beauty%20Portrait.png"
+       target="_blank">
+        <img
+        src="Decorative%20Velvet%20Bindi%20Beauty%20Portrait.png"
+        alt="Decorative Velvet Bindi Model"
+        loading="eager">
+    </a>
+
+    <h3>Decorative Velvet Bindi</h3>
+    <p>Beautiful decorative designs</p>
+    <span class="click-note">Click Photo to View</span>
+</div>
+
+
+<!-- 3 GREEN VELVET BINDI -->
+
+<div class="card">
+    <a class="photo-link"
+       href="Green%20Velvet%20Bindi%20Beauty%20Close-Up.png"
+       target="_blank">
+        <img
+        src="Green%20Velvet%20Bindi%20Beauty%20Close-Up.png"
+        alt="Green Velvet Bindi Model"
+        loading="eager">
+    </a>
+
+    <h3>Green Velvet Bindi</h3>
+    <p>Traditional green colour styles</p>
+    <span class="click-note">Click Photo to View</span>
+</div>
+
+
+<!-- 4 MAROON VELVET BINDI -->
+
+<div class="card">
+    <a class="photo-link"
+       href="Maroon%20Velvet%20Bindi%20Beauty%20Close-Up.png"
+       target="_blank">
+        <img
+        src="Maroon%20Velvet%20Bindi%20Beauty%20Close-Up.png"
+        alt="Maroon Velvet Bindi Model"
+        loading="eager">
+    </a>
+
+    <h3>Maroon Velvet Bindi</h3>
+    <p>Beautiful maroon colour styles</p>
+    <span class="click-note">Click Photo to View</span>
+</div>
+
+
+<!-- 5 MULTICOLOUR VELVET BINDI -->
+
+<div class="card">
+    <a class="photo-link"
+       href="Multicolor%20Velvet%20Floral%20Bindi.png"
+       target="_blank">
+        <img
+        src="Multicolor%20Velvet%20Floral%20Bindi.png"
+        alt="Multicolour Velvet Bindi Model"
+        loading="eager">
+    </a>
+
+    <h3>Multicolour Velvet Bindi</h3>
+    <p>Colourful floral velvet designs</p>
+    <span class="click-note">Click Photo to View</span>
+</div>
+
+
+<!-- 6 RED VELVET BINDI -->
+
+<div class="card">
+    <a class="photo-link"
+       href="Red%20Velvet%20Bindi%20Beauty%20Portrait.png"
+       target="_blank">
+        <img
+        src="Red%20Velvet%20Bindi%20Beauty%20Portrait.png"
+        alt="Red Velvet Bindi Model"
+        loading="eager">
+    </a>
+
+    <h3>Red Velvet Bindi</h3>
+    <p>Classic red velvet styles</p>
+    <span class="click-note">Click Photo to View</span>
+</div>
 
 </div>
 
+<!-- WHOLESALE ENQUIRY -->
+
 <div class="enquiry">
     <h2>Wholesale Enquiries</h2>
+
     <p>
         For product details, bulk requirements and
         business enquiries, please contact us.
     </p>
+
     <a href="business-enquiries.html">
         Send Business Enquiry →
     </a>
