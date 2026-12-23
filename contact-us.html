@@ -19,10 +19,13 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* COMPACT CONTACT PAGE */
+
 .contact-page {
     width: 100%;
-    max-width: 1774px;
-    margin: auto;
+    max-width: 1200px;
+    aspect-ratio: 1774 / 887;
+    margin: 20px auto;
     position: relative;
     line-height: 0;
 }
@@ -30,10 +33,11 @@ body {
 .contact-banner {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: contain;
 }
 
-/* ALL CLICKABLE BUTTONS */
+/* ALL CLICKABLE AREAS */
 
 .click-area {
     position: absolute;
@@ -41,7 +45,9 @@ body {
     z-index: 5;
     cursor: pointer;
     background: transparent;
+    border: none;
     border-radius: 10px;
+    text-decoration: none;
 }
 
 /* TOP NAVIGATION */
@@ -106,25 +112,26 @@ body {
     height: 12%;
 }
 
-/* BUTTON HOVER */
+/* REMOVE WHITE HOVER RECTANGLE */
 
 .click-area:hover {
-    outline: 3px solid rgba(255,255,255,0.8);
-    background: rgba(255,255,255,0.08);
+    background: transparent;
+    outline: none;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
 
     .contact-page {
         width: 100%;
+        margin: 5px auto;
     }
 
     .click-area:hover {
         outline: none;
+        background: transparent;
     }
-
 }
 
 </style>
@@ -134,15 +141,13 @@ body {
 
 <div class="contact-page">
 
-    <!-- YOUR ORIGINAL CONTACT BANNER IMAGE -->
-
     <img
         class="contact-banner"
         src="Chandan%20International%20Global%20Trade%20Contact%20Banner%204.png"
-        alt="Chandan International Contact Us - Import Export Global Trade"
+        alt="Chandan International Contact Us"
     >
 
-    <!-- TOP NAVIGATION LINKS -->
+    <!-- NAVIGATION -->
 
     <a class="click-area home-link"
        href="index.html"
@@ -162,7 +167,7 @@ body {
 
     <a class="click-area inquiry-link"
        href="business-enquiries.html"
-       aria-label="Business Inquiry"></a>
+       aria-label="Inquiry"></a>
 
     <a class="click-area contact-link"
        href="contact-us.html"
@@ -172,17 +177,19 @@ body {
 
     <a
        class="click-area whatsapp-link"
-       href="https://wa.me/919764409105"
+       href="https://wa.me/919764409105?text=Hello%20Chandan%20International,%20I%20am%20interested%20in%20your%20business."
        target="_blank"
        rel="noopener noreferrer"
        aria-label="WhatsApp Inquiry">
     </a>
 
-    <!-- EMAIL INQUIRY -->
+    <!-- GMAIL COMPOSE -->
 
     <a
        class="click-area email-link"
-       href="mailto:YOUR_VALID_EMAIL_HERE"
+       href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international%40gmail.com&su=Business%20Inquiry%20-%20Chandan%20International"
+       target="_blank"
+       rel="noopener noreferrer"
        aria-label="Email Inquiry">
     </a>
 
