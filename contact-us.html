@@ -4,376 +4,464 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Contact Us | Chandan International</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: #ffffff;
-    min-height: 100vh;
-    background: #102438;
+html,body{
+ width:100%;
+ min-height:100%;
+ font-family:Arial,Helvetica,sans-serif;
 }
 
-.page-bg {
-    min-height: 100vh;
-    background:
-      linear-gradient(rgba(5, 20, 35, 0.78), rgba(5, 20, 35, 0.85)),
-      url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2000&q=85");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    padding-bottom: 30px;
+body{
+ color:#183047;
+ background:#eaf0f7;
 }
 
-header {
-    background: rgba(5, 20, 35, 0.88);
-    border-bottom: 1px solid rgba(255,255,255,0.2);
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+.page-bg{
+ min-height:100vh;
+ min-height:100svh;
+ display:flex;
+ flex-direction:column;
+ background:
+ linear-gradient(rgba(5,20,45,.78),rgba(5,20,45,.82)),
+ url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2000&q=85");
+ background-size:cover;
+ background-position:center;
 }
 
-.logo h2 {
-    font-size: 25px;
-    color: #ffffff;
-    letter-spacing: 1px;
+/* HEADER */
+
+header{
+ min-height:65px;
+ background:#06265b;
+ border-bottom:3px solid #e7bd32;
+ padding:8px 4%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
 }
 
-.logo p {
-    color: #e7bd73;
-    font-size: 13px;
-    margin-top: 5px;
+.logo h2{
+ color:white;
+ font-size:21px;
+ letter-spacing:.5px;
 }
 
-nav {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
+.logo p{
+ color:#f2c75b;
+ font-size:11px;
+ margin-top:3px;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: bold;
+nav{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:19px;
+ flex-wrap:wrap;
 }
 
-nav a:hover {
-    color: #e7bd73;
+nav a{
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:13px;
 }
 
-.hero {
-    text-align: center;
-    padding: 65px 20px 35px;
+nav a:hover{
+ color:#ffcf42;
 }
 
-.hero h1 {
-    font-size: clamp(36px, 6vw, 58px);
-    margin-bottom: 15px;
-    color: #ffffff;
-    text-shadow: 2px 3px 8px #000;
+/* HERO */
+
+.hero{
+ text-align:center;
+ padding:13px 15px 8px;
+ color:white;
 }
 
-.hero p {
-    font-size: 18px;
-    line-height: 1.7;
-    color: #f2f2f2;
+.hero h1{
+ font-size:34px;
+ margin-bottom:5px;
+ text-shadow:2px 2px 5px #000;
 }
 
-.gold-line {
-    width: 90px;
-    height: 4px;
-    background: #e7bd73;
-    margin: 22px auto;
-    border-radius: 5px;
+.gold-line{
+ width:65px;
+ height:3px;
+ background:#e7bd73;
+ margin:8px auto;
+ border-radius:5px;
 }
 
-.contact-card {
-    width: min(1050px, 90%);
-    margin: 20px auto;
-    padding: 35px;
-    background: rgba(255,255,255,0.96);
-    color: #183047;
-    border-radius: 18px;
-    border-top: 5px solid #d5a64d;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+.hero p{
+ font-size:13px;
+ line-height:1.5;
 }
 
-.contact-card h2 {
-    text-align: center;
-    color: #173653;
-    font-size: 28px;
-    margin-bottom: 12px;
+/* CONTACT CARD */
+
+.contact-card{
+ width:min(900px,94%);
+ margin:8px auto;
+ padding:18px 24px;
+ background:rgba(255,255,255,.97);
+ border-radius:13px;
+ border-top:4px solid #d5a64d;
+ box-shadow:0 10px 30px rgba(0,0,0,.3);
 }
 
-.subtitle {
-    text-align: center;
-    color: #566575;
-    margin-bottom: 28px;
-    line-height: 1.6;
+.contact-card h2{
+ text-align:center;
+ color:#173653;
+ font-size:22px;
+ margin-bottom:5px;
 }
 
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+.subtitle{
+ text-align:center;
+ color:#566575;
+ font-size:12px;
+ margin-bottom:13px;
+ line-height:1.5;
 }
 
-.info-box {
-    background: #f1f5f8;
-    border: 1px solid #dce5ec;
-    border-radius: 12px;
-    padding: 22px;
+/* INFORMATION GRID */
+
+.info-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
 }
 
-.info-box h3 {
-    color: #a36d20;
-    margin-bottom: 10px;
-    font-size: 17px;
+.info-box{
+ background:#f1f5f8;
+ border:1px solid #dce5ec;
+ border-left:4px solid #d5a64d;
+ border-radius:8px;
+ padding:11px 14px;
+ min-height:66px;
 }
 
-.info-box p {
-    color: #263d52;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
+.info-box h3{
+ color:#a36d20;
+ font-size:13px;
+ margin-bottom:5px;
 }
 
-.info-box a {
-    color: #174e7a;
-    text-decoration: none;
-    font-weight: bold;
+.info-box p{
+ color:#263d52;
+ font-size:13px;
+ line-height:1.45;
+ overflow-wrap:anywhere;
 }
 
-.action-buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-top: 28px;
+.info-box a{
+ color:#174e7a;
+ text-decoration:none;
+ font-weight:bold;
 }
 
-.action-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 13px;
-    padding: 19px 15px;
-    border-radius: 9px;
-    color: white;
-    text-decoration: none;
-    font-size: 18px;
-    font-weight: bold;
-    transition: 0.3s;
+/* ACTION BUTTONS */
+
+.action-buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:14px;
 }
 
-.action-btn:hover {
-    transform: translateY(-3px);
-    filter: brightness(1.08);
+.action-btn{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ padding:12px;
+ border-radius:7px;
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+ font-weight:bold;
+ transition:.2s;
 }
 
-.whatsapp {
-    background: #159b55;
+.action-btn:hover{
+ transform:translateY(-2px);
+ filter:brightness(1.1);
 }
 
-.email {
-    background: #1769aa;
+.whatsapp{
+ background:#159b55;
 }
 
-.btn-icon {
-    font-size: 25px;
+.email{
+ background:#1769aa;
 }
 
-.btn-arrow {
-    font-size: 23px;
-    margin-left: auto;
+.btn-icon{
+ font-size:20px;
 }
 
-.business {
-    width: min(1050px, 90%);
-    margin: 25px auto;
-    padding: 30px 20px;
-    background: rgba(8, 30, 49, 0.92);
-    border: 1px solid rgba(231,189,115,0.6);
-    border-radius: 15px;
-    text-align: center;
+.btn-arrow{
+ font-size:18px;
+ margin-left:auto;
 }
 
-.business h2 {
-    color: #e7bd73;
-    font-size: 25px;
-    margin-bottom: 13px;
+/* FOOTER */
+
+footer{
+ margin-top:auto;
+ text-align:center;
+ padding:10px 12px;
+ background:rgba(3,15,40,.96);
+ color:white;
+ font-size:11px;
+ line-height:1.6;
+ border-top:2px solid #d5a64d;
 }
 
-.business p {
-    line-height: 1.8;
-    color: #ffffff;
+footer strong{
+ color:#e7bd73;
+ font-size:13px;
 }
 
-footer {
-    text-align: center;
-    padding: 25px 15px;
-    background: rgba(3, 15, 27, 0.94);
-    color: #e5e5e5;
-    line-height: 1.8;
-    font-size: 14px;
+/* RESPONSIVE */
+
+@media(max-width:700px){
+
+ header{
+  flex-direction:column;
+  padding:10px;
+  gap:10px;
+ }
+
+ nav{
+  gap:12px;
+ }
+
+ nav a{
+  font-size:12px;
+ }
+
+ .hero h1{
+  font-size:29px;
+ }
+
+ .contact-card{
+  padding:15px 12px;
+ }
+
+ .info-box{
+  padding:10px;
+ }
+
+ .info-box p{
+  font-size:12px;
+ }
+
 }
 
-footer strong {
-    color: #e7bd73;
+@media(max-width:420px){
+
+ .info-grid{
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+ }
+
+ .info-box{
+  min-height:75px;
+ }
+
+ .action-btn{
+  font-size:12px;
+  padding:11px 5px;
+ }
+
+ .logo h2{
+  font-size:18px;
+ }
+
 }
 
-@media (max-width: 650px) {
-    header {
-        justify-content: center;
-        text-align: center;
-    }
+/* Short desktop screens */
+@media(min-width:701px) and (max-height:650px){
 
-    nav {
-        justify-content: center;
-        gap: 15px;
-    }
+ header{
+  min-height:55px;
+ }
 
-    .info-grid,
-    .action-buttons {
-        grid-template-columns: 1fr;
-    }
+ .hero{
+  padding:7px 10px 4px;
+ }
 
-    .contact-card {
-        padding: 24px 18px;
-    }
+ .hero h1{
+  font-size:28px;
+ }
 
-    .hero {
-        padding-top: 45px;
-    }
+ .contact-card{
+  padding:12px 20px;
+  margin:5px auto;
+ }
 
-    .page-bg {
-        background-attachment: scroll;
-    }
+ .info-box{
+  min-height:55px;
+  padding:8px 12px;
+ }
+
+ footer{
+  padding:6px;
+ }
+
 }
 </style>
 </head>
 
 <body>
+
 <div class="page-bg">
 
-<header>
-    <div class="logo">
-        <h2>CHANDAN INTERNATIONAL</h2>
-        <p>Import • Export • Global Trade</p>
-    </div>
+<!-- HEADER -->
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="index.html">Products</a>
-        <a href="export-services.html">Services</a>
-        <a href="business-enquiries.html">Business Inquiry</a>
-        <a href="contact-us.html">Contact</a>
-    </nav>
+<header>
+
+ <div class="logo">
+  <h2>CHANDAN INTERNATIONAL</h2>
+  <p>IMPORT • EXPORT • GLOBAL TRADE</p>
+ </div>
+
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="consumer-products.html">Products</a>
+  <a href="export-services.html">Services</a>
+  <a href="business-enquiries.html">Inquiry</a>
+  <a href="contact-us.html">Contact Us</a>
+ </nav>
+
 </header>
 
+<!-- HERO -->
+
 <section class="hero">
-    <h1>Contact Us</h1>
-    <div class="gold-line"></div>
-    <p>
-        Let's Connect for Global Business Opportunities<br>
-        Your Trusted Partner in International Trade
-    </p>
+
+ <h1>Contact Us</h1>
+
+ <div class="gold-line"></div>
+
+ <p>
+  We welcome enquiries from buyers, suppliers and business partners worldwide.
+ </p>
+
 </section>
+
+<!-- CONTACT INFORMATION -->
 
 <section class="contact-card">
-    <h2>Get in Touch With Us</h2>
-    <p class="subtitle">
-        We welcome buyers, suppliers, importers, exporters
-        and international business partners.
-    </p>
 
-    <div class="info-grid">
+ <h2>Get in Touch with Chandan International</h2>
 
-        <div class="info-box">
-            <h3>🏢 Company Name</h3>
-            <p>Chandan International</p>
-        </div>
+ <p class="subtitle">
+  Your Trusted Partner in International Trade
+ </p>
 
-        <div class="info-box">
-            <h3>👤 Founder & Proprietor</h3>
-            <p>Chandan Hinge</p>
-        </div>
+ <div class="info-grid">
 
-        <div class="info-box">
-            <h3>📍 Business Address</h3>
-            <p>Wardha, Maharashtra, India</p>
-        </div>
+  <div class="info-box">
+   <h3>🏢 Business Name</h3>
+   <p>Chandan International</p>
+  </div>
 
-        <div class="info-box">
-            <h3>📧 Business Email</h3>
-            <p>
-                <a href="mailto:chandanhinge.international@gmail.com">
-                    chandanhinge.international@gmail.com
-                </a>
-            </p>
-        </div>
+  <div class="info-box">
+   <h3>👤 Owner</h3>
+   <p>Chandan Hinge</p>
+  </div>
 
-        <div class="info-box">
-            <h3>📱 Business WhatsApp</h3>
-            <p>
-                <a href="https://wa.me/919764409105">
-                    +91 9764409105
-                </a>
-            </p>
-        </div>
+  <div class="info-box">
+   <h3>📍 Business Address</h3>
+   <p>Wardha, Maharashtra, India</p>
+  </div>
 
-        <div class="info-box">
-            <h3>🌍 Business Activities</h3>
-            <p>Import • Export • Global Sourcing • Trade Coordination</p>
-        </div>
+  <div class="info-box">
+   <h3>📧 Business Email</h3>
+   <p>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international@gmail.com"
+       target="_blank" rel="noopener">
+       chandanhinge.international@gmail.com
+    </a>
+   </p>
+  </div>
 
-    </div>
+  <div class="info-box">
+   <h3>📱 WhatsApp / Mobile</h3>
+   <p>
+    <a href="https://wa.me/919764409105"
+       target="_blank" rel="noopener">
+       +91 9764409105
+    </a>
+   </p>
+  </div>
 
-    <div class="action-buttons">
+  <div class="info-box">
+   <h3>🌍 Business Activities</h3>
+   <p>
+    Import • Export • Global Sourcing • Trade Coordination
+   </p>
+  </div>
 
-        <a class="action-btn whatsapp"
-           href="https://wa.me/919764409105?text=Hello%20Chandan%20International%2C%20I%20am%20interested%20in%20your%20business."
-           target="_blank" rel="noopener">
-            <span class="btn-icon">☏</span>
-            <span>WhatsApp Inquiry</span>
-            <span class="btn-arrow">➜</span>
-        </a>
+ </div>
 
-        <a class="action-btn email"
-         href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international@gmail.com&su=Business%20Inquiry"
-            <span class="btn-icon">✉</span>
-            <span>Email Inquiry</span>
-            <span class="btn-arrow">➜</span>
-        </a>
+ <!-- INQUIRY BUTTONS -->
 
-    </div>
+ <div class="action-buttons">
+
+  <a class="action-btn whatsapp"
+     href="https://wa.me/919764409105?text=Hello%20Chandan%20International%2C%20I%20am%20interested%20in%20your%20business."
+     target="_blank" rel="noopener">
+
+   <span class="btn-icon">☏</span>
+   <span>WhatsApp Inquiry</span>
+   <span class="btn-arrow">➜</span>
+
+  </a>
+
+  <a class="action-btn email"
+     href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international@gmail.com&su=Business%20Inquiry"
+     target="_blank" rel="noopener">
+
+   <span class="btn-icon">✉</span>
+   <span>Email Inquiry</span>
+   <span class="btn-arrow">➜</span>
+
+  </a>
+
+ </div>
+
 </section>
 
-<section class="business">
-    <h2>Explore Global Trade Opportunities</h2>
-    <p>
-        Import • Export • Global Sourcing • Trade Coordination
-    </p>
-    <p>
-        We welcome buyers, suppliers and international business partners.
-    </p>
-</section>
+<!-- FOOTER -->
 
 <footer>
-    <strong>CHANDAN INTERNATIONAL</strong><br>
-    India | Import & Export Business<br>
-    Wardha, Maharashtra, India<br>
-    © 2026 Chandan International. All Rights Reserved.
+
+ <strong>CHANDAN INTERNATIONAL</strong><br>
+
+ Import • Export • Global Trade<br>
+
+ Wardha, Maharashtra, India<br>
+
+ © 2026 Chandan International. All Rights Reserved.
+
 </footer>
 
 </div>
+
 </body>
 </html>
