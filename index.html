@@ -421,7 +421,7 @@ function sendInquiry(button, method){
  if(method === "whatsapp"){
   window.open("https://wa.me/919764409105?text=" + encodeURIComponent(message), "_blank");
  }else{
-  const subject = encodeURIComponent(type + " - Chandan International");
+  const subject = encodeURIComponent("Subject: " + type + " - " + selectedSubject + " | Chandan International");
   const body = encodeURIComponent(message);
   window.location.href = "https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international@gmail.com&su=" + subject + "&body=" + body;
  }
