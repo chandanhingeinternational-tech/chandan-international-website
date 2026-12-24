@@ -1,392 +1,355 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chandan International | Import Export Global Trade</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{font-family:Arial,Helvetica,sans-serif;background:#f4f6fa;color:#17233b}
 a{text-decoration:none}
-
-header{
- background:#061d49;color:white;min-height:100px;
- display:flex;align-items:center;justify-content:space-between;
- gap:15px;padding:12px 2%;border-bottom:5px solid #ffd400;
- flex-wrap:wrap;
-}
+header{background:#061d49;color:white;min-height:100px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 2%;border-bottom:5px solid #ffd400;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .logo img{width:220px;max-width:100%;height:70px;object-fit:contain;background:white;border-radius:8px;padding:5px}
-
-nav{
- display:flex;align-items:center;justify-content:center;
- gap:7px;flex-wrap:nowrap;white-space:nowrap;
- overflow-x:auto;max-width:100%;
-}
-nav a{
- color:white;font-size:14px;font-weight:bold;
- padding:11px 13px;border:1px solid #ffd400;
- border-radius:5px;flex:0 0 auto;
-}
+nav{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;max-width:100%}
+nav a{color:white;font-size:14px;font-weight:bold;padding:11px 13px;border:1px solid #ffd400;border-radius:5px;flex:0 0 auto}
 nav a:hover{background:#ffd400;color:#061d49}
-
 .contact-buttons{display:flex;gap:12px;flex-wrap:wrap}
-.contact-buttons a{
- display:inline-flex;align-items:center;justify-content:center;gap:9px;
- padding:13px 18px;border-radius:35px;color:white;font-weight:bold;
- font-size:16px;border:2px solid white
-}
+.contact-buttons a{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border-radius:35px;color:white;font-weight:bold;font-size:16px;border:2px solid white}
 .whatsapp{background:#13a538}
 .email{background:#0878ed}
-
-.hero{
- min-height:590px;display:flex;align-items:center;
- background:#061d49 url("chandan-hero.png") center center/cover no-repeat;
-}
-.hero-panel{
- width:40%;min-width:340px;max-width:540px;
- padding:45px 3%;color:white;background:rgba(4,27,69,.94);
- border-right:8px solid #ffd400;min-height:590px;
- display:flex;flex-direction:column;justify-content:center
-}
+.hero{min-height:590px;display:flex;align-items:center;background:#061d49 url("chandan-hero.png") center center/cover no-repeat}
+.hero-panel{width:40%;min-width:340px;max-width:540px;padding:45px 3%;color:white;background:rgba(4,27,69,.94);border-right:8px solid #ffd400;min-height:590px;display:flex;flex-direction:column;justify-content:center}
 .hero h1{font-size:clamp(35px,4vw,58px);line-height:1.08}
 .hero h1 span{color:#ffd400}
 .tagline{font-size:19px;font-weight:bold;margin:20px 0;color:#fff}
 .hero p{font-size:20px;line-height:1.5;font-style:italic;margin-bottom:25px}
-
 .search{display:flex;background:white;border-radius:35px;padding:6px;gap:5px}
 .search input{min-width:0;flex:1;border:0;outline:0;padding:13px;font-size:16px;border-radius:30px}
 .search button{background:#ffd400;border:0;border-radius:30px;padding:12px 20px;font-size:16px;font-weight:bold;cursor:pointer}
-
 .section{padding:55px 4%;max-width:1500px;margin:auto;scroll-margin-top:120px}
 .section h2{text-align:center;color:#08265b;font-size:34px;margin-bottom:12px}
 .subtitle{text-align:center;color:#596579;margin-bottom:32px;font-size:17px}
-
-.about-content{
- display:grid;grid-template-columns:280px 1fr;gap:35px;
- align-items:center;background:white;padding:30px;border-radius:14px;
- box-shadow:0 5px 18px #142b4a16;
-}
+.about-content{display:grid;grid-template-columns:280px 1fr;gap:35px;align-items:center;background:white;padding:30px;border-radius:14px;box-shadow:0 5px 18px #142b4a16}
 .owner-photo{width:100%;max-height:350px;object-fit:cover;border-radius:12px}
 .about-content h3{color:#08265b;font-size:25px;margin-bottom:12px}
 .about-content p{line-height:1.8;margin-bottom:13px;color:#46536a}
 .about-content h4{color:#08265b;margin:15px 0 8px}
-
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card{
- display:block;background:white;border:1px solid #dce2eb;
- border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #142b4a16;
- transition:transform .2s,box-shadow .2s;color:#10244a
-}
+.card{display:block;background:white;border:1px solid #dce2eb;border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #142b4a16;transition:transform .2s,box-shadow .2s;color:#10244a}
 .card:hover{transform:translateY(-5px);box-shadow:0 10px 25px #142b4a25}
-.card-art{
- height:155px;background:linear-gradient(135deg,#09295d,#1766a6);
- display:flex;align-items:center;justify-content:center;
- color:#ffd400;font-size:25px;font-weight:bold;letter-spacing:1px;text-align:center;padding:10px
-}
+.card-art{height:155px;background:linear-gradient(135deg,#09295d,#1766a6);display:flex;align-items:center;justify-content:center;color:#ffd400;font-size:25px;font-weight:bold;letter-spacing:1px;text-align:center;padding:10px}
 .card h3{padding:17px 18px 7px;font-size:21px}
 .card p{padding:0 18px 18px;color:#596579;line-height:1.5}
 .view{display:inline-block;margin:0 18px 18px;padding:10px 16px;background:#ffd400;color:#071d49;border-radius:5px;font-weight:bold}
-.services{background:#eaf0f8}
-
-.inquiry-section{background:#eaf0f8}
+.services,.inquiry-section{background:#eaf0f8}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.inquiry-box{
- background:white;border-radius:13px;padding:25px;
- box-shadow:0 5px 18px #142b4a16;
-}
+.inquiry-box{background:white;border-radius:13px;padding:25px;box-shadow:0 5px 18px #142b4a16}
 .inquiry-box h3{text-align:center;color:#08265b;font-size:24px;margin-bottom:20px}
-.inquiry-box input,.inquiry-box select,.inquiry-box textarea{
- width:100%;padding:12px;margin-bottom:12px;border:1px solid #cbd4e1;
- border-radius:6px;font-size:15px;font-family:Arial;
-}
+.inquiry-box input,.inquiry-box select,.inquiry-box textarea{width:100%;padding:12px;margin-bottom:12px;border:1px solid #cbd4e1;border-radius:6px;font-size:15px;font-family:Arial}
 .inquiry-box textarea{min-height:100px;resize:vertical}
 .inquiry-actions{display:flex;gap:12px;flex-wrap:wrap}
-.inquiry-actions button{
- flex:1;min-width:130px;padding:13px;border:0;border-radius:7px;
- color:white;font-size:15px;font-weight:bold;cursor:pointer;
-}
+.inquiry-actions button{flex:1;min-width:130px;padding:13px;border:0;border-radius:7px;color:white;font-size:15px;font-weight:bold;cursor:pointer}
 .whatsapp-submit{background:#13a538}
 .email-submit{background:#1765c1}
 .form-note{text-align:center;color:#68758a;font-size:13px;margin-top:12px}
 
-.contact-section{
- background:#061d49;color:white;padding:55px 4%;
- text-align:center;scroll-margin-top:120px;
-}
-.contact-section h2{font-size:34px;color:#ffd400;margin-bottom:12px}
-.contact-section .subtitle{color:white}
-.contact-banner{
- width:100%;max-width:1100px;max-height:360px;
- object-fit:cover;border-radius:12px;margin:0 auto 25px;display:block;
-}
-.contact-details{line-height:2;font-size:17px;margin:20px 0}
-.contact-details a{color:#ffd400}
-.contact-section .contact-buttons{justify-content:center}
+/* CONTACT BANNER ON HOME PAGE */
+.home-contact-section{background:#071c59;padding:30px 15px 0}
+.home-contact-banner{position:relative;width:88%;max-width:950px;margin:0 auto;line-height:0}
+.home-contact-banner img{display:block;width:100%;height:auto;border:0}
+.home-click-area{position:absolute;display:block;background:transparent;cursor:pointer;z-index:10}
 
-footer{background:#041432;color:white;text-align:center;padding:30px 15px;line-height:2}
-footer a{color:#ffd400}
+/* CONTACT FOOTER ON HOME PAGE */
+.home-contact-footer{width:100%;background:#041432;color:white;border-top:5px solid #ffd400;padding:35px 5% 20px;text-align:center}
+.home-footer-title{font-size:27px;font-weight:bold;color:#ffd400;margin-bottom:7px}
+.home-footer-tagline{font-size:15px;font-weight:bold;margin-bottom:20px}
+.home-footer-details{max-width:750px;margin:auto;text-align:left;padding:12px 20px}
+.home-footer-row{display:flex;flex-wrap:wrap;gap:8px;padding:12px 5px;border-bottom:1px solid rgba(255,255,255,.2);line-height:1.6;cursor:text;user-select:text;-webkit-user-select:text}
+.home-footer-label{min-width:165px;font-weight:bold;color:#ffd400}
+.home-footer-value{flex:1;min-width:0;overflow-wrap:anywhere;color:white}
+.home-footer-value a{color:white;text-decoration:none}
+.home-footer-value a:hover{color:#ffd400;text-decoration:underline}
+.home-footer-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:22px 0}
+.home-footer-actions a{display:inline-block;padding:12px 22px;border-radius:6px;color:white;font-weight:bold;text-decoration:none}
+.home-footer-whatsapp{background:#13a538}
+.home-footer-email{background:#0878ed}
+.home-footer-bottom{border-top:1px solid rgba(255,255,255,.2);margin-top:20px;padding-top:15px;font-size:13px;color:#d5dbea;line-height:1.8}
 
 @media(max-width:950px){
- header{justify-content:center}
- .logo{justify-content:center}
- .hero-panel{width:55%;min-width:300px}
- .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
- .about-content{grid-template-columns:220px 1fr}
+header{justify-content:center}
+.logo{justify-content:center}
+.hero-panel{width:55%;min-width:300px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-content{grid-template-columns:220px 1fr}
 }
 @media(max-width:600px){
- header{gap:10px;padding:10px}
- .logo img{width:190px;height:60px}
- nav{width:100%;justify-content:flex-start;overflow-x:auto}
- nav a{font-size:12px;padding:9px 10px}
- .hero{background-position:center;min-height:540px}
- .hero-panel{width:100%;min-width:0;max-width:none;min-height:540px;background:rgba(4,27,69,.88)}
- .cards{grid-template-columns:1fr}
- .section h2,.contact-section h2{font-size:28px}
- .about-content{grid-template-columns:1fr;padding:20px}
- .owner-photo{max-width:280px;margin:auto}
- .form-grid{grid-template-columns:1fr}
- .contact-buttons{justify-content:center}
+header{gap:10px;padding:10px}
+.logo img{width:190px;height:60px}
+nav{width:100%;justify-content:flex-start;overflow-x:auto}
+nav a{font-size:12px;padding:9px 10px}
+.hero{background-position:center;min-height:540px}
+.hero-panel{width:100%;min-width:0;max-width:none;min-height:540px;background:rgba(4,27,69,.88)}
+.cards{grid-template-columns:1fr}
+.section h2{font-size:28px}
+.about-content{grid-template-columns:1fr;padding:20px}
+.owner-photo{max-width:280px;margin:auto}
+.form-grid{grid-template-columns:1fr}
+.contact-buttons{justify-content:center}
+.home-contact-banner{width:98%}
+.home-contact-footer{padding:25px 12px 15px}
+.home-footer-title{font-size:22px}
+.home-footer-details{padding:8px 3px}
+.home-footer-row{gap:4px;padding:10px 3px;font-size:13px}
+.home-footer-label{min-width:115px}
+.home-footer-actions a{padding:10px 14px;font-size:13px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
- <a class="logo" href="#home">
-  <img src="9cb481ad-7c51-44a9-8a1a-5f554490ac73.jpg" alt="Chandan International Logo">
- </a>
-
- <nav>
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-  <a href="#products">Products</a>
-  <a href="#services">Services</a>
-  <a href="#inquiry">Inquiry</a>
- <a href="./contact-us.html">Contact Us</a>
- </nav>
-
- <div class="contact-buttons">
-  <a class="whatsapp" href="https://wa.me/919764409105" target="_blank" rel="noopener">☏ WhatsApp</a>
-  <a class="email" href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international@gmail.com">✉ Email Inquiry</a>
- </div>
+<a class="logo" href="#home">
+<img src="9cb481ad-7c51-44a9-8a1a-5f554490ac73.jpg" alt="Chandan International Logo">
+</a>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#products">Products</a>
+<a href="#services">Services</a>
+<a href="#inquiry">Inquiry</a>
+<a href="./contact-us.html">Contact Us</a>
+</nav>
+<div class="contact-buttons">
+<a class="whatsapp" href="https://wa.me/919764409105" target="_blank" rel="noopener">☏ WhatsApp</a>
+<a class="email" href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international@gmail.com">✉ Email Inquiry</a>
+</div>
 </header>
 
 <main>
 
 <section class="hero" id="home">
- <div class="hero-panel">
-  <h1>CHANDAN <span>INTERNATIONAL</span></h1>
-  <div class="tagline">IMPORT • EXPORT • GLOBAL TRADE</div>
-  <p>Connecting India with Global Markets<br>Your Trusted Partner in International Trade</p>
-  <form class="search" id="productSearch">
-   <input id="searchInput" type="search" placeholder="Search Products or Services..." aria-label="Search products and services">
-   <button type="submit">Search</button>
-  </form>
- </div>
+<div class="hero-panel">
+<h1>CHANDAN <span>INTERNATIONAL</span></h1>
+<div class="tagline">IMPORT • EXPORT • GLOBAL TRADE</div>
+<p>Connecting India with Global Markets<br>Your Trusted Partner in International Trade</p>
+<form class="search" id="productSearch">
+<input id="searchInput" type="search" placeholder="Search Products or Services..." aria-label="Search products and services">
+<button type="submit">Search</button>
+</form>
+</div>
 </section>
 
-<!-- ABOUT SECTION -->
 <section class="section" id="about">
- <h2>ABOUT CHANDAN INTERNATIONAL</h2>
- <p class="subtitle">Connecting Indian Products with International Markets</p>
-
- <div class="about-content">
-  <img class="owner-photo" src="196bd1e1-2785-4574-ba39-a56e46ab03ab.jpg" alt="Chandan Hinge - Owner">
-  <div>
-   <h3>CHANDAN HINGE</h3>
-   <h4>Owner – Chandan International</h4>
-   <p>I am Chandan Hinge, Owner of Chandan International.</p>
-   <p>Based in Wardha, Maharashtra, India, I have a vision to connect Indian products with international markets.</p>
-   <p>I believe in honesty, transparency, quality and building trusted long-term business relationships.</p>
-   <p>My goal is to create opportunities for Indian products in global markets and establish reliable connections with international buyers.</p>
-
-   <h4>About Our Business</h4>
-   <p>Chandan International is an India-based Import, Export and Global Sourcing business, focused on connecting Indian suppliers with international buyers.</p>
-   <p>Our product focus includes Traditional Indian Bindi, Tikli, Artificial Jewellery and a diverse range of Indian products.</p>
-
-   <h4>Our Vision</h4>
-   <p>To connect India with the world, promote Indian products and build lasting global business relationships.</p>
-
-   <h4>Our Commitment</h4>
-   <p><strong>Quality • Trust • Transparency • Commitment</strong></p>
-  </div>
- </div>
+<h2>ABOUT CHANDAN INTERNATIONAL</h2>
+<p class="subtitle">Connecting Indian Products with International Markets</p>
+<div class="about-content">
+<img class="owner-photo" src="196bd1e1-2785-4574-ba39-a56e46ab03ab.jpg" alt="Chandan Hinge - Owner">
+<div>
+<h3>CHANDAN HINGE</h3>
+<h4>Owner – Chandan International</h4>
+<p>I am Chandan Hinge, Owner of Chandan International.</p>
+<p>Based in Wardha, Maharashtra, India, I have a vision to connect Indian products with international markets.</p>
+<p>I believe in honesty, transparency, quality and building trusted long-term business relationships.</p>
+<p>My goal is to create opportunities for Indian products in global markets and establish reliable connections with international buyers.</p>
+<h4>About Our Business</h4>
+<p>Chandan International is an India-based Import, Export and Global Sourcing business, focused on connecting Indian suppliers with international buyers.</p>
+<p>Our product focus includes Traditional Indian Bindi, Tikli, Artificial Jewellery and a diverse range of Indian products.</p>
+<h4>Our Vision</h4>
+<p>To connect India with the world, promote Indian products and build lasting global business relationships.</p>
+<h4>Our Commitment</h4>
+<p><strong>Quality • Trust • Transparency • Commitment</strong></p>
+</div>
+</div>
 </section>
 
-<!-- PRODUCTS SECTION -->
 <section class="section" id="products">
- <h2>Our Products</h2>
- <p class="subtitle">Explore our traditional Indian Bindi, Tikli and Jewellery collections.</p>
-
- <div class="cards">
-  <a class="card" data-search="sticker bindi" href="sticker-bindi.html"><div class="card-art">STICKER BINDI</div><h3>Sticker Bindi</h3><p>Explore our sticker bindi collection.</p><span class="view">View Collection →</span></a>
-  <a class="card" data-search="plain bindi" href="plain-bindi.html"><div class="card-art">PLAIN BINDI</div><h3>Plain Bindi</h3><p>Traditional everyday bindi designs.</p><span class="view">View Collection →</span></a>
-  <a class="card" data-search="velvet bindi" href="velvet-bindi.html"><div class="card-art">VELVET BINDI</div><h3>Velvet Bindi</h3><p>Elegant velvet bindi designs.</p><span class="view">View Collection →</span></a>
-  <a class="card" data-search="fancy bindi" href="fancy-bindi.html"><div class="card-art">FANCY BINDI</div><h3>Fancy Bindi</h3><p>Fashionable and decorative bindi.</p><span class="view">View Collection →</span></a>
-  <a class="card" data-search="bridal stone bindi" href="bridal-stone-bindi.html"><div class="card-art">BRIDAL STONE</div><h3>Bridal Stone Bindi</h3><p>Special designs for bridal occasions.</p><span class="view">View Collection →</span></a>
-  <a class="card" data-search="chandra kor tikli chandrakor" href="chandra-kor-tikli.html"><div class="card-art">CHANDRA KOR</div><h3>Chandra Kor Tikli</h3><p>Traditional Chandra Kor designs.</p><span class="view">View Collection →</span></a>
-  <a class="card" data-search="multicolor bindi" href="multicolor-bindi.html"><div class="card-art">MULTICOLOR</div><h3>Multicolor Bindi</h3><p>Colourful bindi collections.</p><span class="view">View Collection →</span></a>
-  <a class="card" data-search="traditional tikli" href="traditional-tikli.html"><div class="card-art">TRADITIONAL TIKLI</div><h3>Traditional Tikli</h3><p>Classic Indian tikli designs.</p><span class="view">View Collection →</span></a>
-  <a class="card" data-search="earrings" href="earrings.html"><div class="card-art">EARRINGS</div><h3>Earrings</h3><p>Explore our jewellery collection.</p><span class="view">View Collection →</span></a>
-  <a class="card" data-search="necklace" href="necklaces.html"><div class="card-art">NECKLACE</div><h3>Necklace</h3><p>Traditional and fashionable necklaces.</p><span class="view">View Collection →</span></a>
-  <a class="card" data-search="pendants" href="pendants.html"><div class="card-art">PENDANTS</div><h3>Pendants</h3><p>Explore pendant designs.</p><span class="view">View Collection →</span></a>
- </div>
+<h2>Our Products</h2>
+<p class="subtitle">Explore our traditional Indian Bindi, Tikli and Jewellery collections.</p>
+<div class="cards">
+<a class="card" data-search="sticker bindi" href="sticker-bindi.html"><div class="card-art">STICKER BINDI</div><h3>Sticker Bindi</h3><p>Explore our sticker bindi collection.</p><span class="view">View Collection →</span></a>
+<a class="card" data-search="plain bindi" href="plain-bindi.html"><div class="card-art">PLAIN BINDI</div><h3>Plain Bindi</h3><p>Traditional everyday bindi designs.</p><span class="view">View Collection →</span></a>
+<a class="card" data-search="velvet bindi" href="velvet-bindi.html"><div class="card-art">VELVET BINDI</div><h3>Velvet Bindi</h3><p>Elegant velvet bindi designs.</p><span class="view">View Collection →</span></a>
+<a class="card" data-search="fancy bindi" href="fancy-bindi.html"><div class="card-art">FANCY BINDI</div><h3>Fancy Bindi</h3><p>Fashionable and decorative bindi.</p><span class="view">View Collection →</span></a>
+<a class="card" data-search="bridal stone bindi" href="bridal-stone-bindi.html"><div class="card-art">BRIDAL STONE</div><h3>Bridal Stone Bindi</h3><p>Special designs for bridal occasions.</p><span class="view">View Collection →</span></a>
+<a class="card" data-search="chandra kor tikli chandrakor" href="chandra-kor-tikli.html"><div class="card-art">CHANDRA KOR</div><h3>Chandra Kor Tikli</h3><p>Traditional Chandra Kor designs.</p><span class="view">View Collection →</span></a>
+<a class="card" data-search="multicolor bindi" href="multicolor-bindi.html"><div class="card-art">MULTICOLOR</div><h3>Multicolor Bindi</h3><p>Colourful bindi collections.</p><span class="view">View Collection →</span></a>
+<a class="card" data-search="traditional tikli" href="traditional-tikli.html"><div class="card-art">TRADITIONAL TIKLI</div><h3>Traditional Tikli</h3><p>Classic Indian tikli designs.</p><span class="view">View Collection →</span></a>
+<a class="card" data-search="earrings" href="earrings.html"><div class="card-art">EARRINGS</div><h3>Earrings</h3><p>Explore our jewellery collection.</p><span class="view">View Collection →</span></a>
+<a class="card" data-search="necklace" href="necklaces.html"><div class="card-art">NECKLACE</div><h3>Necklace</h3><p>Traditional and fashionable necklaces.</p><span class="view">View Collection →</span></a>
+<a class="card" data-search="pendants" href="pendants.html"><div class="card-art">PENDANTS</div><h3>Pendants</h3><p>Explore pendant designs.</p><span class="view">View Collection →</span></a>
+</div>
 </section>
 
-<!-- SERVICES SECTION -->
 <section class="section services" id="services">
- <h2>Our Services</h2>
- <p class="subtitle">Trade support and coordination for global buyers and suppliers.</p>
- <div class="cards">
-  <a class="card" data-search="export services" href="export-services.html"><div class="card-art">EXPORT</div><h3>Export Services</h3><p>Export support and coordination.</p><span class="view">Explore Service →</span></a>
-  <a class="card" data-search="import services" href="import-services.html"><div class="card-art">IMPORT</div><h3>Import Services</h3><p>Import support and coordination.</p><span class="view">Explore Service →</span></a>
-  <a class="card" data-search="global sourcing" href="global-sourcing.html"><div class="card-art">GLOBAL SOURCING</div><h3>Global Sourcing</h3><p>Product sourcing assistance.</p><span class="view">Explore Service →</span></a>
-  <a class="card" data-search="logistics coordination" href="logistics-coordination.html"><div class="card-art">LOGISTICS</div><h3>Logistics Coordination</h3><p>Logistics coordination support.</p><span class="view">Explore Service →</span></a>
-  <a class="card" data-search="trade coordination" href="trade-coordination.html"><div class="card-art">TRADE</div><h3>Trade Coordination</h3><p>Trade process coordination.</p><span class="view">Explore Service →</span></a>
-  <a class="card" data-search="business inquiry business enquiries" href="#inquiry"><div class="card-art">BUSINESS INQUIRY</div><h3>Business Inquiry</h3><p>Send your business enquiry.</p><span class="view">Contact Us →</span></a>
- </div>
+<h2>Our Services</h2>
+<p class="subtitle">Trade support and coordination for global buyers and suppliers.</p>
+<div class="cards">
+<a class="card" data-search="export services" href="export-services.html"><div class="card-art">EXPORT</div><h3>Export Services</h3><p>Export support and coordination.</p><span class="view">Explore Service →</span></a>
+<a class="card" data-search="import services" href="import-services.html"><div class="card-art">IMPORT</div><h3>Import Services</h3><p>Import support and coordination.</p><span class="view">Explore Service →</span></a>
+<a class="card" data-search="global sourcing" href="global-sourcing.html"><div class="card-art">GLOBAL SOURCING</div><h3>Global Sourcing</h3><p>Product sourcing assistance.</p><span class="view">Explore Service →</span></a>
+<a class="card" data-search="logistics coordination" href="logistics-coordination.html"><div class="card-art">LOGISTICS</div><h3>Logistics Coordination</h3><p>Logistics coordination support.</p><span class="view">Explore Service →</span></a>
+<a class="card" data-search="trade coordination" href="trade-coordination.html"><div class="card-art">TRADE</div><h3>Trade Coordination</h3><p>Trade process coordination.</p><span class="view">Explore Service →</span></a>
+<a class="card" data-search="business inquiry business enquiries" href="#inquiry"><div class="card-art">BUSINESS INQUIRY</div><h3>Business Inquiry</h3><p>Send your business enquiry.</p><span class="view">Contact Us →</span></a>
+</div>
 </section>
 
-<!-- INQUIRY SECTION -->
 <section class="section inquiry-section" id="inquiry">
- <h2>Business Inquiry</h2>
- <p class="subtitle">Buyers and suppliers can contact Chandan International using the forms below.</p>
+<h2>Business Inquiry</h2>
+<p class="subtitle">Buyers and suppliers can contact Chandan International using the forms below.</p>
+<div class="form-grid">
 
- <div class="form-grid">
+<div class="inquiry-box">
+<h3>Buyer Inquiry</h3>
+<form class="business-form" data-type="Buyer Inquiry">
+<input name="name" placeholder="Your Full Name" required>
+<input name="company" placeholder="Company Name">
+<input name="email" type="email" placeholder="Email Address" required>
+<input name="phone" type="tel" placeholder="Phone / WhatsApp Number" required>
+<input name="country" placeholder="Country" required>
+<select name="subject" required>
+<option value="">Select Inquiry Subject</option>
+<option>Product Price Inquiry</option>
+<option>Sample Request</option>
+<option>Bulk Order Inquiry</option>
+<option>Other</option>
+</select>
+<select name="category" required>
+<option value="">Select Product Category</option>
+<option>Sticker Bindi</option><option>Plain Bindi</option>
+<option>Velvet Bindi</option><option>Fancy Bindi</option>
+<option>Bridal Stone Bindi</option><option>Chandra Kor Tikli</option>
+<option>Multicolor Bindi</option><option>Traditional Tikli</option>
+<option>Earrings</option><option>Necklace</option>
+<option>Pendants</option><option>Other Products</option>
+</select>
+<input name="product" placeholder="Product Name">
+<input name="quantity" placeholder="Required Quantity">
+<textarea name="message" placeholder="Write Your Message"></textarea>
+<div class="inquiry-actions">
+<button type="button" class="whatsapp-submit" onclick="sendInquiry(this,'whatsapp')">☏ WhatsApp Inquiry</button>
+<button type="button" class="email-submit" onclick="sendInquiry(this,'email')">✉ Email Inquiry</button>
+</div>
+</form>
+<p class="form-note">Your inquiry will open in WhatsApp or your email composer for you to send.</p>
+</div>
 
-  <div class="inquiry-box">
-   <h3>Buyer Inquiry</h3>
-   <form class="business-form" data-type="Buyer Inquiry">
-    <input name="name" placeholder="Your Full Name" required>
-    <input name="company" placeholder="Company Name">
-    <input name="email" type="email" placeholder="Email Address" required>
-    <input name="phone" type="tel" placeholder="Phone / WhatsApp Number" required>
-    <input name="country" placeholder="Country" required>
-    <select name="subject" required>
-     <option value="">Select Inquiry Subject</option>
-     <option>Product Price Inquiry</option>
-     <option>Sample Request</option>
-     <option>Bulk Order Inquiry</option>
-     <option>Other</option>
-    </select>
-    <select name="category" required>
-     <option value="">Select Product Category</option>
-     <option>Sticker Bindi</option>
-     <option>Plain Bindi</option>
-     <option>Velvet Bindi</option>
-     <option>Fancy Bindi</option>
-     <option>Bridal Stone Bindi</option>
-     <option>Chandra Kor Tikli</option>
-     <option>Multicolor Bindi</option>
-     <option>Traditional Tikli</option>
-     <option>Earrings</option>
-     <option>Necklace</option>
-     <option>Pendants</option>
-     <option>Other Products</option>
-    </select>
-    <input name="product" placeholder="Product Name">
-    <input name="quantity" placeholder="Required Quantity">
-    <textarea name="message" placeholder="Write Your Message"></textarea>
-    <div class="inquiry-actions">
-     <button type="button" class="whatsapp-submit" onclick="sendInquiry(this,'whatsapp')">☏ WhatsApp Inquiry</button>
-     <button type="button" class="email-submit" onclick="sendInquiry(this,'email')">✉ Email Inquiry</button>
-    </div>
-   </form>
-   <p class="form-note">Your inquiry will open in WhatsApp or your email composer for you to send.</p>
-  </div>
+<div class="inquiry-box">
+<h3>Supplier Inquiry</h3>
+<form class="business-form" data-type="Supplier Inquiry">
+<input name="name" placeholder="Your Full Name" required>
+<input name="company" placeholder="Company Name" required>
+<input name="email" type="email" placeholder="Email Address" required>
+<input name="phone" type="tel" placeholder="Phone / WhatsApp Number" required>
+<input name="country" placeholder="Country" required>
+<select name="subject" required>
+<option value="">Select Inquiry Subject</option>
+<option>Product Supply Offer</option>
+<option>Wholesale Supply</option>
+<option>Manufacturer Inquiry</option>
+<option>Other</option>
+</select>
+<select name="category" required>
+<option value="">Select Product Category</option>
+<option>Sticker Bindi</option><option>Plain Bindi</option>
+<option>Velvet Bindi</option><option>Fancy Bindi</option>
+<option>Bridal Stone Bindi</option><option>Chandra Kor Tikli</option>
+<option>Multicolor Bindi</option><option>Traditional Tikli</option>
+<option>Earrings</option><option>Necklace</option>
+<option>Pendants</option><option>Other Products</option>
+</select>
+<input name="product" placeholder="Product Name">
+<input name="quantity" placeholder="Supply Capacity / Quantity">
+<textarea name="message" placeholder="Write Your Message"></textarea>
+<div class="inquiry-actions">
+<button type="button" class="whatsapp-submit" onclick="sendInquiry(this,'whatsapp')">☏ WhatsApp Inquiry</button>
+<button type="button" class="email-submit" onclick="sendInquiry(this,'email')">✉ Email Inquiry</button>
+</div>
+</form>
+<p class="form-note">Your inquiry will open in WhatsApp or your email composer for you to send.</p>
+</div>
 
-  <div class="inquiry-box">
-   <h3>Supplier Inquiry</h3>
-   <form class="business-form" data-type="Supplier Inquiry">
-    <input name="name" placeholder="Your Full Name" required>
-    <input name="company" placeholder="Company Name" required>
-    <input name="email" type="email" placeholder="Email Address" required>
-    <input name="phone" type="tel" placeholder="Phone / WhatsApp Number" required>
-    <input name="country" placeholder="Country" required>
-    <select name="subject" required>
-     <option value="">Select Inquiry Subject</option>
-     <option>Product Supply Offer</option>
-     <option>Wholesale Supply</option>
-     <option>Manufacturer Inquiry</option>
-     <option>Other</option>
-    </select>
-    <select name="category" required>
-     <option value="">Select Product Category</option>
-     <option>Sticker Bindi</option>
-     <option>Plain Bindi</option>
-     <option>Velvet Bindi</option>
-     <option>Fancy Bindi</option>
-     <option>Bridal Stone Bindi</option>
-     <option>Chandra Kor Tikli</option>
-     <option>Multicolor Bindi</option>
-     <option>Traditional Tikli</option>
-     <option>Earrings</option>
-     <option>Necklace</option>
-     <option>Pendants</option>
-     <option>Other Products</option>
-    </select>
-    <input name="product" placeholder="Product Name">
-    <input name="quantity" placeholder="Supply Capacity / Quantity">
-    <textarea name="message" placeholder="Write Your Message"></textarea>
-    <div class="inquiry-actions">
-     <button type="button" class="whatsapp-submit" onclick="sendInquiry(this,'whatsapp')">☏ WhatsApp Inquiry</button>
-     <button type="button" class="email-submit" onclick="sendInquiry(this,'email')">✉ Email Inquiry</button>
-    </div>
-   </form>
-   <p class="form-note">Your inquiry will open in WhatsApp or your email composer for you to send.</p>
-  </div>
-
- </div>
+</div>
 </section>
 
+<!-- CONTACT US BANNER: ALSO VISIBLE WHEN SCROLLING HOME PAGE -->
 
-<!-- CONTACT US SECTION -->
-<section class="contact-section" id="contact">
+<section class="home-contact-section" id="contact">
 
-    <h2>Contact Us</h2>
+<div class="home-contact-banner">
 
-    <p class="subtitle">
-        Connect with Chandan International for
-        product enquiries and global trade opportunities.
-    </p>
+<img src="Chandan%20International%20Global%20Trade%20Contact%20Banner%204.png" alt="Chandan International Contact Us Banner">
 
-    <div class="contact-details">
-        <strong>CHANDAN INTERNATIONAL</strong><br>
-        Import • Export • Global Trade<br>
-        Wardha, Maharashtra, India<br>
-        Owner: Chandan Hinge
-    </div>
+<a class="home-click-area" href="#home" aria-label="Home" style="left:50%;top:1%;width:8%;height:9%;"></a>
+<a class="home-click-area" href="#about" aria-label="About" style="left:58%;top:1%;width:8%;height:9%;"></a>
+<a class="home-click-area" href="#products" aria-label="Products" style="left:66%;top:1%;width:9%;height:9%;"></a>
+<a class="home-click-area" href="#services" aria-label="Services" style="left:75%;top:1%;width:9%;height:9%;"></a>
+<a class="home-click-area" href="#inquiry" aria-label="Inquiry" style="left:84%;top:1%;width:8%;height:9%;"></a>
+<a class="home-click-area" href="./contact-us.html" aria-label="Contact Us" style="left:91%;top:1%;width:9%;height:9%;"></a>
 
-    <div class="contact-buttons">
+<a class="home-click-area" href="https://wa.me/919764409105?text=Hello%20Chandan%20International" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Inquiry" style="left:49%;top:64%;width:24%;height:11%;"></a>
 
-        <a class="whatsapp"
-           href="https://wa.me/919764409105"
-           target="_blank"
-           rel="noopener">
-           ☏ WhatsApp Inquiry
-        </a>
+<a class="home-click-area" href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Inquiry" style="left:74%;top:64%;width:24%;height:11%;"></a>
 
-        <a class="email"
-           href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international@gmail.com">
-           ✉ Email Inquiry
-        </a>
-
-        <a href="./contact-us.html"
-           style="background:#ffd400;color:#061d49;padding:13px 22px;border-radius:35px;font-weight:bold;">
-           View Full Contact Us Page →
-        </a>
-
-    </div>
-
+</div>
 </section>
 
+<!-- CONTACT US FOOTER -->
+
+<section class="home-contact-footer">
+
+<div class="home-footer-title">CHANDAN INTERNATIONAL</div>
+<div class="home-footer-tagline">IMPORT • EXPORT • GLOBAL TRADE</div>
+
+<div class="home-footer-details">
+
+<div class="home-footer-row">
+<span class="home-footer-label">Business Name:</span>
+<span class="home-footer-value">Chandan International</span>
+</div>
+
+<div class="home-footer-row">
+<span class="home-footer-label">Owner:</span>
+<span class="home-footer-value">Chandan Hinge</span>
+</div>
+
+<div class="home-footer-row">
+<span class="home-footer-label">Business Address:</span>
+<span class="home-footer-value">Wardha, Maharashtra, India - 442304</span>
+</div>
+
+<div class="home-footer-row">
+<span class="home-footer-label">WhatsApp Number:</span>
+<span class="home-footer-value"><a href="https://wa.me/919764409105">+91 9764409105</a></span>
+</div>
+
+<div class="home-footer-row">
+<span class="home-footer-label">Business Email:</span>
+<span class="home-footer-value"><a href="mailto:chandanhinge.international@gmail.com">chandanhinge.international@gmail.com</a></span>
+</div>
+
+<div class="home-footer-row">
+<span class="home-footer-label">Business Activities:</span>
+<span class="home-footer-value">Import • Export • Global Sourcing • Trade Coordination</span>
+</div>
+
+</div>
+
+<div class="home-footer-actions">
+<a class="home-footer-whatsapp" href="https://wa.me/919764409105?text=Hello%20Chandan%20International" target="_blank" rel="noopener noreferrer">WhatsApp Inquiry</a>
+<a class="home-footer-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international%40gmail.com" target="_blank" rel="noopener noreferrer">Email Inquiry</a>
+</div>
+
+<div class="home-footer-bottom">
+© 2026 Chandan International. All Rights Reserved.<br>
+Wardha, Maharashtra, India
+</div>
+
+</section>
 
 </main>
-
 
 <script>
 const searchForm = document.getElementById("productSearch");
@@ -432,7 +395,7 @@ function sendInquiry(button, method){
  if(method === "whatsapp"){
   window.open("https://wa.me/919764409105?text=" + encodeURIComponent(message), "_blank");
  }else{
-  const subject = encodeURIComponent("Subject: " + type + " - " + selectedSubject + " | Chandan International");
+  const subject = encodeURIComponent(type + " - Chandan International");
   const body = encodeURIComponent(message);
   window.location.href = "https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international@gmail.com&su=" + subject + "&body=" + body;
  }
