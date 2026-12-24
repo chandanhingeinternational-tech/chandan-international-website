@@ -13,60 +13,18 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     background: #071c59;
     font-family: Arial, Helvetica, sans-serif;
-}
-
-/* TOP NAVIGATION */
-
-.top-navigation {
-    width: 100%;
-    background: #061d49;
-    border-bottom: 4px solid #ffd400;
-    padding: 13px 10px;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.top-navigation nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-    overflow-x: auto;
-}
-
-.top-navigation nav a {
-    display: inline-block;
-    flex: 0 0 auto;
     color: white;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-    padding: 11px 14px;
-    border: 1px solid #ffd400;
-    border-radius: 5px;
 }
 
-.top-navigation nav a:hover {
-    background: #ffd400;
-    color: #061d49;
-}
-
-/* CONTACT BANNER */
+/* ORIGINAL CONTACT BANNER */
 
 .contact-page {
-    width: 100%;
-    max-width: 1200px;
-    margin: 20px auto;
+    width: 94%;
+    max-width: 1050px;
+    margin: 15px auto 0;
     position: relative;
     line-height: 0;
 }
@@ -75,10 +33,9 @@ body {
     display: block;
     width: 100%;
     height: auto;
-    object-fit: contain;
 }
 
-/* CLICKABLE AREAS */
+/* CLICKABLE AREAS ON ORIGINAL BANNER */
 
 .click-area {
     position: absolute;
@@ -87,119 +44,132 @@ body {
     cursor: pointer;
     background: transparent;
     border: none;
-    border-radius: 10px;
     text-decoration: none;
 }
 
-.click-area:hover {
-    background: transparent;
-    outline: none;
-}
-
-/* BANNER NAVIGATION AREAS */
+/* TOP NAVIGATION LINKS */
 
 .home-link {
     left: 50.5%;
-    top: 12%;
-    width: 8%;
-    height: 11%;
+    top: 5%;
+    width: 7.5%;
+    height: 8%;
 }
 
 .about-link {
-    left: 59%;
-    top: 12%;
+    left: 58.5%;
+    top: 5%;
     width: 7%;
-    height: 11%;
+    height: 8%;
 }
 
 .products-link {
-    left: 67%;
-    top: 12%;
+    left: 65.5%;
+    top: 5%;
     width: 9%;
-    height: 11%;
+    height: 8%;
 }
 
 .services-link {
-    left: 76%;
-    top: 12%;
+    left: 74.5%;
+    top: 5%;
     width: 8%;
-    height: 11%;
+    height: 8%;
 }
 
 .inquiry-link {
-    left: 84%;
-    top: 12%;
-    width: 7%;
-    height: 11%;
+    left: 82.5%;
+    top: 5%;
+    width: 8%;
+    height: 8%;
 }
 
 .contact-link {
-    left: 90.5%;
-    top: 11%;
+    left: 90%;
+    top: 5%;
     width: 9%;
-    height: 12%;
+    height: 8%;
 }
 
-/* WHATSAPP AND EMAIL AREAS */
+/* WHATSAPP AND EMAIL BUTTONS */
 
 .whatsapp-link {
-    left: 50.5%;
-    top: 72%;
-    width: 22%;
-    height: 12%;
+    left: 50%;
+    top: 75%;
+    width: 23%;
+    height: 10%;
 }
 
 .email-link {
-    left: 74%;
-    top: 72%;
+    left: 75%;
+    top: 75%;
     width: 23%;
-    height: 12%;
+    height: 10%;
 }
 
-/* BOTTOM CONTACT DETAILS */
+/* SELECTABLE BUSINESS DETAILS */
 
 .contact-details {
+    width: 94%;
+    max-width: 850px;
+    margin: 12px auto 0;
+    padding: 18px 15px 25px;
     text-align: center;
     color: white;
-    line-height: 1.9;
-    padding: 20px 12px 35px;
-    font-size: 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    user-select: text;
+    -webkit-user-select: text;
 }
 
 .contact-details strong {
-    font-size: 19px;
+    font-size: 17px;
+}
+
+.detail-line {
+    display: block;
+    user-select: text;
+    -webkit-user-select: text;
 }
 
 .contact-details a {
     color: #ffd400;
     text-decoration: none;
+    user-select: text;
+    -webkit-user-select: text;
 }
 
-/* MOBILE RESPONSIVE */
+/* FOOTER DETAILS */
+
+.footer-details {
+    width: 100%;
+    margin-top: 15px;
+    padding: 18px 10px;
+    text-align: center;
+    color: white;
+    background: #061747;
+    font-size: 13px;
+    line-height: 1.8;
+}
 
 @media (max-width: 600px) {
 
-    .top-navigation {
-        padding: 10px 5px;
-    }
-
-    .top-navigation nav {
-        justify-content: flex-start;
-        gap: 6px;
-    }
-
-    .top-navigation nav a {
-        font-size: 12px;
-        padding: 9px 10px;
-    }
-
     .contact-page {
-        width: 100%;
-        margin: 8px auto;
+        width: 98%;
+        margin-top: 8px;
     }
 
     .contact-details {
-        font-size: 14px;
+        font-size: 12px;
+        padding: 12px 8px 18px;
+    }
+
+    .contact-details strong {
+        font-size: 15px;
+    }
+
+    .footer-details {
+        font-size: 12px;
     }
 }
 </style>
@@ -207,30 +177,17 @@ body {
 
 <body>
 
-<!-- TOP NAVIGATION -->
-
-<header class="top-navigation">
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="consumer-products.html">Products</a>
-        <a href="services.html">Services</a>
-        <a href="business-enquiries.html">Inquiry</a>
-        <a href="contact-us.html">Contact Us</a>
-    </nav>
-</header>
-
-<!-- CONTACT BANNER -->
+<!-- ORIGINAL CONTACT BANNER -->
 
 <div class="contact-page">
 
     <img
         class="contact-banner"
         src="Chandan%20International%20Global%20Trade%20Contact%20Banner%204.png"
-        alt="Chandan International Contact Us Banner"
+        alt="Chandan International Contact Us"
     >
 
-    <!-- BANNER CLICKABLE AREAS -->
+    <!-- ORIGINAL TOP NAVIGATION CLICK AREAS -->
 
     <a class="click-area home-link"
        href="index.html"
@@ -256,42 +213,67 @@ body {
        href="contact-us.html"
        aria-label="Contact Us"></a>
 
-    <!-- WHATSAPP BUTTON -->
+    <!-- WHATSAPP BUTTON CLICK AREA -->
 
-    <a
-       class="click-area whatsapp-link"
-       href="https://wa.me/919764409105?text=Hello%20Chandan%20International,%20I%20am%20interested%20in%20your%20business."
+    <a class="click-area whatsapp-link"
+       href="https://wa.me/919764409105?text=Hello%20Chandan%20International%2C%20I%20am%20interested%20in%20your%20business."
        target="_blank"
        rel="noopener noreferrer"
-       aria-label="WhatsApp Inquiry">
-    </a>
+       aria-label="WhatsApp Inquiry"></a>
 
-    <!-- EMAIL BUTTON -->
+    <!-- EMAIL BUTTON CLICK AREA -->
 
-    <a
-       class="click-area email-link"
+    <a class="click-area email-link"
        href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international%40gmail.com&su=Business%20Inquiry%20-%20Chandan%20International"
        target="_blank"
        rel="noopener noreferrer"
-       aria-label="Email Inquiry">
-    </a>
+       aria-label="Email Inquiry"></a>
 
 </div>
 
-<!-- COMPANY DETAILS - ONLY ONCE -->
+<!-- SELECTABLE AND COPYABLE BUSINESS DETAILS -->
 
-<div class="contact-details">
-    <strong>CHANDAN INTERNATIONAL</strong><br>
+<section class="contact-details">
+
+    <strong>CHANDAN INTERNATIONAL</strong>
+
+    <span class="detail-line">
+        Import • Export • Global Trade
+    </span>
+
+    <span class="detail-line">
+        Business Address: Wardha, Maharashtra, India - 442304
+    </span>
+
+    <span class="detail-line">
+        Owner: Chandan Hinge
+    </span>
+
+    <span class="detail-line">
+        WhatsApp:
+        <a href="https://wa.me/919764409105">
+            +91 9764409105
+        </a>
+    </span>
+
+    <span class="detail-line">
+        Business Email:
+        <a href="mailto:chandanhinge.international@gmail.com">
+            chandanhinge.international@gmail.com
+        </a>
+    </span>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer-details">
+    Chandan International<br>
     Import • Export • Global Trade<br>
-    Wardha, Maharashtra, India<br>
-    Owner: Chandan Hinge<br>
-    WhatsApp:
-    <a href="https://wa.me/919764409105">+91 9764409105</a><br>
-    Email:
-    <a href="mailto:chandanhinge.international@gmail.com">
-        chandanhinge.international@gmail.com
-    </a>
-</div>
+    WhatsApp: +91 9764409105<br>
+    Email: chandanhinge.international@gmail.com<br>
+    © Chandan International. All Rights Reserved.
+</footer>
 
 </body>
 </html>
