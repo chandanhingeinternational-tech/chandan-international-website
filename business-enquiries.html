@@ -4,341 +4,689 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Us | Chandan International</title>
+
+<title>Business Inquiry | Chandan International</title>
 
 <style>
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #edf4fc;
-  color: #10245a;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fc;
+    color: #17233e;
 }
+
+/* TOP NAVIGATION */
 
 header {
-  background: #061b50;
-  color: white;
-  padding: 15px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  border-bottom: 4px solid #f4c400;
+    background: #071c59;
+    padding: 18px 4%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px #0002;
 }
 
-.brand {
-  font-size: 23px;
-  font-weight: bold;
+.header-inner {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-.brand small {
-  display: block;
-  color: #ffd52b;
-  font-size: 12px;
-  margin-top: 5px;
-  letter-spacing: 1px;
+.logo {
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 nav a {
-  color: white;
-  text-decoration: none;
-  margin: 5px 8px;
-  font-size: 14px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 11px 13px;
+    border-radius: 5px;
+    transition: 0.2s;
 }
 
-nav a:hover {
-  color: #ffd52b;
+nav a:hover,
+nav a.active {
+    background: #d5a43b;
+    color: #071c59;
 }
+
+/* HERO */
 
 .hero {
-  min-height: 235px;
-  padding: 48px 20px;
-  text-align: center;
-  color: white;
-  background:
-    linear-gradient(90deg, rgba(0,24,75,.88), rgba(0,76,160,.55)),
-    url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=85");
-  background-size: cover;
-  background-position: center;
+    background: linear-gradient(120deg, #071c59, #1746a2);
+    color: white;
+    text-align: center;
+    padding: 48px 18px;
 }
 
 .hero h1 {
-  font-size: 42px;
-  margin-bottom: 15px;
+    font-size: 35px;
+    margin-bottom: 13px;
 }
 
 .hero p {
-  font-size: 17px;
-  line-height: 1.6;
-  max-width: 750px;
-  margin: auto;
+    font-size: 16px;
+    line-height: 1.7;
 }
 
-.contact-section {
-  padding: 35px 16px 45px;
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 0 18px;
 }
 
-.contact-card {
-  max-width: 850px;
-  margin: auto;
-  background: white;
-  border-radius: 16px;
-  padding: 28px;
-  box-shadow: 0 5px 22px rgba(0,30,90,.15);
-  border: 1px solid #d4e2f5;
+/* FORM CARD */
+
+.form-card {
+    background: white;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 38px;
+    box-shadow: 0 5px 22px #00000012;
+    border-top: 5px solid #d5a43b;
 }
 
-.contact-card h2 {
-  text-align: center;
-  font-size: 27px;
-  margin-bottom: 25px;
-  color: #071e63;
+.form-card h2 {
+    color: #09265d;
+    font-size: 27px;
+    margin-bottom: 9px;
 }
 
-.info-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+.form-description {
+    color: #68758a;
+    margin-bottom: 25px;
+    line-height: 1.7;
 }
 
-.info-box {
-  background: #eaf2ff;
-  border-left: 5px solid #f2c400;
-  border-radius: 9px;
-  padding: 17px;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  min-height: 78px;
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 19px;
 }
 
-.info-box.full {
-  grid-column: 1 / -1;
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-.symbol {
-  font-size: 27px;
-  min-width: 35px;
+.field.full {
+    grid-column: 1 / -1;
 }
 
-.info-box strong {
-  display: block;
-  color: #09246b;
-  font-size: 16px;
-  margin-bottom: 5px;
+label {
+    color: #24395d;
+    font-size: 14px;
+    font-weight: bold;
 }
 
-.info-box span {
-  color: #202020;
-  font-size: 15px;
-  overflow-wrap: anywhere;
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd3e1;
+    border-radius: 7px;
+    background: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #26334a;
 }
 
-.actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 25px;
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #a9c4fa;
+    border-color: #1746a2;
 }
 
-.btn {
-  display: inline-block;
-  text-decoration: none;
-  color: white;
-  padding: 14px 28px;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 16px;
-  min-width: 190px;
-  text-align: center;
+textarea {
+    min-height: 120px;
+    resize: vertical;
 }
 
-.whatsapp {
-  background: #119b49;
+/* BUTTONS */
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 28px;
 }
 
-.email {
-  background: #0865d5;
+.action-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 76px;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
 }
 
-.btn:hover {
-  opacity: .88;
-  transform: translateY(-2px);
+.whatsapp-button {
+    background: #168447;
 }
 
-.opportunities {
-  background: linear-gradient(120deg, #061b50, #0758b8);
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-  border-top: 3px solid #f2c400;
+.email-button {
+    background: #1746a2;
 }
 
-.opportunities h2 {
-  font-size: 25px;
+.action-button:hover {
+    filter: brightness(0.93);
 }
 
-.yellow-line {
-  width: 90px;
-  height: 6px;
-  border-radius: 10px;
-  background: #ffd21c;
-  margin: 15px auto 0;
+/* ROUND ICON */
+
+.circle-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+
+.circle-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* FOOTER */
 
 footer {
-  background: #04143d;
-  color: white;
-  text-align: center;
-  padding: 22px 12px;
-  line-height: 1.8;
-  font-size: 14px;
+    background: #071c59;
+    color: white;
+    text-align: center;
+    padding: 24px 15px;
+    line-height: 1.8;
+    font-size: 14px;
 }
 
-@media(max-width:600px) {
-  .brand {
-    font-size: 19px;
-  }
+/* MOBILE */
 
-  nav {
-    width: 100%;
-    line-height: 2;
-  }
+@media(max-width: 700px) {
 
-  .hero h1 {
-    font-size: 32px;
-  }
+    header {
+        padding: 15px 10px;
+    }
 
-  .info-grid {
-    grid-template-columns: 1fr;
-  }
+    .header-inner {
+        flex-direction: column;
+    }
 
-  .info-box.full {
-    grid-column: auto;
-  }
+    nav {
+        justify-content: center;
+        gap: 4px;
+    }
 
-  .contact-card {
-    padding: 20px 14px;
-  }
+    nav a {
+        padding: 9px 8px;
+        font-size: 12px;
+    }
 
-  .contact-card h2 {
-    font-size: 22px;
-  }
+    .hero h1 {
+        font-size: 27px;
+    }
 
-  .btn {
-    width: 100%;
-  }
+    .form-card {
+        padding: 22px 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="brand">
-    CHANDAN INTERNATIONAL
-    <small>IMPORT • EXPORT • GLOBAL TRADE</small>
-  </div>
+<!-- TOP NAVIGATION -->
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="index.html#about">About</a>
-    <a href="index.html#products">Products</a>
-    <a href="index.html#services">Services</a>
-    <a href="index.html#inquiry">Inquiry</a>
-    <a href="business-enquiries.html">Contact Us</a>
-  </nav>
+<header>
+    <div class="header-inner">
+
+        <div class="logo">CHANDAN INTERNATIONAL</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="consumer-products.html">Products</a>
+            <a href="services.html">Services</a>
+            <a href="business-enquiries.html" class="active">Inquiry</a>
+            <a href="contact-us.html">Contact Us</a>
+        </nav>
+
+    </div>
 </header>
 
+<!-- HERO -->
+
 <section class="hero">
-  <h1>Contact Us</h1>
-  <p>
-    We welcome enquiries from buyers, suppliers
-    and business partners worldwide.
-  </p>
+    <h1>Business Inquiry</h1>
+
+    <p>
+        Welcome to Chandan International<br>
+        We welcome inquiries from International Buyers and Indian Suppliers.
+    </p>
 </section>
 
-<section class="contact-section">
-  <div class="contact-card">
 
-    <h2>Get in Touch with Chandan International</h2>
+<div class="container">
 
-    <div class="info-grid">
+<!-- BUYER INQUIRY FORM -->
 
-      <div class="info-box">
-        <div class="symbol">🏢</div>
-        <div>
-          <strong>Business Name</strong>
-          <span>Chandan International</span>
+<section class="form-card">
+
+    <h2>Buyer Inquiry Form</h2>
+
+    <p class="form-description">
+        Are you interested in purchasing Indian products?
+        Please complete the form and send us your inquiry.
+    </p>
+
+    <form id="buyerForm">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Full Name *</label>
+                <input type="text" name="name"
+                placeholder="Enter your full name" required>
+            </div>
+
+            <div class="field">
+                <label>Company Name</label>
+                <input type="text" name="company"
+                placeholder="Enter company name">
+            </div>
+
+            <div class="field">
+                <label>Email Address *</label>
+                <input type="email" name="email"
+                placeholder="Enter your email" required>
+            </div>
+
+            <div class="field">
+                <label>WhatsApp / Phone Number *</label>
+                <input type="tel" name="phone"
+                placeholder="Country code and phone number" required>
+            </div>
+
+            <div class="field">
+                <label>Country *</label>
+                <input type="text" name="country"
+                placeholder="Enter your country" required>
+            </div>
+
+            <div class="field">
+                <label>Inquiry Subject *</label>
+                <select name="subject" required>
+                    <option value="">Select subject</option>
+                    <option>Buyer Inquiry - Product Purchase</option>
+                    <option>Buyer Inquiry - Wholesale Order</option>
+                    <option>Buyer Inquiry - Product Catalogue</option>
+                    <option>Buyer Inquiry - Price Quotation</option>
+                    <option>Buyer Inquiry - Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Product Category *</label>
+                <select name="category" required>
+                    <option value="">Select product category</option>
+                    <option>Traditional Indian Bindi</option>
+                    <option>Sticker Bindi</option>
+                    <option>Plain Bindi</option>
+                    <option>Velvet Bindi</option>
+                    <option>Fancy Bindi</option>
+                    <option>Designer Bridal Stone Bindi</option>
+                    <option>Multicolor Bindi</option>
+                    <option>Chandra Kaur Tikli</option>
+                    <option>Traditional Tikli</option>
+                    <option>Artificial Jewellery</option>
+                    <option>Earrings</option>
+                    <option>Necklaces</option>
+                    <option>Pendants</option>
+                    <option>Other Products</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Product Name</label>
+                <input type="text" name="product"
+                placeholder="Enter product name">
+            </div>
+
+            <div class="field">
+                <label>Required Quantity</label>
+                <input type="text" name="quantity"
+                placeholder="Enter required quantity">
+            </div>
+
+            <div class="field full">
+                <label>Your Message *</label>
+                <textarea name="message" required
+                placeholder="Write your product requirements, questions or other details..."></textarea>
+            </div>
+
         </div>
-      </div>
 
-      <div class="info-box">
-        <div class="symbol">👤</div>
-        <div>
-          <strong>Founder &amp; Proprietor</strong>
-          <span>Chandan Hinge</span>
+        <div class="action-buttons">
+
+            <button type="button"
+            class="action-button whatsapp-button"
+            onclick="sendInquiry('buyerForm','whatsapp')">
+
+                <span class="circle-icon">
+                    <svg viewBox="0 0 24 24"
+                    fill="none" stroke="#168447"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8
+                        8.5 8.5 0 0 1-7.6 4.7
+                        8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7
+                        a8.38 8.38 0 0 1-.9-3.8
+                        8.5 8.5 0 0 1 4.7-7.6
+                        8.38 8.38 0 0 1 3.8-.9h.5
+                        a8.48 8.48 0 0 1 8 8z"/>
+                        <path d="M8.5 9.5c.8 2 2 3.2 4 4"/>
+                    </svg>
+                </span>
+
+                WhatsApp Inquiry
+
+            </button>
+
+            <button type="button"
+            class="action-button email-button"
+            onclick="sendInquiry('buyerForm','email')">
+
+                <span class="circle-icon">
+                    <svg viewBox="0 0 24 24"
+                    fill="none" stroke="#1746a2"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 7-10 6L2 7"/>
+                    </svg>
+                </span>
+
+                Email Inquiry
+
+            </button>
+
         </div>
-      </div>
 
-      <div class="info-box full">
-        <div class="symbol">📍</div>
-        <div>
-          <strong>Business Address</strong>
-          <span>Wardha, Maharashtra, India<br>PIN Code: 442304</span>
-        </div>
-      </div>
+    </form>
 
-      <div class="info-box">
-        <div class="symbol">🟢</div>
-        <div>
-          <strong>WhatsApp / Mobile</strong>
-          <span>+91 9764409105</span>
-        </div>
-      </div>
-
-      <div class="info-box">
-        <div class="symbol">✉️</div>
-        <div>
-          <strong>Business Email</strong>
-          <span>chandanhinge.international@gmail.com</span>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="actions">
-      <a class="btn whatsapp"
-         href="https://wa.me/919764409105"
-         target="_blank"
-         rel="noopener">
-        ☎ WhatsApp Us →
-      </a>
-
-      <a class="btn email"
-         href="mailto:chandanhinge.international@gmail.com?subject=Business%20Enquiry">
-        ✉ Email Us →
-      </a>
-    </div>
-
-  </div>
 </section>
 
-<section class="opportunities">
-  <h2>Let's Explore Global Trade Opportunities</h2>
-  <div class="yellow-line"></div>
+
+<!-- SUPPLIER INQUIRY FORM -->
+
+<section class="form-card">
+
+    <h2>Supplier Inquiry Form</h2>
+
+    <p class="form-description">
+        Are you a manufacturer, wholesaler or Indian supplier?
+        Share your product and business details with us.
+    </p>
+
+    <form id="supplierForm">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Full Name *</label>
+                <input type="text" name="name"
+                placeholder="Enter your full name" required>
+            </div>
+
+            <div class="field">
+                <label>Company / Business Name *</label>
+                <input type="text" name="company"
+                placeholder="Enter company name" required>
+            </div>
+
+            <div class="field">
+                <label>Email Address *</label>
+                <input type="email" name="email"
+                placeholder="Enter your email" required>
+            </div>
+
+            <div class="field">
+                <label>WhatsApp / Phone Number *</label>
+                <input type="tel" name="phone"
+                placeholder="Country code and phone number" required>
+            </div>
+
+            <div class="field">
+                <label>Country *</label>
+                <input type="text" name="country"
+                placeholder="Enter your country" required>
+            </div>
+
+            <div class="field">
+                <label>Inquiry Subject *</label>
+                <select name="subject" required>
+                    <option value="">Select subject</option>
+                    <option>Supplier Inquiry - Product Supply</option>
+                    <option>Supplier Inquiry - Wholesale Pricing</option>
+                    <option>Supplier Inquiry - Manufacturing</option>
+                    <option>Supplier Inquiry - Business Partnership</option>
+                    <option>Supplier Inquiry - Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Product Category *</label>
+                <select name="category" required>
+                    <option value="">Select product category</option>
+                    <option>Traditional Indian Bindi</option>
+                    <option>Sticker Bindi</option>
+                    <option>Plain Bindi</option>
+                    <option>Velvet Bindi</option>
+                    <option>Fancy Bindi</option>
+                    <option>Designer Bridal Stone Bindi</option>
+                    <option>Multicolor Bindi</option>
+                    <option>Chandra Kaur Tikli</option>
+                    <option>Traditional Tikli</option>
+                    <option>Artificial Jewellery</option>
+                    <option>Earrings</option>
+                    <option>Necklaces</option>
+                    <option>Pendants</option>
+                    <option>Other Products</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Product Name</label>
+                <input type="text" name="product"
+                placeholder="Enter product name">
+            </div>
+
+            <div class="field">
+                <label>Supply Capacity / Quantity</label>
+                <input type="text" name="quantity"
+                placeholder="Enter available quantity">
+            </div>
+
+            <div class="field full">
+                <label>Your Message *</label>
+                <textarea name="message" required
+                placeholder="Describe your products, prices, supply capacity and other details..."></textarea>
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button type="button"
+            class="action-button whatsapp-button"
+            onclick="sendInquiry('supplierForm','whatsapp')">
+
+                <span class="circle-icon">
+                    <svg viewBox="0 0 24 24"
+                    fill="none" stroke="#168447"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8
+                        8.5 8.5 0 0 1-7.6 4.7
+                        8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7
+                        a8.38 8.38 0 0 1-.9-3.8
+                        8.5 8.5 0 0 1 4.7-7.6
+                        8.38 8.38 0 0 1 3.8-.9h.5
+                        a8.48 8.48 0 0 1 8 8z"/>
+                        <path d="M8.5 9.5c.8 2 2 3.2 4 4"/>
+                    </svg>
+                </span>
+
+                WhatsApp Inquiry
+
+            </button>
+
+            <button type="button"
+            class="action-button email-button"
+            onclick="sendInquiry('supplierForm','email')">
+
+                <span class="circle-icon">
+                    <svg viewBox="0 0 24 24"
+                    fill="none" stroke="#1746a2"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 7-10 6L2 7"/>
+                    </svg>
+                </span>
+
+                Email Inquiry
+
+            </button>
+
+        </div>
+
+    </form>
+
 </section>
+
+</div>
 
 <footer>
-  <p>© 2026 Chandan International. All Rights Reserved.</p>
-  <p>India | Import &amp; Export Business</p>
+    <p>© Chandan International | Import • Export • Global Trade</p>
+    <p>India | Connecting Indian Products with International Markets</p>
 </footer>
+
+
+<!-- WHATSAPP AND EMAIL FUNCTION -->
+
+<script>
+
+const BUSINESS_WHATSAPP = "919764409105";
+
+const BUSINESS_EMAIL = "chandanhinge.international@gmail.com";
+
+
+function sendInquiry(formId, method) {
+
+    const form = document.getElementById(formId);
+
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    const data = new FormData(form);
+
+    const inquiryType =
+        formId === "buyerForm"
+        ? "BUYER INQUIRY"
+        : "SUPPLIER INQUIRY";
+
+    const subject = data.get("subject");
+
+    const message = [
+        "CHANDAN INTERNATIONAL",
+        "========================",
+        "Inquiry Type: " + inquiryType,
+        "Name: " + data.get("name"),
+        "Company: " + (data.get("company") || "Not provided"),
+        "Email: " + data.get("email"),
+        "Phone / WhatsApp: " + data.get("phone"),
+        "Country: " + data.get("country"),
+        "Subject: " + subject,
+        "Product Category: " + data.get("category"),
+        "Product Name: " + (data.get("product") || "Not provided"),
+        "Quantity: " + (data.get("quantity") || "Not provided"),
+        "Message: " + data.get("message")
+    ].join("\n");
+
+
+    if (method === "whatsapp") {
+
+        const whatsappURL =
+            "https://wa.me/" + BUSINESS_WHATSAPP +
+            "?text=" + encodeURIComponent(message);
+
+        window.open(whatsappURL, "_blank");
+
+    } else {
+
+        const gmailURL =
+            "https://mail.google.com/mail/?view=cm&fs=1" +
+            "&to=" + encodeURIComponent(BUSINESS_EMAIL) +
+            "&su=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(message);
+
+        window.open(gmailURL, "_blank");
+    }
+
+}
+
+</script>
 
 </body>
 </html>
