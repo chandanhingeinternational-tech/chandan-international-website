@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Services | Chandan International</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6fb;
+    color: #17213b;
+}
+
+header {
+    background: #071c59;
+    color: white;
+    padding: 20px 5%;
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f5c45e;
+}
+
+.hero {
+    background: #0b286e;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.container h2 {
+    text-align: center;
+    color: #071c59;
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.service-card {
+    background: white;
+    padding: 28px 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    text-align: center;
+    border-top: 4px solid #d8a83e;
+}
+
+.service-card h3 {
+    color: #071c59;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.service-card p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 14px;
+    min-height: 68px;
+}
+
+.service-card a {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 11px 20px;
+    background: #071c59;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.service-card a:hover {
+    background: #c18c25;
+}
+
+footer {
+    background: #071c59;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .header-inner {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+
+        <div class="logo">CHANDAN INTERNATIONAL</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="consumer-products.html">Products</a>
+            <a href="services.html">Services</a>
+            <a href="business-enquiries.html">Inquiry</a>
+            <a href="contact-us.html">Contact Us</a>
+        </nav>
+
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Our Services</h1>
+    <p>
+        Import, Export, Global Sourcing and Trade Coordination<br>
+        Connecting Indian Products with International Markets
+    </p>
+</section>
+
+<div class="container">
+
+    <h2>Explore Our Services</h2>
+
+    <p class="subtitle">
+        Chandan International aims to connect Indian suppliers
+        with international buyers through reliable trade services.
+    </p>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <h3>Export Services</h3>
+            <p>
+                Support for connecting Indian products
+                with international buyers and markets.
+            </p>
+            <a href="export-services.html">Explore Service</a>
+        </div>
+
+        <div class="service-card">
+            <h3>Import Services</h3>
+            <p>
+                Assistance in exploring international
+                products and sourcing opportunities.
+            </p>
+            <a href="import-services.html">Explore Service</a>
+        </div>
+
+        <div class="service-card">
+            <h3>Global Sourcing</h3>
+            <p>
+                Connecting buyers and suppliers
+                for product sourcing opportunities.
+            </p>
+            <a href="global-sourcing.html">Explore Service</a>
+        </div>
+
+        <div class="service-card">
+            <h3>Logistics Coordination</h3>
+            <p>
+                Coordination support for shipment
+                and logistics-related requirements.
+            </p>
+            <a href="logistics-coordination.html">Explore Service</a>
+        </div>
+
+        <div class="service-card">
+            <h3>Trade Coordination</h3>
+            <p>
+                Business communication and coordination
+                between buyers and suppliers.
+            </p>
+            <a href="trade-coordination.html">Explore Service</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © Chandan International | Import • Export • Global Trade
+</footer>
+
+</body>
+</html>
