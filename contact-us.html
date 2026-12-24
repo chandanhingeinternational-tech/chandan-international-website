@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Contact Us | Chandan International</title>
 
 <style>
@@ -16,158 +15,219 @@
 
 body {
     background: #071c59;
+    color: white;
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* COMPACT CONTACT PAGE */
+/* COMPLETE ORIGINAL BANNER */
 
 .contact-page {
-    width: 100%;
-    max-width: 1200px;
-    aspect-ratio: 1774 / 887;
-    margin: 20px auto;
     position: relative;
+    width: 90%;
+    max-width: 1000px;
+    margin: 20px auto;
     line-height: 0;
 }
 
 .contact-banner {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    height: auto;
+    max-width: 100%;
 }
 
-/* ALL CLICKABLE AREAS */
+/* CLICKABLE AREAS */
 
 .click-area {
     position: absolute;
     display: block;
-    z-index: 5;
-    cursor: pointer;
+    z-index: 10;
     background: transparent;
-    border: none;
-    border-radius: 10px;
-    text-decoration: none;
+    border: 0;
+    cursor: pointer;
 }
 
-/* TOP NAVIGATION */
+/* TOP NAVIGATION BUTTONS */
 
 .home-link {
-    left: 50.5%;
-    top: 12%;
+    left: 50%;
+    top: 11%;
     width: 8%;
-    height: 11%;
+    height: 6%;
 }
 
 .about-link {
-    left: 59%;
-    top: 12%;
-    width: 7%;
-    height: 11%;
+    left: 58%;
+    top: 11%;
+    width: 8%;
+    height: 6%;
 }
 
 .products-link {
-    left: 67%;
-    top: 12%;
+    left: 66%;
+    top: 11%;
     width: 9%;
-    height: 11%;
+    height: 6%;
 }
 
 .services-link {
-    left: 76%;
-    top: 12%;
-    width: 8%;
-    height: 11%;
+    left: 75%;
+    top: 11%;
+    width: 9%;
+    height: 6%;
 }
 
 .inquiry-link {
     left: 84%;
-    top: 12%;
-    width: 7%;
-    height: 11%;
+    top: 11%;
+    width: 8%;
+    height: 6%;
 }
 
 .contact-link {
-    left: 90.5%;
+    left: 91%;
     top: 11%;
     width: 9%;
-    height: 12%;
+    height: 6%;
 }
 
-/* WHATSAPP BUTTON */
+/* WHATSAPP AND EMAIL BUTTONS */
 
 .whatsapp-link {
-    left: 50.5%;
+    left: 49%;
     top: 72%;
-    width: 22%;
-    height: 12%;
+    width: 24%;
+    height: 10%;
 }
-
-/* EMAIL BUTTON */
 
 .email-link {
     left: 74%;
     top: 72%;
-    width: 23%;
-    height: 12%;
+    width: 24%;
+    height: 10%;
 }
 
-/* REMOVE WHITE HOVER RECTANGLE */
+/* SELECTABLE BUSINESS INFORMATION */
 
-.click-area:hover {
-    background: transparent;
-    outline: none;
+.contact-details {
+    width: 90%;
+    max-width: 850px;
+    margin: 20px auto 30px;
+    padding: 18px 22px;
+    background: #0b286c;
+    border: 1px solid #d5dbea;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
-/* MOBILE RESPONSIVE */
+.contact-details h2 {
+    color: #ffd400;
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.detail-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.detail-label {
+    width: 165px;
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+.detail-value {
+    flex: 1;
+    min-width: 0;
+    cursor: text;
+    user-select: text;
+    -webkit-user-select: text;
+    overflow-wrap: anywhere;
+}
+
+.detail-value a {
+    color: #ffd400;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* MOBILE SCREEN */
 
 @media (max-width: 600px) {
-
     .contact-page {
-        width: 100%;
-        margin: 5px auto;
+        width: 98%;
+        margin: 10px auto;
     }
 
-    .click-area:hover {
-        outline: none;
-        background: transparent;
+    .contact-details {
+        width: 96%;
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    .contact-details h2 {
+        font-size: 16px;
+    }
+
+    .detail-label {
+        width: 125px;
     }
 }
-
 </style>
 </head>
 
 <body>
+
+<!-- ORIGINAL COMPLETE CONTACT US IMAGE -->
 
 <div class="contact-page">
 
     <img
         class="contact-banner"
         src="Chandan%20International%20Global%20Trade%20Contact%20Banner%204.png"
-        alt="Chandan International Contact Us"
+        alt="Complete Chandan International Contact Us Banner"
     >
 
-    <!-- NAVIGATION -->
+    <!-- HOME -->
 
     <a class="click-area home-link"
        href="index.html"
        aria-label="Home"></a>
 
+    <!-- ABOUT -->
+
     <a class="click-area about-link"
        href="about.html"
        aria-label="About"></a>
+
+    <!-- PRODUCTS -->
 
     <a class="click-area products-link"
        href="consumer-products.html"
        aria-label="Products"></a>
 
+    <!-- SERVICES -->
+
     <a class="click-area services-link"
-       href="import-services.html"
+       href="services.html"
        aria-label="Services"></a>
+
+    <!-- INQUIRY -->
 
     <a class="click-area inquiry-link"
        href="business-enquiries.html"
        aria-label="Inquiry"></a>
+
+    <!-- CONTACT US -->
 
     <a class="click-area contact-link"
        href="contact-us.html"
@@ -175,25 +235,71 @@ body {
 
     <!-- WHATSAPP INQUIRY -->
 
-    <a
-       class="click-area whatsapp-link"
-       href="https://wa.me/919764409105?text=Hello%20Chandan%20International,%20I%20am%20interested%20in%20your%20business."
+    <a class="click-area whatsapp-link"
+       href="https://wa.me/919764409105?text=Hello%20Chandan%20International%2C%20I%20am%20interested%20in%20your%20business."
        target="_blank"
        rel="noopener noreferrer"
-       aria-label="WhatsApp Inquiry">
-    </a>
+       aria-label="WhatsApp Inquiry"></a>
 
-    <!-- GMAIL COMPOSE -->
+    <!-- EMAIL INQUIRY -->
 
-    <a
-       class="click-area email-link"
-       href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international%40gmail.com&su=Business%20Inquiry%20-%20Chandan%20International"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Email Inquiry">
-    </a>
+    <a class="click-area email-link"
+       href="mailto:chandanhinge.international@gmail.com?subject=Business%20Inquiry%20-%20Chandan%20International"
+       aria-label="Email Inquiry"></a>
 
 </div>
+
+<!-- COPYABLE BUSINESS DETAILS -->
+
+<section class="contact-details">
+
+    <h2>Business Contact Information</h2>
+
+    <div class="detail-row">
+        <span class="detail-label">Business Name:</span>
+        <span class="detail-value">Chandan International</span>
+    </div>
+
+    <div class="detail-row">
+        <span class="detail-label">Owner:</span>
+        <span class="detail-value">Chandan Hinge</span>
+    </div>
+
+    <div class="detail-row">
+        <span class="detail-label">Business Address:</span>
+        <span class="detail-value">
+            Wardha, Maharashtra, India - 442304
+        </span>
+    </div>
+
+    <div class="detail-row">
+        <span class="detail-label">WhatsApp:</span>
+        <span class="detail-value">
+            <a href="https://wa.me/919764409105">
+                +91 9764409105
+            </a>
+        </span>
+    </div>
+
+    <div class="detail-row">
+        <span class="detail-label">Business Email:</span>
+        <span class="detail-value">
+            <a href="mailto:chandanhinge.international@gmail.com">
+                chandanhinge.international@gmail.com
+            </a>
+        </span>
+    </div>
+
+    <div class="detail-row">
+        <span class="detail-label">Business Activities:</span>
+        <span class="detail-value">
+            Import • Export • Global Sourcing • Trade Coordination
+        </span>
+    </div>
+
+</section>
+
+<!-- NO FOOTER -->
 
 </body>
 </html>
