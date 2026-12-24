@@ -14,33 +14,32 @@
     box-sizing: border-box;
 }
 
-html, body {
+html {
+    scroll-behavior: smooth;
+}
+
+body {
     width: 100%;
-    min-height: 100%;
-    overflow-x: hidden;
     font-family: Arial, Helvetica, sans-serif;
     background: #071c59;
+    color: white;
+    overflow-x: hidden;
 }
 
-/* MAIN SCREEN */
+/* CONTACT BANNER SECTION */
 
-.screen {
+.contact-main {
     width: 100%;
-    min-height: 100vh;
+    padding: 25px 0 35px;
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 12px 0;
-    overflow: hidden;
 }
-
-/* CONTACT BANNER - 82% SIZE */
 
 .contact-page {
     position: relative;
-    width: 82%;
-    max-width: 850px;
-    margin: 0 auto;
+    width: 88%;
+    max-width: 950px;
+    margin: auto;
     line-height: 0;
 }
 
@@ -48,9 +47,10 @@ html, body {
     display: block;
     width: 100%;
     height: auto;
+    border: none;
 }
 
-/* CLICKABLE AREAS */
+/* NAVIGATION CLICK AREAS */
 
 .click-area {
     position: absolute;
@@ -60,7 +60,7 @@ html, body {
     cursor: pointer;
 }
 
-/* NAVIGATION LINKS */
+/* HOME */
 
 .home-link {
     left: 50%;
@@ -69,12 +69,16 @@ html, body {
     height: 9%;
 }
 
+/* ABOUT */
+
 .about-link {
     left: 58%;
     top: 1%;
     width: 8%;
     height: 9%;
 }
+
+/* PRODUCTS */
 
 .products-link {
     left: 66%;
@@ -83,12 +87,16 @@ html, body {
     height: 9%;
 }
 
+/* SERVICES */
+
 .services-link {
     left: 75%;
     top: 1%;
     width: 9%;
     height: 9%;
 }
+
+/* INQUIRY */
 
 .inquiry-link {
     left: 84%;
@@ -97,6 +105,8 @@ html, body {
     height: 9%;
 }
 
+/* CONTACT US */
+
 .contact-link {
     left: 91%;
     top: 1%;
@@ -104,7 +114,7 @@ html, body {
     height: 9%;
 }
 
-/* WHATSAPP AND EMAIL LINKS */
+/* WHATSAPP BUTTON */
 
 .whatsapp-link {
     left: 49%;
@@ -113,6 +123,8 @@ html, body {
     height: 11%;
 }
 
+/* EMAIL BUTTON */
+
 .email-link {
     left: 74%;
     top: 64%;
@@ -120,100 +132,125 @@ html, body {
     height: 11%;
 }
 
-/* SELECTABLE BUSINESS INFORMATION */
+/* FOOTER */
 
-.copy-card {
-    position: absolute;
-    left: 52%;
-    top: 35%;
-    width: 45%;
-    height: 49%;
-    z-index: 5;
-    background: #fff;
-    color: #17233b;
-    border: 2px solid #e4c64d;
-    border-radius: 12px;
-    padding: 2.2%;
+footer {
+    width: 100%;
+    background: #041432;
+    border-top: 5px solid #ffd400;
+    padding: 35px 5% 20px;
+    text-align: center;
+}
+
+.footer-title {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ffd400;
+    margin-bottom: 7px;
+}
+
+.footer-tagline {
+    font-size: 15px;
+    color: white;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.footer-details {
+    max-width: 750px;
+    margin: auto;
+    text-align: left;
+    padding: 12px 20px;
+}
+
+.footer-row {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 3%;
-    line-height: 1.3;
-    overflow: hidden;
-    user-select: text;
-    -webkit-user-select: text;
-}
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 5px;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    line-height: 1.6;
 
-.info-row {
-    display: grid;
-    grid-template-columns: 38% 62%;
-    align-items: center;
-    border-bottom: 1px solid #d6d6d6;
-    padding: 1.5% 0;
-    font-size: clamp(8px, 1.05vw, 12px);
-    min-height: 0;
-}
+    /* COPY AND SELECT TEXT */
 
-.info-label {
-    font-weight: bold;
-    color: #263b62;
-}
-
-.info-value {
-    font-weight: bold;
-    color: #17233b;
-    overflow-wrap: anywhere;
     cursor: text;
     user-select: text;
     -webkit-user-select: text;
 }
 
-.info-value a {
-    color: #17233b;
+.footer-label {
+    min-width: 165px;
+    font-weight: bold;
+    color: #ffd400;
+}
+
+.footer-value {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: white;
+    cursor: text;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.footer-value a {
+    color: white;
     text-decoration: none;
     cursor: pointer;
     user-select: text;
     -webkit-user-select: text;
 }
 
-/* CONTACT ACTION BUTTONS */
-
-.copy-actions {
-    display: flex;
-    gap: 5px;
-    margin-top: 2%;
+.footer-value a:hover {
+    color: #ffd400;
+    text-decoration: underline;
 }
 
-.copy-actions a {
-    flex: 1;
-    text-align: center;
-    padding: 7px 3px;
+/* FOOTER BUTTONS */
+
+.footer-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.footer-actions a {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 6px;
     color: white;
     font-weight: bold;
-    font-size: clamp(8px, 1vw, 12px);
-    border-radius: 7px;
     text-decoration: none;
-    line-height: 1.3;
 }
 
-.copy-whatsapp {
+.footer-whatsapp {
     background: #13a538;
 }
 
-.copy-email {
+.footer-email {
     background: #0878ed;
 }
 
-/* BOTTOM BUSINESS STRIP REMAINS IN BANNER */
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.2);
+    margin-top: 20px;
+    padding-top: 15px;
+    font-size: 13px;
+    color: #d5dbea;
+    line-height: 1.8;
+}
 
 /* MOBILE RESPONSIVE */
 
 @media (max-width: 600px) {
 
-    .screen {
-        min-height: 100vh;
-        align-items: flex-start;
-        padding-top: 10px;
+    .contact-main {
+        padding: 15px 0 25px;
     }
 
     .contact-page {
@@ -221,31 +258,44 @@ html, body {
         max-width: 100%;
     }
 
-    .info-row {
-        font-size: 7px;
+    footer {
+        padding: 25px 12px 15px;
     }
 
-    .copy-card {
-        padding: 1.5%;
-        border-radius: 5px;
-        gap: 2%;
+    .footer-title {
+        font-size: 22px;
     }
 
-    .copy-actions a {
-        font-size: 7px;
-        padding: 4px 2px;
+    .footer-details {
+        padding: 8px 3px;
+    }
+
+    .footer-row {
+        gap: 4px;
+        padding: 10px 3px;
+        font-size: 13px;
+    }
+
+    .footer-label {
+        min-width: 115px;
+    }
+
+    .footer-actions a {
+        padding: 10px 14px;
+        font-size: 13px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<div class="screen">
+<!-- CONTACT US ORIGINAL BANNER -->
+
+<main class="contact-main">
 
 <div class="contact-page">
-
-    <!-- ORIGINAL CONTACT BANNER -->
 
     <img
         class="contact-banner"
@@ -253,105 +303,43 @@ html, body {
         alt="Chandan International Contact Us Banner"
     >
 
-    <!-- SELECTABLE BUSINESS INFORMATION -->
-
-    <div class="copy-card">
-
-        <div class="info-row">
-            <span class="info-label">BUSINESS NAME:</span>
-            <span class="info-value">Chandan International</span>
-        </div>
-
-        <div class="info-row">
-            <span class="info-label">OWNER:</span>
-            <span class="info-value">Chandan Hinge</span>
-        </div>
-
-        <div class="info-row">
-            <span class="info-label">BUSINESS ADDRESS:</span>
-            <span class="info-value">
-                Wardha, Maharashtra, India - 442304
-            </span>
-        </div>
-
-        <div class="info-row">
-            <span class="info-label">WHATSAPP / MOBILE:</span>
-            <span class="info-value">
-                +91 9764409105
-            </span>
-        </div>
-
-        <div class="info-row">
-            <span class="info-label">BUSINESS EMAIL:</span>
-            <span class="info-value">
-                chandanhinge.international@gmail.com
-            </span>
-        </div>
-
-        <div class="info-row">
-            <span class="info-label">BUSINESS ACTIVITIES:</span>
-            <span class="info-value">
-                Import • Export • Global Sourcing • Trade Coordination
-            </span>
-        </div>
-
-        <div class="copy-actions">
-
-            <a class="copy-whatsapp"
-               href="https://wa.me/919764409105?text=Hello%20Chandan%20International"
-               target="_blank"
-               rel="noopener noreferrer">
-               WhatsApp Inquiry →
-            </a>
-
-            <a class="copy-email"
-               href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international%40gmail.com&su=Business%20Inquiry%20-%20Chandan%20International"
-               target="_blank"
-               rel="noopener noreferrer">
-               Email Inquiry →
-            </a>
-
-        </div>
-
-    </div>
-
-    <!-- HOME -->
+    <!-- HOME NAVIGATION -->
 
     <a class="click-area home-link"
        href="./index.html"
        aria-label="Home"></a>
 
-    <!-- ABOUT -->
+    <!-- ABOUT NAVIGATION -->
 
     <a class="click-area about-link"
        href="./about.html"
        aria-label="About"></a>
 
-    <!-- PRODUCTS - HOME PAGE PRODUCTS SECTION -->
+    <!-- PRODUCTS NAVIGATION -->
 
     <a class="click-area products-link"
        href="./index.html#products"
        aria-label="Products"></a>
 
-    <!-- SERVICES -->
+    <!-- SERVICES NAVIGATION -->
 
     <a class="click-area services-link"
        href="./services.html"
        aria-label="Services"></a>
 
-    <!-- INQUIRY -->
+    <!-- INQUIRY NAVIGATION -->
 
     <a class="click-area inquiry-link"
        href="./business-enquiries.html"
        aria-label="Inquiry"></a>
 
-    <!-- CONTACT US -->
+    <!-- CONTACT US NAVIGATION -->
 
     <a class="click-area contact-link"
        href="./contact-us.html"
        aria-label="Contact Us"></a>
 
-    <!-- ORIGINAL WHATSAPP BUTTON AREA -->
+    <!-- WHATSAPP BANNER BUTTON -->
 
     <a class="click-area whatsapp-link"
        href="https://wa.me/919764409105?text=Hello%20Chandan%20International"
@@ -359,7 +347,7 @@ html, body {
        rel="noopener noreferrer"
        aria-label="WhatsApp Inquiry"></a>
 
-    <!-- ORIGINAL EMAIL BUTTON AREA -->
+    <!-- EMAIL BANNER BUTTON -->
 
     <a class="click-area email-link"
        href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international%40gmail.com&su=Business%20Inquiry%20-%20Chandan%20International"
@@ -368,7 +356,97 @@ html, body {
        aria-label="Email Inquiry"></a>
 
 </div>
-</div>
+
+</main>
+
+<!-- COMPLETE BUSINESS FOOTER -->
+
+<footer>
+
+    <div class="footer-title">
+        CHANDAN INTERNATIONAL
+    </div>
+
+    <div class="footer-tagline">
+        IMPORT • EXPORT • GLOBAL TRADE
+    </div>
+
+    <div class="footer-details">
+
+        <div class="footer-row">
+            <span class="footer-label">Business Name:</span>
+            <span class="footer-value">
+                Chandan International
+            </span>
+        </div>
+
+        <div class="footer-row">
+            <span class="footer-label">Owner:</span>
+            <span class="footer-value">
+                Chandan Hinge
+            </span>
+        </div>
+
+        <div class="footer-row">
+            <span class="footer-label">Business Address:</span>
+            <span class="footer-value">
+                Wardha, Maharashtra, India - 442304
+            </span>
+        </div>
+
+        <div class="footer-row">
+            <span class="footer-label">WhatsApp Number:</span>
+            <span class="footer-value">
+                <a href="https://wa.me/919764409105">
+                    +91 9764409105
+                </a>
+            </span>
+        </div>
+
+        <div class="footer-row">
+            <span class="footer-label">Business Email:</span>
+            <span class="footer-value">
+                <a href="mailto:chandanhinge.international@gmail.com">
+                    chandanhinge.international@gmail.com
+                </a>
+            </span>
+        </div>
+
+        <div class="footer-row">
+            <span class="footer-label">Business Activities:</span>
+            <span class="footer-value">
+                Import • Export • Global Sourcing • Trade Coordination
+            </span>
+        </div>
+
+    </div>
+
+    <!-- FOOTER CONTACT BUTTONS -->
+
+    <div class="footer-actions">
+
+        <a class="footer-whatsapp"
+           href="https://wa.me/919764409105?text=Hello%20Chandan%20International"
+           target="_blank"
+           rel="noopener noreferrer">
+            WhatsApp Inquiry
+        </a>
+
+        <a class="footer-email"
+           href="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international%40gmail.com&su=Business%20Inquiry%20-%20Chandan%20International"
+           target="_blank"
+           rel="noopener noreferrer">
+            Email Inquiry
+        </a>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Chandan International. All Rights Reserved.<br>
+        Wardha, Maharashtra, India
+    </div>
+
+</footer>
 
 </body>
 </html>
