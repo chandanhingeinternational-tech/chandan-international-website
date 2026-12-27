@@ -82,6 +82,7 @@ header p {
     display: block;
     border-radius: 7px;
     background: white;
+    cursor: zoom-in;
 }
 
 .model-card h3 {
@@ -94,6 +95,20 @@ header p {
     font-size: 11px;
     margin: 3px 0;
     color: #665568;
+}
+
+/* CI PRODUCT CODE */
+
+.product-code {
+    display: inline-block;
+    background: #fff0f5;
+    border: 1px solid #f0dce6;
+    border-radius: 5px;
+    padding: 5px 9px;
+    color: #851747 !important;
+    font-size: 11px !important;
+    font-weight: bold;
+    margin: 5px 0 7px !important;
 }
 
 .back {
@@ -114,6 +129,80 @@ footer {
     text-align: center;
     padding: 9px;
     font-size: 12px;
+}
+
+/* PHOTO ZOOM LIGHTBOX */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 65px 15px 35px;
+    overflow: hidden;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform: scale(1);
+    transform-origin: center center;
+    transition: transform 0.2s ease;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.zoom-controls {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10001;
+}
+
+.zoom-controls button,
+.lightbox-close {
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #851747;
+    font-size: 22px;
+    font-weight: bold;
+    width: 43px;
+    height: 43px;
+    cursor: pointer;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 28px;
+    z-index: 10002;
+}
+
+.zoom-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 12px;
+    pointer-events: none;
 }
 
 /* MOBILE */
@@ -147,40 +236,70 @@ footer {
 
 <div class="model-grid">
 
+    <!-- MODEL 1 -->
+
     <div class="model-card">
         <img src="Blue%20Bindi%20Beauty%20Portrait.png"
-        alt="Blue Bindi Model">
+        alt="Blue Bindi Model"
+        onclick="openZoom(this)">
+
         <h3>Blue Bindi</h3>
+        <p class="product-code">CI Product Code: CI-MB-001</p>
     </div>
+
+    <!-- MODEL 2 -->
 
     <div class="model-card">
         <img src="Elegant%20Red%20and%20Maroon%20Bindi%20Portrait.png"
-        alt="Red and Maroon Bindi Model">
+        alt="Red and Maroon Bindi Model"
+        onclick="openZoom(this)">
+
         <h3>Red &amp; Maroon Bindi</h3>
+        <p class="product-code">CI Product Code: CI-MB-002</p>
     </div>
+
+    <!-- MODEL 3 -->
 
     <div class="model-card">
         <img src="Glamorous%20Green%20Bindi%20Beauty%20Close-Up.png"
-        alt="Green Bindi Model">
+        alt="Green Bindi Model"
+        onclick="openZoom(this)">
+
         <h3>Green Bindi</h3>
+        <p class="product-code">CI Product Code: CI-MB-003</p>
     </div>
+
+    <!-- MODEL 4 -->
 
     <div class="model-card">
         <img src="Multicolor%20Designer%20Bindi%20Beauty%20Close-Up.png"
-        alt="Multicolor Designer Bindi Model">
+        alt="Multicolor Designer Bindi Model"
+        onclick="openZoom(this)">
+
         <h3>Multicolor Designer Bindi</h3>
+        <p class="product-code">CI Product Code: CI-MB-004</p>
     </div>
+
+    <!-- MODEL 5 -->
 
     <div class="model-card">
         <img src="Rainbow%20Bindi%20Beauty%20Close-Up.png"
-        alt="Rainbow Bindi Model">
+        alt="Rainbow Bindi Model"
+        onclick="openZoom(this)">
+
         <h3>Rainbow Bindi</h3>
+        <p class="product-code">CI Product Code: CI-MB-005</p>
     </div>
+
+    <!-- MODEL 6 -->
 
     <div class="model-card">
         <img src="Yellow%20%26%20Golden%20Bindi%20Beauty%20Ad.png"
-        alt="Yellow and Golden Bindi Model">
+        alt="Yellow and Golden Bindi Model"
+        onclick="openZoom(this)">
+
         <h3>Yellow &amp; Golden Bindi</h3>
+        <p class="product-code">CI Product Code: CI-MB-006</p>
     </div>
 
 </div>
@@ -191,9 +310,118 @@ footer {
 
 </main>
 
+<!-- PHOTO ZOOM WINDOW -->
+
+<div class="lightbox" id="photoLightbox"
+     onclick="closeZoom(event)">
+
+    <button class="lightbox-close"
+            type="button"
+            onclick="closeZoom()"
+            aria-label="Close">×</button>
+
+    <div class="zoom-controls">
+
+        <button type="button"
+                onclick="changeZoom(-0.5)"
+                aria-label="Zoom out">−</button>
+
+        <button type="button"
+                onclick="resetZoom()"
+                aria-label="Reset zoom">↺</button>
+
+        <button type="button"
+                onclick="changeZoom(0.5)"
+                aria-label="Zoom in">+</button>
+
+    </div>
+
+    <img id="zoomedPhoto"
+         src=""
+         alt="Zoomed Bindi Model"
+         onclick="event.stopPropagation()">
+
+    <div class="zoom-hint">
+        Use + and − to zoom. Tap outside the photo or × to close.
+    </div>
+
+</div>
+
 <footer>
     © Chandan International | Import • Export • Global Trade
 </footer>
+
+<script>
+
+let currentZoom = 1;
+
+function openZoom(photo) {
+
+    const lightbox = document.getElementById("photoLightbox");
+    const zoomedPhoto = document.getElementById("zoomedPhoto");
+
+    zoomedPhoto.src = photo.src;
+    zoomedPhoto.alt = photo.alt;
+
+    currentZoom = 1;
+    zoomedPhoto.style.transform = "scale(1)";
+
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function changeZoom(amount) {
+
+    const zoomedPhoto = document.getElementById("zoomedPhoto");
+
+    currentZoom = Math.min(4, Math.max(1, currentZoom + amount));
+
+    zoomedPhoto.style.transform = "scale(" + currentZoom + ")";
+}
+
+function resetZoom() {
+
+    currentZoom = 1;
+
+    document.getElementById("zoomedPhoto").style.transform = "scale(1)";
+}
+
+function closeZoom(event) {
+
+    if (event && event.target !== document.getElementById("photoLightbox")) {
+        return;
+    }
+
+    document.getElementById("photoLightbox").classList.remove("active");
+    document.getElementById("zoomedPhoto").src = "";
+    document.body.style.overflow = "";
+
+    currentZoom = 1;
+}
+
+document.addEventListener("keydown", function(event) {
+
+    const lightbox = document.getElementById("photoLightbox");
+
+    if (!lightbox.classList.contains("active")) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+        closeZoom();
+    }
+
+    if (event.key === "+" || event.key === "=") {
+        changeZoom(0.5);
+    }
+
+    if (event.key === "-") {
+        changeZoom(-0.5);
+    }
+
+});
+
+</script>
 
 </body>
 </html>
