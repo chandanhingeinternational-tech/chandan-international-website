@@ -77,10 +77,13 @@ h2 {
 
 .card img {
     width: 100%;
-    height: 130px;
-    object-fit: cover;
+    height: 175px;
+    object-fit: contain;
     object-position: center;
     display: block;
+    background: white;
+    padding: 5px;
+    cursor: zoom-in;
 }
 
 .card-content {
@@ -136,6 +139,78 @@ footer {
     color: white;
     text-align: center;
     padding: 22px;
+    font-size: 14px;
+}
+
+/* PHOTO ZOOM */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0,0,0,0.94);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 55px 12px 35px;
+    overflow: auto;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform: scale(1);
+    transform-origin: center center;
+    transition: transform 0.2s ease;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: white;
+    color: #333;
+    border: 0;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.zoom-controls {
+    position: absolute;
+    top: 13px;
+    left: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.zoom-controls button {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+    font-size: 23px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.zoom-hint {
+    color: white;
+    font-size: 12px;
+    margin-top: 12px;
+    text-align: center;
 }
 
 @media(max-width:850px) {
@@ -151,6 +226,10 @@ footer {
 
     header h1 {
         font-size: 26px;
+    }
+
+    .card img {
+        height: 165px;
     }
 }
 </style>
@@ -175,7 +254,8 @@ Discover different styles for daily wear, festive occasions and traditional look
 <div class="grid">
 
     <div class="card">
-        <img src="bindi-model-1.jpg" alt="Round Sticker Bindi Model">
+        <img src="bindi-model-1.jpg"
+        alt="Round Sticker Bindi Model" onclick="openZoom(this)">
         <div class="card-content">
             <h3>Round Sticker Bindi</h3>
             <p class="product-code">CI Product Code: CI-SB-001</p>
@@ -184,7 +264,8 @@ Discover different styles for daily wear, festive occasions and traditional look
     </div>
 
     <div class="card">
-        <img src="bindi-model-2.jpg" alt="Black Sticker Bindi Model">
+        <img src="bindi-model-2.jpg"
+        alt="Black Sticker Bindi Model" onclick="openZoom(this)">
         <div class="card-content">
             <h3>Black Sticker Bindi</h3>
             <p class="product-code">CI Product Code: CI-SB-002</p>
@@ -193,7 +274,8 @@ Discover different styles for daily wear, festive occasions and traditional look
     </div>
 
     <div class="card">
-        <img src="bindi-model-3.jpg" alt="Designer Sticker Bindi Model">
+        <img src="bindi-model-3.jpg"
+        alt="Designer Sticker Bindi Model" onclick="openZoom(this)">
         <div class="card-content">
             <h3>Designer Sticker Bindi</h3>
             <p class="product-code">CI Product Code: CI-SB-003</p>
@@ -202,7 +284,8 @@ Discover different styles for daily wear, festive occasions and traditional look
     </div>
 
     <div class="card">
-        <img src="bindi-model-4.jpg" alt="Stone Sticker Bindi Model">
+        <img src="bindi-model-4.jpg"
+        alt="Stone Sticker Bindi Model" onclick="openZoom(this)">
         <div class="card-content">
             <h3>Stone Sticker Bindi</h3>
             <p class="product-code">CI Product Code: CI-SB-004</p>
@@ -211,7 +294,8 @@ Discover different styles for daily wear, festive occasions and traditional look
     </div>
 
     <div class="card">
-        <img src="bindi-model-5.jpg" alt="Multicolour Sticker Bindi Model">
+        <img src="bindi-model-5.jpg"
+        alt="Multicolour Sticker Bindi Model" onclick="openZoom(this)">
         <div class="card-content">
             <h3>Multicolour Sticker Bindi</h3>
             <p class="product-code">CI Product Code: CI-SB-005</p>
@@ -220,7 +304,8 @@ Discover different styles for daily wear, festive occasions and traditional look
     </div>
 
     <div class="card">
-        <img src="bindi-model-6.jpg" alt="Bindi Sticker Packs Model">
+        <img src="bindi-model-6.jpg"
+        alt="Bindi Sticker Packs Model" onclick="openZoom(this)">
         <div class="card-content">
             <h3>Bindi Sticker Packs</h3>
             <p class="product-code">CI Product Code: CI-SB-006</p>
@@ -247,6 +332,93 @@ Discover different styles for daily wear, festive occasions and traditional look
 <footer>
     © Chandan International | Import • Export • Global Trade
 </footer>
+
+<!-- PHOTO ZOOM WINDOW -->
+
+<div class="lightbox" id="photoLightbox" onclick="closeZoom(event)">
+
+    <button class="lightbox-close" type="button"
+    onclick="closeZoom()" aria-label="Close">×</button>
+
+    <div class="zoom-controls">
+        <button type="button" onclick="changeZoom(-0.5)"
+        aria-label="Zoom out">−</button>
+
+        <button type="button" onclick="resetZoom()"
+        aria-label="Reset zoom">↺</button>
+
+        <button type="button" onclick="changeZoom(0.5)"
+        aria-label="Zoom in">+</button>
+    </div>
+
+    <img id="zoomedPhoto" src="" alt="Zoomed bindi model"
+    onclick="event.stopPropagation()">
+
+    <div class="zoom-hint">
+        Use + and − to zoom. Tap outside the photo or × to close.
+    </div>
+
+</div>
+
+<script>
+let currentZoom = 1;
+
+function openZoom(photo) {
+    const lightbox = document.getElementById("photoLightbox");
+    const zoomedPhoto = document.getElementById("zoomedPhoto");
+
+    zoomedPhoto.src = photo.src;
+    zoomedPhoto.alt = photo.alt;
+
+    currentZoom = 1;
+    zoomedPhoto.style.transform = "scale(1)";
+
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function changeZoom(amount) {
+    const zoomedPhoto = document.getElementById("zoomedPhoto");
+
+    currentZoom = Math.min(4, Math.max(1, currentZoom + amount));
+
+    zoomedPhoto.style.transform = "scale(" + currentZoom + ")";
+}
+
+function resetZoom() {
+    currentZoom = 1;
+    document.getElementById("zoomedPhoto").style.transform = "scale(1)";
+}
+
+function closeZoom(event) {
+    if (event && event.target !== document.getElementById("photoLightbox")) {
+        return;
+    }
+
+    document.getElementById("photoLightbox").classList.remove("active");
+    document.getElementById("zoomedPhoto").src = "";
+    document.body.style.overflow = "";
+    currentZoom = 1;
+}
+
+document.addEventListener("keydown", function(event) {
+    const lightbox = document.getElementById("photoLightbox");
+
+    if (!lightbox.classList.contains("active")) return;
+
+    if (event.key === "Escape") {
+        closeZoom();
+    }
+
+    if (event.key === "+" || event.key === "=") {
+        changeZoom(0.5);
+    }
+
+    if (event.key === "-") {
+        changeZoom(-0.5);
+    }
+});
+</script>
 
 </body>
 </html>
