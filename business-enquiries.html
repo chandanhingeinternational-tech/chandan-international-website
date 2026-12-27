@@ -9,57 +9,101 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,Helvetica,sans-serif;background:#f3f6fc;color:#17233e}
+
+/* NAVIGATION */
 header{background:#071c59;padding:18px 4%;position:sticky;top:0;z-index:100;box-shadow:0 3px 12px #0002}
 .header-inner{max-width:1250px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .logo{color:white;font-size:21px;font-weight:bold}
 nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold;padding:11px 13px;border-radius:5px}
-nav a:hover{background:#d5a43b;color:#071c59}
+nav a:hover,nav a.active{background:#d5a43b;color:#071c59}
+
+/* HERO */
 .hero{background:linear-gradient(120deg,#071c59,#1746a2);color:white;text-align:center;padding:48px 18px}
 .hero h1{font-size:35px;margin-bottom:13px}
 .hero p{font-size:16px;line-height:1.7}
-.container{max-width:900px;margin:40px auto;padding:0 18px}
+
+/* MAIN */
+.container{max-width:1050px;margin:40px auto;padding:0 18px}
 .form-card{background:white;border-radius:14px;padding:30px;margin-bottom:38px;box-shadow:0 5px 22px #00000012;border-top:5px solid #d5a43b}
 .form-card h2{color:#09265d;font-size:27px;margin-bottom:9px}
-.form-description{color:#68758a;margin-bottom:25px;line-height:1.7}
-.type-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
-.type-btn{padding:15px;border:0;border-radius:8px;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-.buyer-btn{background:#1746a2}
-.supplier-btn{background:#168447}
-.type-btn.inactive{opacity:.45}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}
-.field{display:flex;flex-direction:column;gap:8px}
+.form-description{color:#68758a;margin-bottom:24px;line-height:1.7}
+
+/* BUYER / SUPPLIER */
+.type-switch{display:flex;gap:10px;margin-bottom:25px}
+.type-btn{flex:1;padding:10px;border:0;border-radius:6px;color:white;font-size:14px;font-weight:bold;cursor:pointer;background:#9aa4b5}
+.type-btn.active.buyer{background:#1746a2}
+.type-btn.active.supplier{background:#168447}
+
+/* FORM FIELDS */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field{display:flex;flex-direction:column;gap:7px}
 .field.full{grid-column:1/-1}
-label{color:#24395d;font-size:14px;font-weight:bold}
-input,select,textarea{width:100%;padding:14px;border:1px solid #cbd3e1;border-radius:7px;background:white;font-family:Arial,sans-serif;font-size:14px;color:#26334a}
+label{color:#24395d;font-size:13px;font-weight:bold}
+.optional{font-weight:normal;color:#7b8494}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd3e1;border-radius:6px;background:white;font-family:Arial,sans-serif;font-size:13px;color:#26334a}
 input:focus,select:focus,textarea:focus{outline:2px solid #a9c4fa;border-color:#1746a2}
-textarea{min-height:110px;resize:vertical}
-.product-help{font-size:13px;color:#68758a;line-height:1.5}
-.code-panel{border:1px solid #d6deeb;border-radius:9px;padding:14px;margin-top:5px;background:#fbfcff}
-.code-panel[hidden]{display:none}
-.code-category-title{background:#092b83;color:white;padding:11px 14px;border-radius:6px;margin-bottom:12px;font-weight:bold}
-.code-option{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e0e5ee;border-radius:7px;margin-bottom:8px;cursor:pointer}
-.code-option:hover{background:#f0f4ff}
-.code-option input{width:18px;height:18px;flex-shrink:0}
-.serial{width:24px;height:24px;min-width:24px;border-radius:50%;background:#092b83;color:white;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold}
-.code-text{font-size:14px;color:#34425c}
-.selected-info{font-size:13px;color:#1746a2;margin-top:10px;font-weight:bold}
-.action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
-.action-button{display:flex;justify-content:center;align-items:center;gap:13px;width:100%;min-height:65px;padding:14px;border:0;border-radius:9px;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+textarea{min-height:90px;resize:vertical}
+
+/* PRODUCT SECTION */
+.products-heading{margin:27px 0 13px;color:#09265d;font-size:19px}
+.product-row{border:1px solid #d8dfeb;border-radius:8px;padding:13px;margin-bottom:13px;background:#fbfcff}
+.product-row-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}
+.product-row-head strong{color:#09265d;font-size:14px}
+.remove-btn{background:#fff0f0;color:#b42318;border:1px solid #f1c4c4;border-radius:5px;padding:5px 8px;cursor:pointer;font-size:11px}
+.product-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* SMALL CI CODE BOXES */
+.code-panel{margin-top:12px}
+.code-title{font-size:12px;font-weight:bold;color:#24395d;margin-bottom:7px}
+.code-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.code-option{display:flex;align-items:center;gap:6px;border:1px solid #dce2ed;border-radius:5px;padding:6px 7px;font-size:10px;background:white;cursor:pointer;min-width:0}
+.code-option input{width:13px;height:13px;padding:0;margin:0;flex-shrink:0}
+.code-option span{line-height:1.35;overflow-wrap:anywhere}
+.code-option b{font-size:10px;color:#09265d}
+.no-category{font-size:12px;color:#7b8494;background:#f5f7fb;padding:10px;border-radius:5px}
+.quantity-field{margin-top:12px}
+.quantity-field input{max-width:230px}
+
+/* ADD PRODUCT */
+.add-btn{background:#09265d;color:white;border:0;border-radius:5px;padding:9px 13px;font-weight:bold;font-size:12px;cursor:pointer;margin:5px 0 17px}
+.add-btn:hover{background:#1746a2}
+.add-btn:disabled{background:#9aa4b5;cursor:not-allowed}
+
+/* AUTO SUMMARY */
+.summary-box{background:#f1f5ff;border:1px solid #cbd9f5;border-radius:8px;padding:15px;margin-top:10px}
+.summary-box h3{color:#09265d;font-size:17px;margin-bottom:12px}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.summary-item{background:white;padding:11px 7px;border-radius:6px;text-align:center;border:1px solid #e0e7f5}
+.summary-item span{display:block;font-size:11px;color:#68758a;margin-bottom:6px;line-height:1.4}
+.summary-item strong{font-size:23px;color:#09265d}
+.summary-note{font-size:10px;color:#68758a;margin-top:10px;line-height:1.5}
+
+/* SMALL INQUIRY BUTTONS */
+.action-buttons{display:flex;gap:10px;margin-top:22px}
+.action-button{display:flex;justify-content:center;align-items:center;gap:7px;min-height:38px;padding:7px 13px;border:0;border-radius:5px;color:white;font-size:12px;font-weight:bold;cursor:pointer;font-family:Arial,sans-serif;width:auto}
 .whatsapp-button{background:#168447}
 .email-button{background:#1746a2}
 .action-button:hover{filter:brightness(.93)}
+.button-icon{font-size:15px}
+
+/* FOOTER */
 footer{background:#071c59;color:white;text-align:center;padding:24px 15px;line-height:1.8;font-size:14px}
+
 @media(max-width:700px){
  header{padding:15px 10px}
  .header-inner{flex-direction:column}
  nav{justify-content:center;gap:4px}
  nav a{padding:9px 8px;font-size:12px}
  .hero h1{font-size:27px}
- .form-card{padding:22px 16px}
- .form-grid{grid-template-columns:1fr}
+ .form-card{padding:20px 14px}
+ .form-grid,.product-fields{grid-template-columns:1fr}
  .field.full{grid-column:auto}
- .action-buttons{grid-template-columns:1fr}
+ .code-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .summary-grid{grid-template-columns:1fr}
+ .action-buttons{flex-direction:row;flex-wrap:wrap}
+ .action-button{flex:1;min-width:130px}
+ .type-btn{font-size:13px}
 }
 </style>
 </head>
@@ -74,7 +118,7 @@ footer{background:#071c59;color:white;text-align:center;padding:24px 15px;line-h
    <a href="about.html">About</a>
    <a href="consumer-products.html">Products</a>
    <a href="services.html">Services</a>
-   <a href="business-enquiries.html">Business Inquiry</a>
+   <a href="business-enquiries.html" class="active">Inquiry</a>
    <a href="contact-us.html">Contact Us</a>
   </nav>
  </div>
@@ -91,26 +135,25 @@ footer{background:#071c59;color:white;text-align:center;padding:24px 15px;line-h
 
  <h2>Business Inquiry Form</h2>
  <p class="form-description">
- Please select Buyer or Supplier and complete the form below.
+ Select Buyer or Supplier, add your product categories,
+ select CI models and enter quantity details.
  </p>
 
- <div class="type-buttons">
-  <button type="button" id="buyerBtn" class="type-btn buyer-btn" onclick="setInquiryType('Buyer')">Buyer Inquiry</button>
-  <button type="button" id="supplierBtn" class="type-btn supplier-btn inactive" onclick="setInquiryType('Supplier')">Supplier Inquiry</button>
+ <div class="type-switch">
+  <button type="button" class="type-btn buyer active" id="buyerBtn" onclick="setType('Buyer')">Buyer</button>
+  <button type="button" class="type-btn supplier" id="supplierBtn" onclick="setType('Supplier')">Supplier</button>
  </div>
 
  <form id="inquiryForm">
-  <input type="hidden" name="inquiryType" id="inquiryType" value="Buyer">
 
   <div class="form-grid">
-
    <div class="field">
     <label>Full Name *</label>
     <input type="text" name="name" placeholder="Enter your full name" required>
    </div>
 
    <div class="field">
-    <label>Company Name (Optional)</label>
+    <label>Company Name <span class="optional">(Optional)</span></label>
     <input type="text" name="company" placeholder="Enter company name">
    </div>
 
@@ -133,67 +176,54 @@ footer{background:#071c59;color:white;text-align:center;padding:24px 15px;line-h
     <label>Inquiry Subject *</label>
     <select name="subject" id="subject" required>
      <option value="">Select subject</option>
-     <option>Product Purchase</option>
-     <option>Wholesale Order</option>
-     <option>Product Catalogue</option>
-     <option>Price Quotation</option>
-     <option>Product Supply Offer</option>
-     <option>Wholesale Pricing</option>
-     <option>Manufacturing</option>
-     <option>Business Partnership</option>
-     <option>Other</option>
     </select>
    </div>
+  </div>
 
-   <div class="field full">
-    <label>Product Name / Category *</label>
-    <select id="productCategory" name="productCategory" required onchange="showProductCodes()">
-     <option value="">Select a product</option>
-     <option>Sticker Bindi</option>
-     <option>Plain Bindi</option>
-     <option>Velvet Bindi</option>
-     <option>Fancy Bindi</option>
-     <option>Bridal Stone Bindi</option>
-     <option>Multicolour Bindi</option>
-     <option>Chandra Kaur Tikli</option>
-     <option>Traditional Tikli</option>
-     <option>Earrings</option>
-     <option>Necklaces</option>
-     <option>Pendants</option>
-    </select>
-    <p class="product-help">
-     Select one product. Only its six CI Product Codes will appear. Select the required codes, then choose another product if needed.
-    </p>
-   </div>
+  <h3 class="products-heading">Product Details</h3>
 
-   <div class="field full">
-    <div id="codePanel" class="code-panel" hidden>
-     <div id="codeCategoryTitle" class="code-category-title"></div>
-     <div id="codeOptions"></div>
-     <div id="selectedInfo" class="selected-info">0 codes selected.</div>
+  <div id="productRows"></div>
+
+  <button type="button" class="add-btn" id="addProductBtn" onclick="addProductRow()">
+   + Add Another Product
+  </button>
+
+  <div class="summary-box">
+   <h3 id="summaryTitle">Order Summary</h3>
+   <div class="summary-grid">
+    <div class="summary-item">
+     <span>Total Product Categories</span>
+     <strong id="totalCategories">0</strong>
+    </div>
+    <div class="summary-item">
+     <span>Total CI Models / Codes Selected</span>
+     <strong id="totalModels">0</strong>
+    </div>
+    <div class="summary-item">
+     <span id="totalQuantityLabel">Total Quantity Ordered</span>
+     <strong id="totalQuantity">0</strong>
     </div>
    </div>
+   <p class="summary-note">
+    Summary is calculated automatically from your selected categories,
+    CI codes and quantities.
+   </p>
+  </div>
 
-   <div class="field full">
-    <label id="quantityLabel">Required Quantity *</label>
-    <input type="text" name="quantity" id="quantity" placeholder="Enter required quantity" required>
-   </div>
-
-   <div class="field full">
-    <label>Your Message *</label>
-    <textarea name="message" id="message" required placeholder="Write your product requirements, questions or other details..."></textarea>
-   </div>
-
+  <div class="field full" style="margin-top:20px">
+   <label>Your Message <span class="optional">(Optional)</span></label>
+   <textarea name="message" placeholder="Write your additional message or requirements..."></textarea>
   </div>
 
   <div class="action-buttons">
    <button type="button" class="action-button whatsapp-button" onclick="sendInquiry('whatsapp')">
-    WhatsApp Inquiry
+    <span class="button-icon">☏</span> WhatsApp Inquiry
    </button>
    <button type="button" class="action-button email-button" onclick="sendInquiry('email')">
-    Email Inquiry
+    <span class="button-icon">✉</span> Email Inquiry
    </button>
   </div>
+
  </form>
 </section>
 </div>
@@ -207,163 +237,258 @@ footer{background:#071c59;color:white;text-align:center;padding:24px 15px;line-h
 const BUSINESS_WHATSAPP = "919764409105";
 const BUSINESS_EMAIL = "chandanhinge.international@gmail.com";
 
+let inquiryType = "Buyer";
+let rowCounter = 0;
+const MAX_PRODUCTS = 11;
+
 const productCodes = {
- "Sticker Bindi": "CI-SB",
- "Plain Bindi": "CI-PB",
- "Velvet Bindi": "CI-VB",
- "Fancy Bindi": "CI-FB",
- "Bridal Stone Bindi": "CI-BS",
- "Multicolour Bindi": "CI-MB",
- "Chandra Kaur Tikli": "CI-CK",
- "Traditional Tikli": "CI-TT",
- "Earrings": "CI-AE",
- "Necklaces": "CI-AN",
- "Pendants": "CI-AP"
+ "Sticker Bindi":{prefix:"CI-SB",names:["Sticker Bindi Model 1","Sticker Bindi Model 2","Sticker Bindi Model 3","Sticker Bindi Model 4","Sticker Bindi Model 5","Sticker Bindi Model 6"]},
+ "Plain Bindi":{prefix:"CI-PB",names:["Plain Bindi Model 1","Plain Bindi Model 2","Plain Bindi Model 3","Plain Bindi Model 4","Plain Bindi Model 5","Plain Bindi Model 6"]},
+ "Velvet Bindi":{prefix:"CI-VB",names:["Velvet Bindi Model 1","Velvet Bindi Model 2","Velvet Bindi Model 3","Velvet Bindi Model 4","Velvet Bindi Model 5","Velvet Bindi Model 6"]},
+ "Fancy Bindi":{prefix:"CI-FB",names:["Fancy Bindi Model 1","Fancy Bindi Model 2","Fancy Bindi Model 3","Fancy Bindi Model 4","Fancy Bindi Model 5","Fancy Bindi Model 6"]},
+ "Bridal Stone Bindi":{prefix:"CI-BS",names:["Bridal Stone Bindi Model 1","Bridal Stone Bindi Model 2","Bridal Stone Bindi Model 3","Bridal Stone Bindi Model 4","Bridal Stone Bindi Model 5","Bridal Stone Bindi Model 6"]},
+ "Chandra Kaur Tikli":{prefix:"CI-CK",names:["Traditional Chandra Kor","Stone Chandra Kor","Gold-Tone Chandra Kor","Red Chandra Kor","Designer Chandra Kor","Bridal Chandra Kor"]},
+ "Multicolour Bindi":{prefix:"CI-MB",names:["Blue Bindi","Red & Maroon Bindi","Green Bindi","Multicolor Designer Bindi","Rainbow Bindi","Yellow & Golden Bindi"]},
+ "Traditional Tikli":{prefix:"CI-TT",names:["Bridal Tikli","Classic Round Tikli","Decorative Tikli","Festive Tikli","Floral Tikli","Traditional Chandrakor"]},
+ "Earrings":{prefix:"CI-AE",names:["Bridal Earrings","Jhumka Earrings","Party Wear Earrings","Stud Earrings","Hoop Earrings","Traditional Earrings"]},
+ "Necklaces":{prefix:"CI-AN",names:["Traditional Necklace","Stone Necklace","Party Wear Necklace","Bridal Necklace","Beaded Necklace","Fashion Necklace Set"]},
+ "Pendants":{prefix:"CI-AP",names:["Pendant Model 1","Pendant Model 2","Pendant Model 3","Pendant Model 4","Pendant Model 5","Pendant Model 6"]}
 };
 
-/* Store selected codes for all categories */
-const selectedCodes = {};
+const categories=Object.keys(productCodes);
 
-function setInquiryType(type) {
- document.getElementById("inquiryType").value = type;
+function setType(type){
+ inquiryType=type;
+ document.getElementById("buyerBtn").classList.toggle("active",type==="Buyer");
+ document.getElementById("supplierBtn").classList.toggle("active",type==="Supplier");
+ document.getElementById("summaryTitle").textContent=type==="Buyer"?"Order Summary":"Supply Summary";
+ document.getElementById("totalQuantityLabel").textContent=type==="Buyer"?"Total Quantity Ordered":"Total Supply Capacity";
 
- document.getElementById("buyerBtn").classList.toggle("inactive", type !== "Buyer");
- document.getElementById("supplierBtn").classList.toggle("inactive", type !== "Supplier");
+ document.querySelectorAll(".quantity-label").forEach(label=>{
+  label.textContent=type==="Buyer"?"Required Quantity (Pieces) *":"Available Supply Quantity (Pieces) *";
+ });
+ document.querySelectorAll(".quantity-input").forEach(input=>{
+  input.placeholder=type==="Buyer"?"Enter required quantity":"Enter available quantity";
+ });
 
- document.getElementById("quantityLabel").textContent =
-  type === "Buyer" ? "Required Quantity *" : "Supply Capacity / Quantity *";
+ const subject=document.getElementById("subject");
+ const options=type==="Buyer"
+  ?["Product Price Inquiry","Sample Request","Bulk Order Inquiry","Product Catalogue","Other"]
+  :["Product Supply Offer","Wholesale Pricing","Manufacturing","Business Partnership","Other"];
 
- document.getElementById("quantity").placeholder =
-  type === "Buyer" ? "Enter required quantity" : "Enter available supply quantity";
-
- document.getElementById("message").placeholder =
-  type === "Buyer"
-   ? "Write your product requirements, questions or other details..."
-   : "Describe your products, prices, supply capacity and other details...";
+ subject.innerHTML='<option value="">Select subject</option>';
+ options.forEach(item=>{
+  const option=document.createElement("option");
+  option.value=item;
+  option.textContent=item;
+  subject.appendChild(option);
+ });
 }
 
-/* Show only the six codes for the currently selected product */
-function showProductCodes() {
- const category = document.getElementById("productCategory").value;
- const panel = document.getElementById("codePanel");
- const options = document.getElementById("codeOptions");
- const title = document.getElementById("codeCategoryTitle");
-
- options.innerHTML = "";
-
- if (!category) {
-  panel.hidden = true;
+function addProductRow(){
+ const count=document.querySelectorAll(".product-row").length;
+ if(count>=MAX_PRODUCTS){
+  alert("You can add a maximum of 11 product categories.");
   return;
  }
 
- panel.hidden = false;
- title.textContent = category + " - CI Product Codes";
+ rowCounter++;
+ const id=rowCounter;
+ const row=document.createElement("div");
+ row.className="product-row";
+ row.dataset.rowId=id;
 
- const prefix = productCodes[category];
-
- if (!selectedCodes[category]) {
-  selectedCodes[category] = [];
- }
-
- for (let i = 1; i <= 6; i++) {
-  const code = prefix + "-" + String(i).padStart(3, "0");
-
-  const label = document.createElement("label");
-  label.className = "code-option";
-
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.value = code;
-  checkbox.checked = selectedCodes[category].includes(code);
-
-  checkbox.addEventListener("change", function() {
-   if (this.checked) {
-    if (!selectedCodes[category].includes(code)) {
-     selectedCodes[category].push(code);
-    }
-   } else {
-    selectedCodes[category] =
-     selectedCodes[category].filter(item => item !== code);
-   }
-   updateSelectedInfo();
-  });
-
-  const serial = document.createElement("span");
-  serial.className = "serial";
-  serial.textContent = i;
-
-  const codeLabel = document.createElement("span");
-  codeLabel.className = "code-text";
-  codeLabel.textContent = "CI Product Code: " + code;
-
-  label.appendChild(checkbox);
-  label.appendChild(serial);
-  label.appendChild(codeLabel);
-  options.appendChild(label);
- }
-
- updateSelectedInfo();
+ row.innerHTML=`
+  <div class="product-row-head">
+   <strong>Product ${count+1}</strong>
+   <button type="button" class="remove-btn" onclick="removeProductRow(${id})">Remove</button>
+  </div>
+  <div class="product-fields">
+   <div class="field">
+    <label>Product Category *</label>
+    <select class="category-select" required onchange="categoryChanged(${id},this)">
+     <option value="">Select product category</option>
+     ${categories.map(c=>`<option value="${c}">${c}</option>`).join("")}
+    </select>
+   </div>
+   <div class="field">
+    <label class="quantity-label">${inquiryType==="Buyer"?"Required Quantity (Pieces) *":"Available Supply Quantity (Pieces) *"}</label>
+    <input type="number" class="quantity-input" min="1" step="1" required placeholder="${inquiryType==="Buyer"?"Enter required quantity":"Enter available quantity"}" oninput="updateSummary()">
+   </div>
+  </div>
+  <div class="code-panel">
+   <div class="no-category">Please select a product category to view its six CI models.</div>
+  </div>
+ `;
+ document.getElementById("productRows").appendChild(row);
+ updateAddButton();
+ updateSummary();
 }
 
-function updateSelectedInfo() {
- const total = Object.values(selectedCodes).reduce(
-  (sum, codes) => sum + codes.length, 0
- );
- document.getElementById("selectedInfo").textContent =
-  total + " CI Product Code(s) selected in total.";
-}
+function categoryChanged(id,select){
+ const row=document.querySelector('[data-row-id="'+id+'"]');
+ const category=select.value;
 
-function getSelectedCodesText() {
- const lines = [];
-
- for (const category in selectedCodes) {
-  if (selectedCodes[category].length > 0) {
-   lines.push(category + ": " + selectedCodes[category].join(", "));
+ if(category){
+  const duplicate=[...document.querySelectorAll(".category-select")].some(other=>other!==select&&other.value===category);
+  if(duplicate){
+   alert("This product category has already been selected. Please choose another category.");
+   select.value="";
+   return;
   }
  }
 
- return lines.length ? lines.join("\n") : "No CI Product Codes selected";
+ const panel=row.querySelector(".code-panel");
+ row.querySelector(".quantity-input").value="";
+
+ if(!category){
+  panel.innerHTML='<div class="no-category">Please select a product category to view its six CI models.</div>';
+  updateSummary();
+  return;
+ }
+
+ const data=productCodes[category];
+ panel.innerHTML=`
+  <div class="code-title">Select CI Models / Product Codes for ${category}:</div>
+  <div class="code-options">
+   ${data.names.map((name,index)=>{
+    const code=data.prefix+"-00"+(index+1);
+    return `<label class="code-option">
+     <input type="checkbox" value="${code}" data-model="${name}" onchange="updateSummary()">
+     <span><b>${code}</b><br>${name}</span>
+    </label>`;
+   }).join("")}
+  </div>
+ `;
+ updateSummary();
 }
 
-function sendInquiry(method) {
- const form = document.getElementById("inquiryForm");
+function removeProductRow(id){
+ const row=document.querySelector('[data-row-id="'+id+'"]');
+ if(row)row.remove();
+ renumberRows();
+ updateAddButton();
+ updateSummary();
+}
 
- if (!form.reportValidity()) return;
+function renumberRows(){
+ document.querySelectorAll(".product-row").forEach((row,index)=>{
+  row.querySelector(".product-row-head strong").textContent="Product "+(index+1);
+ });
+}
 
- const data = new FormData(form);
- const type = data.get("inquiryType");
- const subject = data.get("subject");
+function updateAddButton(){
+ const count=document.querySelectorAll(".product-row").length;
+ const button=document.getElementById("addProductBtn");
+ button.disabled=count>=MAX_PRODUCTS;
+ button.textContent=count>=MAX_PRODUCTS?"Maximum 11 Categories Added":"+ Add Another Product";
+}
 
- const message = [
+function updateSummary(){
+ let categoryCount=0,modelCount=0,quantityTotal=0;
+
+ document.querySelectorAll(".product-row").forEach(row=>{
+  if(row.querySelector(".category-select").value)categoryCount++;
+  modelCount+=row.querySelectorAll(".code-options input:checked").length;
+
+  const quantity=Number(row.querySelector(".quantity-input").value);
+  if(quantity>0)quantityTotal+=quantity;
+ });
+
+ document.getElementById("totalCategories").textContent=categoryCount;
+ document.getElementById("totalModels").textContent=modelCount;
+ document.getElementById("totalQuantity").textContent=quantityTotal;
+}
+
+function sendInquiry(method){
+ const form=document.getElementById("inquiryForm");
+
+ if(!form.reportValidity())return;
+
+ const rows=[...document.querySelectorAll(".product-row")];
+ if(rows.length===0){
+  alert("Please add at least one product category.");
+  return;
+ }
+
+ let productLines=[];
+ let totalCategories=0,totalModels=0,totalQuantity=0;
+
+ for(let i=0;i<rows.length;i++){
+  const row=rows[i];
+  const category=row.querySelector(".category-select").value;
+  const quantity=row.querySelector(".quantity-input").value;
+  const checked=[...row.querySelectorAll(".code-options input:checked")];
+
+  if(!category){
+   alert("Please select a category in Product "+(i+1)+".");
+   row.querySelector(".category-select").focus();
+   return;
+  }
+  if(checked.length===0){
+   alert("Please select at least one CI model for "+category+".");
+   return;
+  }
+  if(!quantity||Number(quantity)<1||!Number.isInteger(Number(quantity))){
+   alert("Please enter a valid quantity for "+category+".");
+   row.querySelector(".quantity-input").focus();
+   return;
+  }
+
+  totalCategories++;
+  totalModels+=checked.length;
+  totalQuantity+=Number(quantity);
+
+  productLines.push(
+   "Product "+totalCategories+": "+category+
+   "\nQuantity: "+quantity+" pieces"+
+   "\nSelected CI Models: "+checked.map(c=>c.value+" ("+c.dataset.model+")").join(", ")
+  );
+ }
+
+ const data=new FormData(form);
+ const message=[
   "CHANDAN INTERNATIONAL",
-  "========================",
-  "Inquiry Type: " + type + " Inquiry",
-  "Full Name: " + data.get("name"),
-  "Company Name: " + (data.get("company") || "Not provided"),
-  "Email: " + data.get("email"),
-  "WhatsApp / Phone: " + data.get("phone"),
-  "Country: " + data.get("country"),
-  "Inquiry Subject: " + subject,
-  "Selected Product Categories and CI Codes:",
-  getSelectedCodesText(),
-  (type === "Buyer" ? "Required Quantity: " : "Supply Capacity / Quantity: ") + data.get("quantity"),
-  "Message: " + data.get("message")
+  "==============================",
+  "Inquiry Type: "+inquiryType,
+  "Name: "+data.get("name"),
+  "Company Name: "+(data.get("company")||"Not provided"),
+  "Email: "+data.get("email"),
+  "Phone / WhatsApp: "+data.get("phone"),
+  "Country: "+data.get("country"),
+  "Subject: "+data.get("subject"),
+  "",
+  "PRODUCT DETAILS",
+  "==============================",
+  productLines.join("\n\n"),
+  "",
+  "AUTOMATIC SUMMARY",
+  "==============================",
+  "Total Product Categories: "+totalCategories,
+  "Total CI Models / Codes Selected: "+totalModels,
+  (inquiryType==="Buyer"?"Total Quantity Ordered: ":"Total Supply Capacity: ")+totalQuantity+" pieces",
+  "",
+  "Message: "+(data.get("message")||"Not provided"),
+  "",
+  "Thank you."
  ].join("\n");
 
- if (method === "whatsapp") {
-  const url = "https://wa.me/" + BUSINESS_WHATSAPP +
-   "?text=" + encodeURIComponent(message);
-  window.open(url, "_blank");
- } else {
-  const url = "https://mail.google.com/mail/?view=cm&fs=1" +
-   "&to=" + encodeURIComponent(BUSINESS_EMAIL) +
-   "&su=" + encodeURIComponent(type + " Inquiry - " + subject) +
-   "&body=" + encodeURIComponent(message);
-  window.open(url, "_blank");
+ if(method==="whatsapp"){
+  const url="https://wa.me/"+BUSINESS_WHATSAPP+"?text="+encodeURIComponent(message);
+  window.open(url,"_blank");
+ }else{
+  const subject=inquiryType+" - Chandan International Business Inquiry";
+  const url="https://mail.google.com/mail/?view=cm&fs=1"+
+   "&to="+encodeURIComponent(BUSINESS_EMAIL)+
+   "&su="+encodeURIComponent(subject)+
+   "&body="+encodeURIComponent(message);
+  window.open(url,"_blank");
  }
 }
 
-setInquiryType("Buyer");
+/* INITIAL SETUP */
+addProductRow();
+setType("Buyer");
 </script>
 
 </body>
