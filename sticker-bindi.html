@@ -77,12 +77,10 @@ h2 {
 
 .card img {
     width: 100%;
-    height: 175px;
-    object-fit: contain;
+    height: 130px;
+    object-fit: cover;
     object-position: center;
     display: block;
-    background: white;
-    padding: 5px;
     cursor: zoom-in;
 }
 
@@ -139,10 +137,9 @@ footer {
     color: white;
     text-align: center;
     padding: 22px;
-    font-size: 14px;
 }
 
-/* PHOTO ZOOM */
+/* PHOTO ZOOM WINDOW */
 
 .lightbox {
     display: none;
@@ -154,7 +151,7 @@ footer {
     justify-content: center;
     flex-direction: column;
     padding: 55px 12px 35px;
-    overflow: auto;
+    overflow: hidden;
 }
 
 .lightbox.active {
@@ -169,7 +166,8 @@ footer {
     object-fit: contain;
     transform: scale(1);
     transform-origin: center center;
-    transition: transform 0.2s ease;
+    transition: transform 0.12s ease;
+    cursor: zoom-in;
 }
 
 .lightbox-close {
@@ -184,6 +182,7 @@ footer {
     height: 38px;
     font-size: 26px;
     cursor: pointer;
+    z-index: 2;
 }
 
 .zoom-controls {
@@ -192,6 +191,7 @@ footer {
     left: 15px;
     display: flex;
     gap: 8px;
+    z-index: 2;
 }
 
 .zoom-controls button {
@@ -226,10 +226,6 @@ footer {
 
     header h1 {
         font-size: 26px;
-    }
-
-    .card img {
-        height: 165px;
     }
 }
 </style>
@@ -335,7 +331,8 @@ Discover different styles for daily wear, festive occasions and traditional look
 
 <!-- PHOTO ZOOM WINDOW -->
 
-<div class="lightbox" id="photoLightbox" onclick="closeZoom(event)">
+<div class="lightbox" id="photoLightbox"
+onclick="closeZoom(event)">
 
     <button class="lightbox-close" type="button"
     onclick="closeZoom()" aria-label="Close">×</button>
@@ -351,19 +348,22 @@ Discover different styles for daily wear, festive occasions and traditional look
         aria-label="Zoom in">+</button>
     </div>
 
-    <img id="zoomedPhoto" src="" alt="Zoomed bindi model"
+    <img id="zoomedPhoto" src="" alt="Zoomed Bindi Model"
     onclick="event.stopPropagation()">
 
     <div class="zoom-hint">
-        Use + and − to zoom. Tap outside the photo or × to close.
+        Scroll mouse wheel to zoom in and out.
+        Use + and − buttons or tap outside to close.
     </div>
 
 </div>
 
 <script>
+
 let currentZoom = 1;
 
 function openZoom(photo) {
+
     const lightbox = document.getElementById("photoLightbox");
     const zoomedPhoto = document.getElementById("zoomedPhoto");
 
@@ -377,31 +377,67 @@ function openZoom(photo) {
     document.body.style.overflow = "hidden";
 }
 
-function changeZoom(amount) {
+function applyZoom() {
+
     const zoomedPhoto = document.getElementById("zoomedPhoto");
 
-    currentZoom = Math.min(4, Math.max(1, currentZoom + amount));
+    zoomedPhoto.style.transform =
+        "scale(" + currentZoom + ")";
+}
 
-    zoomedPhoto.style.transform = "scale(" + currentZoom + ")";
+function changeZoom(amount) {
+
+    currentZoom = Math.min(
+        5,
+        Math.max(1, currentZoom + amount)
+    );
+
+    applyZoom();
 }
 
 function resetZoom() {
+
     currentZoom = 1;
-    document.getElementById("zoomedPhoto").style.transform = "scale(1)";
+    applyZoom();
 }
 
+/* MOUSE SCROLL WHEEL ZOOM */
+
+const zoomedPhoto = document.getElementById("zoomedPhoto");
+
+zoomedPhoto.addEventListener("wheel", function(event) {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (event.deltaY < 0) {
+        currentZoom = Math.min(5, currentZoom + 0.25);
+    } else {
+        currentZoom = Math.max(1, currentZoom - 0.25);
+    }
+
+    applyZoom();
+
+}, { passive: false });
+
 function closeZoom(event) {
-    if (event && event.target !== document.getElementById("photoLightbox")) {
+
+    if (event &&
+        event.target !== document.getElementById("photoLightbox")) {
         return;
     }
 
     document.getElementById("photoLightbox").classList.remove("active");
+
     document.getElementById("zoomedPhoto").src = "";
+
     document.body.style.overflow = "";
+
     currentZoom = 1;
 }
 
 document.addEventListener("keydown", function(event) {
+
     const lightbox = document.getElementById("photoLightbox");
 
     if (!lightbox.classList.contains("active")) return;
@@ -417,7 +453,9 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "-") {
         changeZoom(-0.5);
     }
+
 });
+
 </script>
 
 </body>
