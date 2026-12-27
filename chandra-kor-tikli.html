@@ -92,7 +92,7 @@ h2{
     overflow:hidden;
 }
 
-/* COMPLETE MODEL PHOTO */
+/* MODEL PHOTO - CLICK TO ZOOM */
 
 .card img{
     display:block;
@@ -102,6 +102,8 @@ h2{
     object-position:center center;
     background:#fff;
     border-radius:8px;
+    cursor:zoom-in;
+    transition:transform 0.2s ease;
 }
 
 /* PRODUCT NAME */
@@ -158,6 +160,86 @@ a{
     text-align:center;
     margin:12px 0;
     font-size:14px;
+}
+
+/* PHOTO ZOOM LIGHTBOX */
+
+.lightbox{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    align-items:center;
+    justify-content:center;
+    padding:65px 15px 25px;
+    overflow:hidden;
+}
+
+.lightbox.active{
+    display:flex;
+}
+
+.lightbox img{
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    transform:scale(1);
+    transform-origin:center center;
+    transition:transform 0.2s ease;
+    cursor:grab;
+    user-select:none;
+    -webkit-user-drag:none;
+}
+
+.zoom-controls{
+    position:absolute;
+    top:12px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:10px;
+    align-items:center;
+    z-index:10001;
+}
+
+.zoom-controls button,
+.lightbox-close{
+    border:none;
+    border-radius:8px;
+    background:white;
+    color:#7b1746;
+    font-size:22px;
+    font-weight:bold;
+    width:43px;
+    height:43px;
+    cursor:pointer;
+}
+
+.zoom-controls button:active,
+.lightbox-close:active{
+    background:#f5dce7;
+}
+
+.lightbox-close{
+    position:absolute;
+    top:12px;
+    right:12px;
+    font-size:28px;
+    z-index:10002;
+}
+
+.zoom-hint{
+    position:absolute;
+    bottom:12px;
+    left:0;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-size:12px;
+    pointer-events:none;
 }
 
 /* FOOTER */
@@ -236,7 +318,8 @@ alt="Traditional Chandra Kor Tikli Model"
 loading="eager"
 fetchpriority="high"
 width="400"
-height="220">
+height="220"
+onclick="openZoom(this)">
 
 <h3>Traditional Chandra Kor</h3>
 
@@ -257,7 +340,8 @@ alt="Stone Chandra Kor Tikli Model"
 loading="eager"
 fetchpriority="high"
 width="400"
-height="220">
+height="220"
+onclick="openZoom(this)">
 
 <h3>Stone Chandra Kor</h3>
 
@@ -278,7 +362,8 @@ alt="Gold Tone Chandra Kor Tikli Model"
 loading="eager"
 fetchpriority="high"
 width="400"
-height="220">
+height="220"
+onclick="openZoom(this)">
 
 <h3>Gold-Tone Chandra Kor</h3>
 
@@ -299,7 +384,8 @@ alt="Red Chandra Kor Tikli Model"
 loading="eager"
 fetchpriority="high"
 width="400"
-height="220">
+height="220"
+onclick="openZoom(this)">
 
 <h3>Red Chandra Kor</h3>
 
@@ -320,7 +406,8 @@ alt="Designer Chandra Kor Tikli Model"
 loading="eager"
 fetchpriority="high"
 width="400"
-height="220">
+height="220"
+onclick="openZoom(this)">
 
 <h3>Designer Chandra Kor</h3>
 
@@ -341,7 +428,8 @@ alt="Bridal Chandra Kor Tikli Model"
 loading="eager"
 fetchpriority="high"
 width="400"
-height="220">
+height="220"
+onclick="openZoom(this)">
 
 <h3>Bridal Chandra Kor</h3>
 
@@ -384,11 +472,123 @@ Send a Business Enquiry →
 
 </main>
 
+
+<!-- PHOTO ZOOM WINDOW -->
+
+<div class="lightbox" id="photoLightbox"
+     onclick="closeZoom(event)">
+
+<button class="lightbox-close"
+        type="button"
+        onclick="closeZoom()"
+        aria-label="Close">×</button>
+
+<div class="zoom-controls">
+
+<button type="button"
+        onclick="changeZoom(0.5)"
+        aria-label="Zoom out">−</button>
+
+<button type="button"
+        onclick="resetZoom()"
+        aria-label="Reset zoom">↺</button>
+
+<button type="button"
+        onclick="changeZoom(-0.5)"
+        aria-label="Zoom in">+</button>
+
+</div>
+
+<img id="zoomedPhoto"
+     src=""
+     alt="Zoomed Chandra Kor Tikli Model"
+     onclick="event.stopPropagation()">
+
+<div class="zoom-hint">
+Use + and − to zoom. Tap outside the photo or × to close.
+</div>
+
+</div>
+
+
 <footer>
 
 © Chandan International | All Rights Reserved
 
 </footer>
+
+
+<script>
+
+let currentZoom = 1;
+
+function openZoom(photo){
+
+    const lightbox = document.getElementById("photoLightbox");
+    const zoomedPhoto = document.getElementById("zoomedPhoto");
+
+    zoomedPhoto.src = photo.src;
+    zoomedPhoto.alt = photo.alt;
+
+    currentZoom = 1;
+    zoomedPhoto.style.transform = "scale(1)";
+
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function changeZoom(amount){
+
+    const zoomedPhoto = document.getElementById("zoomedPhoto");
+
+    currentZoom = Math.min(4, Math.max(1, currentZoom + amount));
+
+    zoomedPhoto.style.transform = "scale(" + currentZoom + ")";
+}
+
+function resetZoom(){
+
+    currentZoom = 1;
+
+    document.getElementById("zoomedPhoto").style.transform = "scale(1)";
+}
+
+function closeZoom(event){
+
+    if(event && event.target !== document.getElementById("photoLightbox")){
+        return;
+    }
+
+    document.getElementById("photoLightbox").classList.remove("active");
+    document.getElementById("zoomedPhoto").src = "";
+    document.body.style.overflow = "";
+
+    currentZoom = 1;
+}
+
+document.addEventListener("keydown", function(event){
+
+    const lightbox = document.getElementById("photoLightbox");
+
+    if(!lightbox.classList.contains("active")){
+        return;
+    }
+
+    if(event.key === "Escape"){
+        closeZoom();
+    }
+
+    if(event.key === "+" || event.key === "="){
+        changeZoom(0.5);
+    }
+
+    if(event.key === "-"){
+        changeZoom(-0.5);
+    }
+
+});
+
+</script>
 
 </body>
 </html>
