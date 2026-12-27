@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -103,6 +104,7 @@ h2 {
     object-fit: contain;
     object-position: center;
     background: #ffffff;
+    cursor: zoom-in;
 }
 
 /* MODEL NAME */
@@ -110,7 +112,94 @@ h2 {
 .card h3 {
     color: #743b70;
     font-size: 16px;
-    margin: 7px 4px 9px;
+    margin: 7px 4px 5px;
+}
+
+/* CI PRODUCT CODE */
+
+.product-code {
+    display: inline-block;
+    background: #f7edf7;
+    border: 1px solid #e5d4e7;
+    border-radius: 5px;
+    color: #743b70;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: bold;
+    margin: 3px 0 10px;
+}
+
+/* PHOTO ZOOM */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 65px 15px 35px;
+    overflow: hidden;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform: scale(1);
+    transform-origin: center center;
+    transition: transform 0.2s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.zoom-controls {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10001;
+}
+
+.zoom-controls button,
+.lightbox-close {
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #743b70;
+    font-size: 22px;
+    font-weight: bold;
+    width: 43px;
+    height: 43px;
+    cursor: pointer;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 28px;
+    z-index: 10002;
+}
+
+.zoom-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 12px;
+    pointer-events: none;
 }
 
 /* ENQUIRY */
@@ -235,8 +324,11 @@ footer {
 <div class="card">
     <img
     src="Elegant%20Bridal%20Jewelry%20Portrait.png"
-    alt="Bridal Earrings Model">
+    alt="Bridal Earrings Model"
+    onclick="openZoom(this)">
+
     <h3>Bridal Earrings</h3>
+    <p class="product-code">CI Product Code: CI-AE-001</p>
 </div>
 
 <!-- 2. JHUMKA EARRINGS -->
@@ -244,8 +336,11 @@ footer {
 <div class="card">
     <img
     src="Elegant%20Jhumka%20Earrings%20Portrait.png"
-    alt="Jhumka Earrings Model">
+    alt="Jhumka Earrings Model"
+    onclick="openZoom(this)">
+
     <h3>Jhumka Earrings</h3>
+    <p class="product-code">CI Product Code: CI-AE-002</p>
 </div>
 
 <!-- 3. PARTY WEAR EARRINGS -->
@@ -253,8 +348,11 @@ footer {
 <div class="card">
     <img
     src="Elegant%20Party%20Wear%20Earrings%20Portrait.png"
-    alt="Party Wear Earrings Model">
+    alt="Party Wear Earrings Model"
+    onclick="openZoom(this)">
+
     <h3>Party Wear Earrings</h3>
+    <p class="product-code">CI Product Code: CI-AE-003</p>
 </div>
 
 <!-- 4. STUD EARRINGS -->
@@ -262,8 +360,11 @@ footer {
 <div class="card">
     <img
     src="Elegant%20Stud%20Earrings%20Portrait.png"
-    alt="Stud Earrings Model">
+    alt="Stud Earrings Model"
+    onclick="openZoom(this)">
+
     <h3>Stud Earrings</h3>
+    <p class="product-code">CI Product Code: CI-AE-004</p>
 </div>
 
 <!-- 5. HOOP EARRINGS -->
@@ -271,8 +372,11 @@ footer {
 <div class="card">
     <img
     src="Radiant%20Hoop%20Earrings%20Portrait.png"
-    alt="Hoop Earrings Model">
+    alt="Hoop Earrings Model"
+    onclick="openZoom(this)">
+
     <h3>Hoop Earrings</h3>
+    <p class="product-code">CI Product Code: CI-AE-005</p>
 </div>
 
 <!-- 6. TRADITIONAL EARRINGS -->
@@ -280,8 +384,11 @@ footer {
 <div class="card">
     <img
     src="Traditional%20Indian%20Earrings%20Elegance.png"
-    alt="Traditional Earrings Model">
+    alt="Traditional Earrings Model"
+    onclick="openZoom(this)">
+
     <h3>Traditional Earrings</h3>
+    <p class="product-code">CI Product Code: CI-AE-006</p>
 </div>
 
 </div>
@@ -306,9 +413,118 @@ footer {
 
 </main>
 
+<!-- PHOTO ZOOM WINDOW -->
+
+<div class="lightbox" id="photoLightbox"
+     onclick="closeZoom(event)">
+
+    <button class="lightbox-close"
+            type="button"
+            onclick="closeZoom()"
+            aria-label="Close">×</button>
+
+    <div class="zoom-controls">
+
+        <button type="button"
+                onclick="changeZoom(-0.5)"
+                aria-label="Zoom out">−</button>
+
+        <button type="button"
+                onclick="resetZoom()"
+                aria-label="Reset zoom">↺</button>
+
+        <button type="button"
+                onclick="changeZoom(0.5)"
+                aria-label="Zoom in">+</button>
+
+    </div>
+
+    <img id="zoomedPhoto"
+         src=""
+         alt="Zoomed Earrings Model"
+         onclick="event.stopPropagation()">
+
+    <div class="zoom-hint">
+        Use + and − to zoom. Tap outside the photo or × to close.
+    </div>
+
+</div>
+
 <footer>
 © Chandan International | Import • Export • Global Trade
 </footer>
+
+<script>
+
+let currentZoom = 1;
+
+function openZoom(photo) {
+
+    const lightbox = document.getElementById("photoLightbox");
+    const zoomedPhoto = document.getElementById("zoomedPhoto");
+
+    zoomedPhoto.src = photo.src;
+    zoomedPhoto.alt = photo.alt;
+
+    currentZoom = 1;
+    zoomedPhoto.style.transform = "scale(1)";
+
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function changeZoom(amount) {
+
+    const zoomedPhoto = document.getElementById("zoomedPhoto");
+
+    currentZoom = Math.min(4, Math.max(1, currentZoom + amount));
+
+    zoomedPhoto.style.transform = "scale(" + currentZoom + ")";
+}
+
+function resetZoom() {
+
+    currentZoom = 1;
+
+    document.getElementById("zoomedPhoto").style.transform = "scale(1)";
+}
+
+function closeZoom(event) {
+
+    if (event && event.target !== document.getElementById("photoLightbox")) {
+        return;
+    }
+
+    document.getElementById("photoLightbox").classList.remove("active");
+    document.getElementById("zoomedPhoto").src = "";
+    document.body.style.overflow = "";
+
+    currentZoom = 1;
+}
+
+document.addEventListener("keydown", function(event) {
+
+    const lightbox = document.getElementById("photoLightbox");
+
+    if (!lightbox.classList.contains("active")) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+        closeZoom();
+    }
+
+    if (event.key === "+" || event.key === "=") {
+        changeZoom(0.5);
+    }
+
+    if (event.key === "-") {
+        changeZoom(-0.5);
+    }
+
+});
+
+</script>
 
 </body>
 </html>
