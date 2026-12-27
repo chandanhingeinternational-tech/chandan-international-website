@@ -19,7 +19,7 @@ body {
     color: #17233e;
 }
 
-/* HEADER */
+/* HEADER AND NAVIGATION */
 
 header {
     background: #071c59;
@@ -92,15 +92,13 @@ nav a.active {
     line-height: 1.6;
 }
 
-/* MAIN CONTAINER */
+/* MAIN FORM */
 
 .container {
     max-width: 850px;
     margin: 28px auto;
     padding: 0 16px;
 }
-
-/* FORM CARD */
 
 .form-card {
     background: white;
@@ -124,7 +122,7 @@ nav a.active {
     line-height: 1.6;
 }
 
-/* BUYER / SUPPLIER */
+/* BUYER AND SUPPLIER BUTTONS */
 
 .inquiry-selector {
     display: grid;
@@ -196,7 +194,7 @@ nav a.active {
     grid-column: 1 / -1;
 }
 
-label {
+.field-label {
     color: #24395d;
     font-size: 13px;
     font-weight: bold;
@@ -225,20 +223,40 @@ textarea {
     resize: vertical;
 }
 
-/* PRODUCT CODE CHECKBOXES */
+/* ALL PRODUCT CATEGORIES */
 
-.product-code-box {
+.all-products-box {
     border: 1px solid #cbd3e1;
     background: #f9fbff;
     border-radius: 7px;
-    padding: 11px;
+    padding: 12px;
 }
 
-.product-code-heading {
-    color: #09265d;
+.product-instruction {
+    color: #52617a;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 13px;
+}
+
+.category-group {
+    border: 1px solid #dce3ef;
+    background: white;
+    border-radius: 7px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.category-heading {
+    background: #071c59;
+    color: white;
+    padding: 10px 12px;
     font-size: 13px;
     font-weight: bold;
-    margin-bottom: 10px;
+}
+
+.category-options {
+    padding: 8px;
 }
 
 .code-option {
@@ -301,6 +319,7 @@ textarea {
     color: #68758a;
     font-size: 12px;
     line-height: 1.5;
+    margin-top: 5px;
 }
 
 /* ACTION BUTTONS */
@@ -420,10 +439,6 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .inquiry-selector {
-        grid-template-columns: 1fr 1fr;
-    }
-
     .type-button {
         font-size: 13px;
         padding: 11px 5px;
@@ -433,6 +448,8 @@ footer {
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header>
     <div class="header-inner">
@@ -450,6 +467,8 @@ footer {
 
     </div>
 </header>
+
+<!-- HERO -->
 
 <section class="hero">
     <h1>Business Inquiry</h1>
@@ -470,7 +489,7 @@ footer {
         We look forward to connecting with you.
     </p>
 
-    <!-- BUYER / SUPPLIER BUTTONS -->
+    <!-- BUYER / SUPPLIER -->
 
     <div class="inquiry-selector">
 
@@ -495,7 +514,7 @@ footer {
         Please share your product requirements and quantity.
     </div>
 
-    <!-- ONE COMMON FORM -->
+    <!-- COMMON FORM -->
 
     <form id="businessForm">
 
@@ -505,37 +524,38 @@ footer {
         <div class="form-grid">
 
             <div class="field">
-                <label>Full Name *</label>
+                <label class="field-label">Full Name *</label>
                 <input type="text" name="name"
                 placeholder="Enter your full name" required>
             </div>
 
             <div class="field">
-                <label>Company Name (Optional)</label>
+                <label class="field-label">Company Name (Optional)</label>
                 <input type="text" name="company"
                 placeholder="Enter company name">
             </div>
 
             <div class="field">
-                <label>Email Address *</label>
+                <label class="field-label">Email Address *</label>
                 <input type="email" name="email"
                 placeholder="Enter your email" required>
             </div>
 
             <div class="field">
-                <label>WhatsApp / Phone Number *</label>
+                <label class="field-label">WhatsApp / Phone Number *</label>
                 <input type="tel" name="phone"
                 placeholder="Country code and phone number" required>
             </div>
 
             <div class="field">
-                <label>Country *</label>
+                <label class="field-label">Country *</label>
                 <input type="text" name="country"
                 placeholder="Enter your country" required>
             </div>
 
             <div class="field">
-                <label>Inquiry Subject *</label>
+                <label class="field-label">Inquiry Subject *</label>
+
                 <select name="subject" id="subject" required>
                     <option value="">Select subject</option>
                     <option>Buyer Inquiry - Product Purchase</option>
@@ -546,71 +566,60 @@ footer {
                 </select>
             </div>
 
-            <div class="field full">
-                <label>Product Category *</label>
-
-                <select name="category" id="category"
-                onchange="updateProductCodes()" required>
-
-                    <option value="">Select product category</option>
-                    <option value="Sticker Bindi">Sticker Bindi</option>
-                    <option value="Plain Bindi">Plain Bindi</option>
-                    <option value="Velvet Bindi">Velvet Bindi</option>
-                    <option value="Fancy Bindi">Fancy Bindi</option>
-                    <option value="Bridal Stone Bindi">Bridal Stone Bindi</option>
-                    <option value="Multicolour Bindi">Multicolour Bindi</option>
-                    <option value="Chandra Kaur Tikli">Chandra Kaur Tikli</option>
-                    <option value="Traditional Tikli">Traditional Tikli</option>
-                    <option value="Earrings">Earrings</option>
-                    <option value="Necklaces">Necklaces</option>
-                    <option value="Pendants">Pendants</option>
-
-                </select>
-            </div>
-
-            <!-- MULTIPLE PRODUCT CODE SELECTION -->
+            <!-- PRODUCT NAME / CATEGORY -->
 
             <div class="field full">
 
-                <label>CI Product Codes *</label>
+                <label class="field-label">
+                    Product Name / Category *
+                </label>
 
-                <div class="product-code-box" id="productCodeBox">
+                <div class="all-products-box" id="allProductsBox">
 
-                    <p class="product-code-heading">
-                        Select Product Category first to view CI Product Codes.
+                    <p class="product-instruction">
+                        Select one or more CI Product Codes from any category.
+                        You can choose products from multiple categories.
                     </p>
 
                 </div>
 
                 <small class="helper-text">
-                    You can select one or multiple product codes.
+                    Select one code, multiple codes, or all six codes
+                    from any category. You can also select products
+                    from different categories.
                 </small>
 
             </div>
 
-            <div class="field">
-                <label>Product Name (Optional)</label>
-                <input type="text" name="product"
-                placeholder="Enter product name">
-            </div>
+            <!-- QUANTITY -->
 
-            <div class="field">
-                <label id="quantityLabel">Required Quantity</label>
+            <div class="field full">
+
+                <label class="field-label" id="quantityLabel">
+                    Required Quantity
+                </label>
+
                 <input type="text" name="quantity"
                 id="quantity"
                 placeholder="Enter required quantity">
+
             </div>
 
+            <!-- MESSAGE -->
+
             <div class="field full">
-                <label>Your Message *</label>
+
+                <label class="field-label">Your Message *</label>
+
                 <textarea name="message" required
                 id="message"
                 placeholder="Write your product requirements, questions or other details..."></textarea>
+
             </div>
 
         </div>
 
-        <!-- WHATSAPP AND EMAIL BUTTONS -->
+        <!-- WHATSAPP AND EMAIL -->
 
         <div class="action-buttons">
 
@@ -624,6 +633,7 @@ footer {
                     stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round">
+
                         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8
                         8.5 8.5 0 0 1-7.6 4.7
                         8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7
@@ -631,6 +641,7 @@ footer {
                         8.5 8.5 0 0 1 4.7-7.6
                         8.38 8.38 0 0 1 3.8-.9h.5
                         a8.48 8.48 0 0 1 8 8z"/>
+
                         <path d="M8.5 9.5c.8 2 2 3.2 4 4"/>
                     </svg>
                 </span>
@@ -649,8 +660,10 @@ footer {
                     stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round">
+
                         <rect x="2" y="4" width="20" height="16" rx="2"/>
                         <path d="m22 7-10 6L2 7"/>
+
                     </svg>
                 </span>
 
@@ -666,6 +679,8 @@ footer {
 
 </div>
 
+<!-- FOOTER -->
+
 <footer>
     <p>© Chandan International | Import • Export • Global Trade</p>
     <p>India | Connecting Indian Products with International Markets</p>
@@ -678,9 +693,10 @@ footer {
 const BUSINESS_WHATSAPP = "919764409105";
 const BUSINESS_EMAIL = "chandanhinge.international@gmail.com";
 
-/* PRODUCT CODE PREFIXES */
+/* ALL PRODUCT CATEGORIES AND CODE PREFIXES */
 
-const productCodes = {
+const productCategories = {
+
     "Sticker Bindi": "CI-SB",
     "Plain Bindi": "CI-PB",
     "Velvet Bindi": "CI-VB",
@@ -692,7 +708,66 @@ const productCodes = {
     "Earrings": "CI-AE",
     "Necklaces": "CI-AN",
     "Pendants": "CI-AP"
+
 };
+
+/* DISPLAY ALL PRODUCT CATEGORIES AND ALL SIX CODES */
+
+function renderAllProductCodes() {
+
+    const box = document.getElementById("allProductsBox");
+
+    let html = `
+        <p class="product-instruction">
+            Select one or more CI Product Codes from any category.
+            Products from different categories can also be selected together.
+        </p>
+    `;
+
+    Object.entries(productCategories).forEach(([category, prefix]) => {
+
+        html += `
+            <div class="category-group">
+
+                <div class="category-heading">
+                    ${category}
+                </div>
+
+                <div class="category-options">
+        `;
+
+        for (let i = 1; i <= 6; i++) {
+
+            const code = prefix + "-" + String(i).padStart(3, "0");
+
+            html += `
+                <label class="code-option">
+
+                    <input type="checkbox"
+                    name="productCode"
+                    value="${code}"
+                    data-category="${category}">
+
+                    <span class="serial-number">${i}</span>
+
+                    <span class="code-text">
+                        CI Product Code: ${code}
+                    </span>
+
+                </label>
+            `;
+        }
+
+        html += `
+                </div>
+            </div>
+        `;
+
+    });
+
+    box.innerHTML = html;
+
+}
 
 /* BUYER / SUPPLIER SELECTION */
 
@@ -717,7 +792,7 @@ function setInquiryType(type) {
         inquiryType.value = "Buyer Inquiry";
 
         description.textContent =
-        "Are you interested in purchasing Indian products? Please share your product requirements and quantity.";
+        "Are you interested in purchasing Indian products? Select products from any category and share your required quantity.";
 
         quantityLabel.textContent = "Required Quantity";
         quantityInput.placeholder = "Enter required quantity";
@@ -742,7 +817,7 @@ function setInquiryType(type) {
         inquiryType.value = "Supplier Inquiry";
 
         description.textContent =
-        "Are you a manufacturer, wholesaler or Indian supplier? Share your product and supply details with us.";
+        "Are you a manufacturer, wholesaler or Indian supplier? Select the products you can supply and share your supply capacity.";
 
         quantityLabel.textContent = "Supply Capacity / Quantity";
         quantityInput.placeholder = "Enter available supply quantity";
@@ -760,59 +835,10 @@ function setInquiryType(type) {
         "Describe your products, prices, supply capacity and other details...";
 
     }
+
 }
 
-/* DISPLAY SIX CHECKBOXES */
-
-function updateProductCodes() {
-
-    const category = document.getElementById("category").value;
-    const box = document.getElementById("productCodeBox");
-
-    if (!category || !productCodes[category]) {
-
-        box.innerHTML = `
-            <p class="product-code-heading">
-                Select Product Category first to view CI Product Codes.
-            </p>
-        `;
-
-        return;
-    }
-
-    const prefix = productCodes[category];
-
-    let html = `
-        <p class="product-code-heading">
-            Select one or more CI Product Codes:
-        </p>
-    `;
-
-    for (let i = 1; i <= 6; i++) {
-
-        const code = prefix + "-" + String(i).padStart(3, "0");
-
-        html += `
-            <label class="code-option">
-
-                <input type="checkbox"
-                name="productCode"
-                value="${code}">
-
-                <span class="serial-number">${i}</span>
-
-                <span class="code-text">
-                    CI Product Code: ${code}
-                </span>
-
-            </label>
-        `;
-    }
-
-    box.innerHTML = html;
-}
-
-/* SEND INQUIRY */
+/* SEND WHATSAPP OR EMAIL */
 
 function sendInquiry(method) {
 
@@ -822,15 +848,18 @@ function sendInquiry(method) {
         return;
     }
 
-    const selectedCodes = Array.from(
+    const selectedProducts = Array.from(
         form.querySelectorAll('input[name="productCode"]:checked')
-    ).map(input => input.value);
+    ).map(input => ({
+        code: input.value,
+        category: input.dataset.category
+    }));
 
-    if (selectedCodes.length === 0) {
+    if (selectedProducts.length === 0) {
 
         alert("Please select at least one CI Product Code.");
 
-        document.getElementById("productCodeBox").scrollIntoView({
+        document.getElementById("allProductsBox").scrollIntoView({
             behavior: "smooth",
             block: "center"
         });
@@ -840,23 +869,51 @@ function sendInquiry(method) {
 
     const data = new FormData(form);
 
+    /* GROUP SELECTED CODES BY CATEGORY */
+
+    const groupedProducts = {};
+
+    selectedProducts.forEach(product => {
+
+        if (!groupedProducts[product.category]) {
+            groupedProducts[product.category] = [];
+        }
+
+        groupedProducts[product.category].push(product.code);
+
+    });
+
+    const productDetails = Object.entries(groupedProducts)
+        .map(([category, codes]) =>
+            category + ": " + codes.join(", ")
+        )
+        .join("\n");
+
     const inquiryMessage = [
 
         "CHANDAN INTERNATIONAL",
         "========================",
 
         "Inquiry Type: " + data.get("inquiryType"),
+
         "Name: " + data.get("name"),
+
         "Company: " + (data.get("company") || "Not provided"),
+
         "Email: " + data.get("email"),
+
         "Phone / WhatsApp: " + data.get("phone"),
+
         "Country: " + data.get("country"),
+
         "Subject: " + data.get("subject"),
-        "Product Category: " + data.get("category"),
-        "Selected CI Product Codes: " + selectedCodes.join(", "),
-        "Product Name: " + (data.get("product") || "Not provided"),
+
+        "Product Name / Category and Selected CI Codes:",
+        productDetails,
+
         "Quantity / Supply Capacity: " +
         (data.get("quantity") || "Not provided"),
+
         "Message: " + data.get("message")
 
     ].join("\n");
@@ -878,8 +935,14 @@ function sendInquiry(method) {
         "&body=" + encodeURIComponent(inquiryMessage);
 
         window.open(gmailURL, "_blank");
+
     }
+
 }
+
+/* LOAD ALL PRODUCT OPTIONS */
+
+renderAllProductCodes();
 
 </script>
 
