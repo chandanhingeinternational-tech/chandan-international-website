@@ -378,7 +378,10 @@ document.addEventListener("DOMContentLoaded", function () {
       // OPTION 1: SEARCH BY CI PRODUCT CODE
       // Example: CI-PB-001
 
-      const code = query.toUpperCase().replace(/[\s_]+/g, "");
+      const code = query
+  .replace(/^CI\s*PRODUCT\s*CODE\s*[:：-]?\s*/i, "")
+  .replace(/\s+/g, "")
+  .toUpperCase();
 
       const match = code.match(/^CI-([A-Z]{2})-(\d{3})$/);
 
