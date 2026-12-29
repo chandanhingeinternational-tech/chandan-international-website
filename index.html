@@ -282,5 +282,71 @@ Email Inquiry
 </div>
 </section>
 </main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // PRODUCTS DROPDOWN
+  const toggle = document.getElementById("productsToggle");
+  const menu = document.getElementById("productsMenu");
+
+  if (toggle && menu) {
+    toggle.addEventListener("click", function (event) {
+      event.preventDefault();
+      menu.classList.toggle("show");
+      toggle.setAttribute(
+        "aria-expanded",
+        menu.classList.contains("show")
+      );
+    });
+  }
+
+  // PRODUCT SEARCH
+  const form = document.getElementById("productSearch");
+  const input = document.getElementById("searchInput");
+
+  const products = [
+    ["sticker bindi", "sticker-bindi.html"],
+    ["plain bindi", "plain-bindi.html"],
+    ["velvet bindi", "velvet-bindi.html"],
+    ["fancy bindi", "fancy-bindi.html"],
+    ["bridal stone bindi", "bridal-stone-bindi.html"],
+    ["chandra kor tikli", "chandra-kor-tikli.html"],
+    ["chandrakor", "chandra-kor-tikli.html"],
+    ["multicolor bindi", "multicolor-bindi.html"],
+    ["traditional tikli", "traditional-tikli.html"],
+    ["earrings", "earrings.html"],
+    ["earring", "earrings.html"],
+    ["necklace", "necklaces.html"],
+    ["necklaces", "necklaces.html"],
+    ["pendants", "pendants.html"],
+    ["pendant", "pendants.html"]
+  ];
+
+  if (form && input) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const query = input.value.trim().toLowerCase();
+
+      if (!query) {
+        alert("Please enter a product name.");
+        input.focus();
+        return;
+      }
+
+      const result = products.find(function (item) {
+        return item[0].includes(query) || query.includes(item[0]);
+      });
+
+      if (result) {
+        window.location.href = result[1];
+      } else {
+        alert("Product not found. Please enter a valid product name.");
+      }
+    });
+  }
+
+});
+</script>
 </body>
 </html>
