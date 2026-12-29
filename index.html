@@ -282,6 +282,7 @@ Email Inquiry
 </div>
 </section>
 </main>
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -292,16 +293,25 @@ document.addEventListener("DOMContentLoaded", function () {
   if (toggle && menu) {
     toggle.addEventListener("click", function (event) {
       event.preventDefault();
+      event.stopPropagation();
+
       menu.classList.toggle("show");
+
       toggle.setAttribute(
         "aria-expanded",
         menu.classList.contains("show")
       );
     });
+
+    document.addEventListener("click", function(event) {
+      if (!event.target.closest(".products-dropdown")) {
+        menu.classList.remove("show");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
   }
 
-  
-  // PRODUCT SEARCH - ALL 66 CI PRODUCT CODES
+  // PRODUCT SEARCH - 66 CI PRODUCT CODES
 
   const form = document.getElementById("productSearch");
   const input = document.getElementById("searchInput");
@@ -320,17 +330,27 @@ document.addEventListener("DOMContentLoaded", function () {
     "AP": "pendants.html"
   };
 
+  // PRODUCT NAME SEARCH
   const productNames = [
     ["sticker bindi", "SB"],
+    ["sticker", "SB"],
     ["plain bindi", "PB"],
+    ["plain", "PB"],
     ["velvet bindi", "VB"],
+    ["velvet", "VB"],
     ["fancy bindi", "FB"],
+    ["fancy", "FB"],
     ["bridal stone bindi", "BS"],
+    ["bridal stone", "BS"],
     ["chandra kor tikli", "CK"],
+    ["chandra kor", "CK"],
     ["chandrakor", "CK"],
     ["multicolor bindi", "MB"],
     ["multicolour bindi", "MB"],
+    ["multicolor", "MB"],
+    ["multicolour", "MB"],
     ["traditional tikli", "TT"],
+    ["traditional", "TT"],
     ["earrings", "AE"],
     ["earring", "AE"],
     ["necklaces", "AN"],
@@ -340,10 +360,14 @@ document.addEventListener("DOMContentLoaded", function () {
   ];
 
   if (form && input) {
+
     form.addEventListener("submit", function(event) {
+
       event.preventDefault();
 
-      const query = input.value.trim().toUpperCase();
+      const query = input.value
+        .trim()
+        .toLowerCase();
 
       if (!query) {
         alert("Please enter a product name or CI Product Code.");
@@ -351,23 +375,35 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      // Search by CI Product Code
-      const code = query.replace(/\s+/g, "");
+      // OPTION 1: SEARCH BY CI PRODUCT CODE
+      // Example: CI-PB-001
+
+      const code = query.toUpperCase().replace(/[\s_]+/g, "");
 
       const match = code.match(/^CI-([A-Z]{2})-(\d{3})$/);
 
       if (match) {
+
         const prefix = match[1];
         const number = Number(match[2]);
 
-        if (productPages[prefix] && number >= 1 && number <= 6) {
+        if (
+          productPages[prefix] &&
+          number >= 1 &&
+          number <= 6
+        ) {
           window.location.href = productPages[prefix];
           return;
         }
+
+        alert("Invalid CI Product Code. Please check the code.");
+        input.focus();
+        return;
       }
 
-      // Search by Product Category
-      const searchText = query.toLowerCase();
+      // OPTION 2: SEARCH BY PRODUCT NAME
+
+      const searchText = query.replace(/\s+/g, " ");
 
       const result = productNames.find(function(item) {
         return item[0] === searchText;
@@ -375,17 +411,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (result) {
         window.location.href = productPages[result[1]];
-      } else {
-        alert("Product not found. Please check the product name or CI Code.");
+        return;
       }
-    });
-  }
 
+      // Partial product name search
+
+      const partialResult = productNames.find(function(item) {
+        return item[0].includes(searchText) ||
+               searchText.includes(item[0]);
+      });
+
+      if (partialResult) {
+        window.location.href = productPages[partialResult[1]];
+        return;
       }
+
+      alert(
+        "Product not found. Please enter a valid Product Name or CI Product Code."
+      );
+
+      input.focus();
+
     });
   }
 
 });
 </script>
+
 </body>
 </html>
