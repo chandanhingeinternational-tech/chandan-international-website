@@ -300,48 +300,87 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // PRODUCT SEARCH
+  
+  // PRODUCT SEARCH - ALL 66 CI PRODUCT CODES
+
   const form = document.getElementById("productSearch");
   const input = document.getElementById("searchInput");
 
-  const products = [
-    ["sticker bindi", "sticker-bindi.html"],
-    ["plain bindi", "plain-bindi.html"],
-    ["velvet bindi", "velvet-bindi.html"],
-    ["fancy bindi", "fancy-bindi.html"],
-    ["bridal stone bindi", "bridal-stone-bindi.html"],
-    ["chandra kor tikli", "chandra-kor-tikli.html"],
-    ["chandrakor", "chandra-kor-tikli.html"],
-    ["multicolor bindi", "multicolor-bindi.html"],
-    ["traditional tikli", "traditional-tikli.html"],
-    ["earrings", "earrings.html"],
-    ["earring", "earrings.html"],
-    ["necklace", "necklaces.html"],
-    ["necklaces", "necklaces.html"],
-    ["pendants", "pendants.html"],
-    ["pendant", "pendants.html"]
+  const productPages = {
+    "SB": "sticker-bindi.html",
+    "PB": "plain-bindi.html",
+    "VB": "velvet-bindi.html",
+    "FB": "fancy-bindi.html",
+    "BS": "bridal-stone-bindi.html",
+    "CK": "chandra-kor-tikli.html",
+    "MB": "multicolor-bindi.html",
+    "TT": "traditional-tikli.html",
+    "AE": "earrings.html",
+    "AN": "necklaces.html",
+    "AP": "pendants.html"
+  };
+
+  const productNames = [
+    ["sticker bindi", "SB"],
+    ["plain bindi", "PB"],
+    ["velvet bindi", "VB"],
+    ["fancy bindi", "FB"],
+    ["bridal stone bindi", "BS"],
+    ["chandra kor tikli", "CK"],
+    ["chandrakor", "CK"],
+    ["multicolor bindi", "MB"],
+    ["multicolour bindi", "MB"],
+    ["traditional tikli", "TT"],
+    ["earrings", "AE"],
+    ["earring", "AE"],
+    ["necklaces", "AN"],
+    ["necklace", "AN"],
+    ["pendants", "AP"],
+    ["pendant", "AP"]
   ];
 
   if (form && input) {
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", function(event) {
       event.preventDefault();
 
-      const query = input.value.trim().toLowerCase();
+      const query = input.value.trim().toUpperCase();
 
       if (!query) {
-        alert("Please enter a product name.");
+        alert("Please enter a product name or CI Product Code.");
         input.focus();
         return;
       }
 
-      const result = products.find(function (item) {
-        return item[0].includes(query) || query.includes(item[0]);
+      // Search by CI Product Code
+      const code = query.replace(/\s+/g, "");
+
+      const match = code.match(/^CI-([A-Z]{2})-(\d{3})$/);
+
+      if (match) {
+        const prefix = match[1];
+        const number = Number(match[2]);
+
+        if (productPages[prefix] && number >= 1 && number <= 6) {
+          window.location.href = productPages[prefix];
+          return;
+        }
+      }
+
+      // Search by Product Category
+      const searchText = query.toLowerCase();
+
+      const result = productNames.find(function(item) {
+        return item[0] === searchText;
       });
 
       if (result) {
-        window.location.href = result[1];
+        window.location.href = productPages[result[1]];
       } else {
-        alert("Product not found. Please enter a valid product name.");
+        alert("Product not found. Please check the product name or CI Code.");
+      }
+    });
+  }
+
       }
     });
   }
