@@ -1,258 +1,613 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Services | Chandan International</title>
+<title>Our Services | Chandan International</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f6fb;
-    color: #17213b;
+body{
+  font-family:Arial, sans-serif;
+  background:#f3f6fc;
+  color:#17233d;
 }
 
-header {
-    background: #071c59;
-    color: white;
-    padding: 20px 5%;
+/* TOP NAVIGATION */
+.header{
+  background:#080d36;
+  border-bottom:5px solid #f5c400;
+  padding:15px 3%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
 }
 
-.header-inner {
-    max-width: 1200px;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
+.navigation{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
 }
 
-.logo {
-    font-size: 22px;
-    font-weight: bold;
+.navigation a{
+  color:white;
+  text-decoration:none;
+  border:2px solid #d6a83b;
+  border-radius:8px;
+  padding:12px 15px;
+  font-size:15px;
+  font-weight:bold;
+  display:inline-block;
 }
 
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
+.navigation a:hover{
+  background:#d6a83b;
+  color:#08103b;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
+.contact-buttons{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
 }
 
-nav a:hover {
-    color: #f5c45e;
+.contact-buttons a{
+  text-decoration:none;
+  color:white;
+  padding:13px 19px;
+  border-radius:30px;
+  font-weight:bold;
+  font-size:15px;
+  display:inline-block;
+  text-align:center;
 }
 
-.hero {
-    background: #0b286e;
-    color: white;
-    text-align: center;
-    padding: 65px 20px;
+.whatsapp{
+  background:#159b42;
+  border:2px solid white;
 }
 
-.hero h1 {
-    font-size: 36px;
-    margin-bottom: 15px;
+.email{
+  background:#1766c5;
+  border:2px solid white;
 }
 
-.hero p {
-    font-size: 17px;
-    line-height: 1.6;
+/* MAIN AREA */
+.container{
+  width:92%;
+  max-width:1200px;
+  margin:35px auto;
 }
 
-.container {
-    max-width: 1150px;
-    margin: 45px auto;
-    padding: 0 20px;
+.heading{
+  text-align:center;
+  margin-bottom:30px;
 }
 
-.container h2 {
-    text-align: center;
-    color: #071c59;
-    margin-bottom: 12px;
-    font-size: 28px;
+.heading h1{
+  color:#071a55;
+  font-size:34px;
+  margin-bottom:12px;
 }
 
-.subtitle {
-    text-align: center;
-    color: #555;
-    margin-bottom: 35px;
-    line-height: 1.6;
+.heading p{
+  color:#555;
+  font-size:17px;
+  line-height:1.6;
 }
 
-.service-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 22px;
+/* SERVICE CARDS */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
 }
 
-.service-card {
-    background: white;
-    padding: 28px 22px;
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-    text-align: center;
-    border-top: 4px solid #d8a83e;
+.service-card{
+  background:linear-gradient(135deg,#0645a0,#087bd5);
+  color:white;
+  min-height:145px;
+  border-radius:13px;
+  padding:25px 15px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  box-shadow:0 5px 13px rgba(0,0,0,0.16);
+  border:2px solid #e0b33e;
+  transition:0.25s;
 }
 
-.service-card h3 {
-    color: #071c59;
-    margin-bottom: 12px;
-    font-size: 20px;
+.service-card:hover{
+  transform:translateY(-5px);
+  background:linear-gradient(135deg,#082c78,#0798e8);
+  box-shadow:0 8px 18px rgba(0,0,0,0.22);
 }
 
-.service-card p {
-    color: #555;
-    line-height: 1.6;
-    font-size: 14px;
-    min-height: 68px;
+.service-card .number{
+  font-size:14px;
+  font-weight:bold;
+  color:#ffdf63;
+  margin-bottom:10px;
 }
 
-.service-card a {
-    display: inline-block;
-    margin-top: 18px;
-    padding: 11px 20px;
-    background: #071c59;
-    color: white;
-    text-decoration: none;
-    border-radius: 6px;
-    font-weight: bold;
+.service-card h2{
+  font-size:21px;
+  line-height:1.3;
+  margin-bottom:9px;
 }
 
-.service-card a:hover {
-    background: #c18c25;
+.service-card p{
+  font-size:14px;
+  color:#eaf4ff;
 }
 
-footer {
-    background: #071c59;
-    color: white;
-    text-align: center;
-    padding: 22px;
-    margin-top: 50px;
-    font-size: 14px;
+/* SERVICE DETAIL VIEW */
+.detail-box{
+  max-width:900px;
+  margin:35px auto;
+  background:white;
+  border-radius:14px;
+  padding:35px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.12);
+  border-top:6px solid #087bd5;
 }
 
-@media (max-width: 600px) {
-    .header-inner {
-        flex-direction: column;
-    }
+.detail-box h1{
+  color:#0645a0;
+  font-size:30px;
+  margin-bottom:22px;
+}
 
-    nav {
-        justify-content: center;
-        gap: 13px;
-    }
+.detail-box p{
+  font-size:17px;
+  line-height:1.8;
+  color:#333;
+  margin-bottom:14px;
+}
 
-    .hero h1 {
-        font-size: 28px;
-    }
+.detail-box ul{
+  padding-left:23px;
+  margin:15px 0 25px;
+}
+
+.detail-box li{
+  font-size:16px;
+  line-height:1.8;
+  margin-bottom:8px;
+}
+
+.back-button{
+  display:inline-block;
+  background:#0645a0;
+  color:white;
+  padding:13px 22px;
+  border-radius:7px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:15px;
+}
+
+.back-button:hover{
+  background:#087bd5;
+}
+
+.inquiry-link{
+  display:inline-block;
+  background:#159b42;
+  color:white;
+  padding:13px 20px;
+  border-radius:7px;
+  text-decoration:none;
+  font-weight:bold;
+  margin:15px 8px 0 0;
+}
+
+/* FOOTER */
+.footer{
+  background:#080d36;
+  color:white;
+  text-align:center;
+  padding:22px 12px;
+  margin-top:45px;
+  border-top:4px solid #e6b82e;
+}
+
+.footer p{
+  font-size:14px;
+  line-height:1.7;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:900px){
+  .header{
+    justify-content:center;
+  }
+
+  .navigation{
+    justify-content:center;
+  }
+
+  .contact-buttons{
+    justify-content:center;
+  }
+
+  .services-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  .header{
+    padding:12px 8px;
+  }
+
+  .navigation{
+    width:100%;
+    justify-content:center;
+    gap:7px;
+  }
+
+  .navigation a{
+    font-size:12px;
+    padding:9px 10px;
+  }
+
+  .contact-buttons{
+    width:100%;
+  }
+
+  .contact-buttons a{
+    flex:1;
+    font-size:13px;
+    padding:11px 8px;
+  }
+
+  .container{
+    width:94%;
+    margin:25px auto;
+  }
+
+  .heading h1{
+    font-size:27px;
+  }
+
+  .heading p{
+    font-size:15px;
+  }
+
+  .services-grid{
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  .service-card{
+    min-height:125px;
+  }
+
+  .detail-box{
+    padding:22px 17px;
+    margin:20px auto;
+  }
+
+  .detail-box h1{
+    font-size:25px;
+  }
+
+  .detail-box p,
+  .detail-box li{
+    font-size:15px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="header-inner">
+<!-- TOP NAVIGATION -->
+<header class="header">
 
-        <div class="logo">CHANDAN INTERNATIONAL</div>
+  <nav class="navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="consumer-products.html">Products</a>
+    <a href="services.html">Services</a>
+    <a href="business-enquiries.html">Business Inquiry</a>
+    <a href="contact-us.html">Contact Us</a>
+  </nav>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="consumer-products.html">Products</a>
-            <a href="services.html">Services</a>
-            <a href="business-enquiries.html">Inquiry</a>
-            <a href="contact-us.html">Contact Us</a>
-        </nav>
+  <div class="contact-buttons">
+    <a class="whatsapp"
+       href="https://wa.me/919764409105"
+       target="_blank">
+       ☎ WhatsApp
+    </a>
 
-    </div>
+    <a class="email"
+       href="mailto:chandanhinge.international@gmail.com">
+       ✉ Email Inquiry
+    </a>
+  </div>
+
 </header>
 
-<section class="hero">
+
+<!-- SERVICES LIST -->
+<main class="container" id="servicesList">
+
+  <div class="heading">
     <h1>Our Services</h1>
     <p>
-        Import, Export, Global Sourcing and Trade Coordination<br>
-        Connecting Indian Products with International Markets
+      Chandan International provides reliable sourcing,
+      coordination and export support services for
+      international buyers and business partners.
     </p>
+  </div>
+
+  <div class="services-grid">
+
+    <a class="service-card" href="services.html?service=1">
+      <span class="number">SERVICE 01</span>
+      <h2>Product Sourcing</h2>
+      <p>Find products as per buyer requirements</p>
+    </a>
+
+    <a class="service-card" href="services.html?service=2">
+      <span class="number">SERVICE 02</span>
+      <h2>Product Catalogue</h2>
+      <p>Explore products, designs and CI codes</p>
+    </a>
+
+    <a class="service-card" href="services.html?service=3">
+      <span class="number">SERVICE 03</span>
+      <h2>Price Quotation</h2>
+      <p>Product pricing and commercial details</p>
+    </a>
+
+    <a class="service-card" href="services.html?service=4">
+      <span class="number">SERVICE 04</span>
+      <h2>Sample Arrangement</h2>
+      <p>Sample availability and coordination</p>
+    </a>
+
+    <a class="service-card" href="services.html?service=5">
+      <span class="number">SERVICE 05</span>
+      <h2>Order Management</h2>
+      <p>Order follow-up and supplier coordination</p>
+    </a>
+
+    <a class="service-card" href="services.html?service=6">
+      <span class="number">SERVICE 06</span>
+      <h2>Quality &amp; Packaging</h2>
+      <p>Product checking and packaging coordination</p>
+    </a>
+
+    <a class="service-card" href="services.html?service=7">
+      <span class="number">SERVICE 07</span>
+      <h2>Export Documentation</h2>
+      <p>Export documents and process coordination</p>
+    </a>
+
+    <a class="service-card" href="services.html?service=8">
+      <span class="number">SERVICE 08</span>
+      <h2>Shipping Coordination</h2>
+      <p>Shipping and logistics coordination</p>
+    </a>
+
+  </div>
+</main>
+
+
+<!-- SERVICE DETAIL -->
+<section class="container" id="serviceDetail" style="display:none;">
+
+  <div class="detail-box">
+    <h1 id="detailTitle"></h1>
+    <div id="detailContent"></div>
+
+    <a href="services.html" class="back-button">
+      ← Back to All Services
+    </a>
+
+    <a class="inquiry-link"
+       href="https://wa.me/919764409105"
+       target="_blank">
+       WhatsApp Inquiry
+    </a>
+  </div>
+
 </section>
 
-<div class="container">
 
-    <h2>Explore Our Services</h2>
-
-    <p class="subtitle">
-        Chandan International aims to connect Indian suppliers
-        with international buyers through reliable trade services.
-    </p>
-
-    <div class="service-grid">
-
-        <div class="service-card">
-            <h3>Export Services</h3>
-            <p>
-                Support for connecting Indian products
-                with international buyers and markets.
-            </p>
-            <a href="export-services.html">Explore Service</a>
-        </div>
-
-        <div class="service-card">
-            <h3>Import Services</h3>
-            <p>
-                Assistance in exploring international
-                products and sourcing opportunities.
-            </p>
-            <a href="import-services.html">Explore Service</a>
-        </div>
-
-        <div class="service-card">
-            <h3>Global Sourcing</h3>
-            <p>
-                Connecting buyers and suppliers
-                for product sourcing opportunities.
-            </p>
-            <a href="global-sourcing.html">Explore Service</a>
-        </div>
-
-        <div class="service-card">
-            <h3>Logistics Coordination</h3>
-            <p>
-                Coordination support for shipment
-                and logistics-related requirements.
-            </p>
-            <a href="logistics-coordination.html">Explore Service</a>
-        </div>
-
-        <div class="service-card">
-            <h3>Trade Coordination</h3>
-            <p>
-                Business communication and coordination
-                between buyers and suppliers.
-            </p>
-            <a href="trade-coordination.html">Explore Service</a>
-        </div>
-
-    </div>
-
-</div>
-
-<footer>
-    © Chandan International | Import • Export • Global Trade
+<!-- FOOTER -->
+<footer class="footer">
+  <p><strong>Chandan International</strong></p>
+  <p>Import • Export • Global Trade</p>
+  <p>WhatsApp: +91 97644 09105</p>
+  <p>Email: chandanhinge.international@gmail.com</p>
+  <p>© 2026 Chandan International. All Rights Reserved.</p>
 </footer>
+
+
+<script>
+const services = {
+
+  1: {
+    title: "Product Sourcing",
+    content: `
+      <p>
+        Chandan International assists buyers in sourcing
+        products from India according to their business
+        requirements.
+      </p>
+      <ul>
+        <li>Understanding buyer product requirements.</li>
+        <li>Coordinating with suitable Indian suppliers.</li>
+        <li>Checking product designs, models and availability.</li>
+        <li>Sharing relevant product options with buyers.</li>
+        <li>Supporting sourcing of bindis, tikli and artificial jewellery.</li>
+      </ul>
+    `
+  },
+
+  2: {
+    title: "Product Catalogue",
+    content: `
+      <p>
+        We provide product information to help international
+        buyers explore available Indian products and designs.
+      </p>
+      <ul>
+        <li>Product photographs and design details.</li>
+        <li>Product names and model information.</li>
+        <li>Unique CI Product Codes for product identification.</li>
+        <li>Product categories including bindis, tikli and jewellery.</li>
+        <li>Catalogue information for buyer enquiries.</li>
+      </ul>
+    `
+  },
+
+  3: {
+    title: "Price Quotation",
+    content: `
+      <p>
+        We coordinate product price enquiries based on the
+        buyer's selected products and order requirements.
+      </p>
+      <ul>
+        <li>Product-wise price information.</li>
+        <li>Quotation based on required quantity.</li>
+        <li>Supplier price coordination.</li>
+        <li>Packaging and other applicable cost details.</li>
+        <li>Commercial terms shared for buyer consideration.</li>
+      </ul>
+    `
+  },
+
+  4: {
+    title: "Sample Arrangement",
+    content: `
+      <p>
+        Buyers may enquire about product samples before
+        proceeding with a larger order. We coordinate
+        sample-related requirements with suppliers.
+      </p>
+      <ul>
+        <li>Checking sample availability.</li>
+        <li>Coordinating sample requirements with suppliers.</li>
+        <li>Sharing sample price information.</li>
+        <li>Coordinating courier and dispatch details.</li>
+        <li>Communicating estimated delivery information.</li>
+      </ul>
+    `
+  },
+
+  5: {
+    title: "Order Management",
+    content: `
+      <p>
+        We help coordinate buyer orders and communicate
+        order-related information with the relevant suppliers.
+      </p>
+      <ul>
+        <li>Recording product and quantity requirements.</li>
+        <li>Coordinating order details with suppliers.</li>
+        <li>Following up on order progress.</li>
+        <li>Communicating relevant order updates.</li>
+        <li>Coordinating order-related communication.</li>
+      </ul>
+    `
+  },
+
+  6: {
+    title: "Quality & Packaging",
+    content: `
+      <p>
+        We coordinate product checking and packaging
+        requirements according to the specifications agreed
+        with the buyer and supplier.
+      </p>
+      <ul>
+        <li>Coordination of product quantity and specifications.</li>
+        <li>Checking product details against agreed requirements.</li>
+        <li>Packaging requirement coordination.</li>
+        <li>Labelling information coordination, where applicable.</li>
+        <li>Third-party inspection coordination, if required.</li>
+      </ul>
+    `
+  },
+
+  7: {
+    title: "Export Documentation",
+    content: `
+      <p>
+        We coordinate export documentation requirements
+        for applicable shipments with the relevant authorised
+        professionals and service providers.
+      </p>
+      <ul>
+        <li>Commercial Invoice coordination.</li>
+        <li>Packing List coordination.</li>
+        <li>IEC and applicable export document information.</li>
+        <li>Shipping Bill and customs process coordination.</li>
+        <li>Coordination with authorised customs brokers when required.</li>
+      </ul>
+    `
+  },
+
+  8: {
+    title: "Shipping Coordination",
+    content: `
+      <p>
+        We coordinate shipping and logistics communication
+        to help buyers understand the available dispatch
+        and transportation arrangements.
+      </p>
+      <ul>
+        <li>Coordination with freight forwarders and logistics providers.</li>
+        <li>Sharing available shipping options.</li>
+        <li>Freight cost and estimated transit information.</li>
+        <li>Dispatch and shipment communication.</li>
+        <li>Sharing shipment updates when available.</li>
+      </ul>
+    `
+  }
+
+};
+
+
+const params = new URLSearchParams(window.location.search);
+const serviceNumber = params.get("service");
+
+if(serviceNumber && services[serviceNumber]){
+
+  document.getElementById("servicesList").style.display = "none";
+  document.getElementById("serviceDetail").style.display = "block";
+
+  document.getElementById("detailTitle").textContent =
+    services[serviceNumber].title;
+
+  document.getElementById("detailContent").innerHTML =
+    services[serviceNumber].content;
+
+}else{
+
+  document.getElementById("servicesList").style.display = "block";
+  document.getElementById("serviceDetail").style.display = "none";
+
+}
+</script>
 
 </body>
 </html>
