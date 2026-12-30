@@ -47,15 +47,20 @@ footer{background:#080d36;color:white;text-align:center;padding:22px 10px;margin
 <header>
 <nav>
 <a href="index.html">Home</a>
-<a href="index.html#about">About</a>
+<a href="about.html">About</a>
 <a href="products.html">Products</a>
 <a href="services.html">Services</a>
 <a href="business-enquiries.html">Business Inquiry</a>
 <a href="contact-us.html">Contact Us</a>
 </nav>
+
 <div class="actions">
-<a class="wa" href="https://wa.me/919764409105" target="_blank" rel="noopener">WhatsApp</a>
-<a class="mail" href="#emailPanel" onclick="showEmailPanel(event)">Email Inquiry</a>
+<a class="wa" href="https://wa.me/919764409105" target="_blank" rel="noopener">
+<span aria-hidden="true">☎</span> WhatsApp
+</a>
+<a class="mail" href="#emailPanel" onclick="showEmailPanel(event)">
+<span aria-hidden="true">✉</span> Email Inquiry
+</a>
 </div>
 </header>
 
@@ -90,7 +95,8 @@ footer{background:#080d36;color:white;text-align:center;padding:22px 10px;margin
 
 <section id="emailPanel">
 <h2>Email Inquiry</h2>
-<p><strong>To:</strong> chandanhinge.international@gmail.com</p>
+<p><strong>To:</strong> inquiry@chandaninternational.com</p>
+
 <label for="emailSubject">Select Subject</label>
 <select id="emailSubject">
 <option value="">-- Select inquiry subject --</option>
@@ -105,8 +111,10 @@ footer{background:#080d36;color:white;text-align:center;padding:22px 10px;margin
 <option>Supplier Inquiry</option>
 <option>Other Business Inquiry</option>
 </select>
+
 <label for="emailMessage">Message</label>
-<textarea id="emailMessage" placeholder="Write your message here"></textarea>
+<textarea id="emailMessage" placeholder="Write your message here (optional)"></textarea>
+
 <button class="btn blue" onclick="openGmail()">Continue to Gmail Compose</button>
 </section>
 
@@ -114,7 +122,7 @@ footer{background:#080d36;color:white;text-align:center;padding:22px 10px;margin
 <strong>Chandan International</strong><br>
 Import • Export • Global Trade<br>
 WhatsApp: +91 97644 09105<br>
-Email: chandanhinge.international@gmail.com<br>
+Email: inquiry@chandaninternational.com<br>
 © 2026 Chandan International. All Rights Reserved.
 </footer>
 
@@ -149,7 +157,7 @@ function openGmail(){
  const subject=document.getElementById("emailSubject").value;
  const message=document.getElementById("emailMessage").value;
  if(!subject){alert("Please select an email subject.");return;}
- const url="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international%40gmail.com&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);
+ const url="https://mail.google.com/mail/?view=cm&fs=1&to=inquiry%40chandaninternational.com&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);
  window.open(url,"_blank","noopener");
 }
 </script>
