@@ -4,22 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Services | Chandan International</title>
+<title>Chandan International Services</title>
 
 <style>
 *{
+  box-sizing:border-box;
   margin:0;
   padding:0;
-  box-sizing:border-box;
 }
 
 body{
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
   background:#f3f6fc;
   color:#17233d;
 }
 
-/* TOP NAVIGATION */
 .header{
   background:#080d36;
   border-bottom:5px solid #f5c400;
@@ -31,7 +30,7 @@ body{
   flex-wrap:wrap;
 }
 
-.navigation{
+.navigation,.contact-buttons{
   display:flex;
   align-items:center;
   gap:9px;
@@ -46,7 +45,6 @@ body{
   padding:12px 15px;
   font-size:15px;
   font-weight:bold;
-  display:inline-block;
 }
 
 .navigation a:hover{
@@ -54,20 +52,12 @@ body{
   color:#08103b;
 }
 
-.contact-buttons{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
 .contact-buttons a{
-  text-decoration:none;
   color:white;
+  text-decoration:none;
   padding:13px 19px;
   border-radius:30px;
   font-weight:bold;
-  font-size:15px;
-  display:inline-block;
   text-align:center;
 }
 
@@ -81,7 +71,6 @@ body{
   border:2px solid white;
 }
 
-/* MAIN AREA */
 .container{
   width:92%;
   max-width:1200px;
@@ -99,13 +88,18 @@ body{
   margin-bottom:12px;
 }
 
+.heading h2.services-subtitle{
+  color:#087bd5;
+  font-size:29px;
+  margin:5px 0 12px;
+}
+
 .heading p{
   color:#555;
   font-size:17px;
   line-height:1.6;
 }
 
-/* SERVICE CARDS */
 .services-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -124,18 +118,16 @@ body{
   align-items:center;
   justify-content:center;
   text-decoration:none;
-  box-shadow:0 5px 13px rgba(0,0,0,0.16);
+  box-shadow:0 5px 13px #0002;
   border:2px solid #e0b33e;
-  transition:0.25s;
+  transition:.25s;
 }
 
 .service-card:hover{
   transform:translateY(-5px);
-  background:linear-gradient(135deg,#082c78,#0798e8);
-  box-shadow:0 8px 18px rgba(0,0,0,0.22);
 }
 
-.service-card .number{
+.number{
   font-size:14px;
   font-weight:bold;
   color:#ffdf63;
@@ -153,14 +145,13 @@ body{
   color:#eaf4ff;
 }
 
-/* SERVICE DETAIL VIEW */
 .detail-box{
   max-width:900px;
   margin:35px auto;
   background:white;
   border-radius:14px;
   padding:35px;
-  box-shadow:0 5px 20px rgba(0,0,0,0.12);
+  box-shadow:0 5px 20px #0002;
   border-top:6px solid #087bd5;
 }
 
@@ -188,33 +179,28 @@ body{
   margin-bottom:8px;
 }
 
-.back-button{
+.back-button,.inquiry-link{
   display:inline-block;
-  background:#0645a0;
   color:white;
   padding:13px 22px;
-  border-radius:7px;
-  text-decoration:none;
-  font-weight:bold;
-  margin-top:15px;
-}
-
-.back-button:hover{
-  background:#087bd5;
-}
-
-.inquiry-link{
-  display:inline-block;
-  background:#159b42;
-  color:white;
-  padding:13px 20px;
   border-radius:7px;
   text-decoration:none;
   font-weight:bold;
   margin:15px 8px 0 0;
 }
 
-/* FOOTER */
+.back-button{
+  background:#0645a0;
+}
+
+.inquiry-link{
+  background:#159b42;
+}
+
+.email-detail{
+  background:#1766c5;
+}
+
 .footer{
   background:#080d36;
   color:white;
@@ -229,17 +215,12 @@ body{
   line-height:1.7;
 }
 
-/* MOBILE RESPONSIVE */
 @media(max-width:900px){
   .header{
     justify-content:center;
   }
 
-  .navigation{
-    justify-content:center;
-  }
-
-  .contact-buttons{
+  .navigation,.contact-buttons{
     justify-content:center;
   }
 
@@ -283,6 +264,10 @@ body{
     font-size:27px;
   }
 
+  .heading h2.services-subtitle{
+    font-size:24px;
+  }
+
   .heading p{
     font-size:15px;
   }
@@ -305,8 +290,7 @@ body{
     font-size:25px;
   }
 
-  .detail-box p,
-  .detail-box li{
+  .detail-box p,.detail-box li{
     font-size:15px;
   }
 }
@@ -318,115 +302,135 @@ body{
 <!-- TOP NAVIGATION -->
 <header class="header">
 
-  <nav class="navigation">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="consumer-products.html">Products</a>
-    <a href="services.html">Services</a>
-    <a href="business-enquiries.html">Business Inquiry</a>
-    <a href="contact-us.html">Contact Us</a>
-  </nav>
+<nav class="navigation">
+  <a href="index.html">Home</a>
+  <a href="index.html#about">About</a>
 
-  <div class="contact-buttons">
-    <a class="whatsapp"
-       href="https://wa.me/919764409105"
-       target="_blank">
-       ☎ WhatsApp
-    </a>
+  <!-- PRODUCTS: DIRECT HOME PAGE PRODUCT SECTION -->
+  <a href="https://www.chandaninternational.com/#products">
+    Products
+  </a>
 
-    <a class="email"
-       href="mailto:chandanhinge.international@gmail.com">
-       ✉ Email Inquiry
-    </a>
-  </div>
+  <a href="services.html">Services</a>
+  <a href="business-enquiries.html">Business Inquiry</a>
+  <a href="contact-us.html">Contact Us</a>
+</nav>
 
+<div class="contact-buttons">
+
+  <a class="whatsapp"
+     href="https://wa.me/919764409105"
+     target="_blank"
+     rel="noopener">
+     ☎ WhatsApp
+  </a>
+
+  <!-- GMAIL COMPOSE -->
+  <a class="email"
+     href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chandanhinge.international%40gmail.com&amp;su=Business%20Inquiry%20-%20Chandan%20International"
+     target="_blank"
+     rel="noopener">
+     ✉ Email Inquiry
+  </a>
+
+</div>
 </header>
 
 
-<!-- SERVICES LIST -->
+<!-- ALL EIGHT SERVICES -->
 <main class="container" id="servicesList">
 
-  <div class="heading">
-    <h1>Our Services</h1>
-    <p>
-      Chandan International provides reliable sourcing,
-      coordination and export support services for
-      international buyers and business partners.
-    </p>
-  </div>
+<div class="heading">
+  <h1>Chandan International</h1>
+  <h2 class="services-subtitle">Services</h2>
 
-  <div class="services-grid">
+  <p>
+    Reliable sourcing, coordination and export support
+    for international buyers and business partners.
+  </p>
+</div>
 
-    <a class="service-card" href="services.html?service=1">
-      <span class="number">SERVICE 01</span>
-      <h2>Product Sourcing</h2>
-      <p>Find products as per buyer requirements</p>
-    </a>
+<div class="services-grid">
 
-    <a class="service-card" href="services.html?service=2">
-      <span class="number">SERVICE 02</span>
-      <h2>Product Catalogue</h2>
-      <p>Explore products, designs and CI codes</p>
-    </a>
+<a class="service-card" href="services.html?service=1">
+  <span class="number">SERVICE 01</span>
+  <h2>Product Sourcing</h2>
+  <p>Find products as per buyer requirements</p>
+</a>
 
-    <a class="service-card" href="services.html?service=3">
-      <span class="number">SERVICE 03</span>
-      <h2>Price Quotation</h2>
-      <p>Product pricing and commercial details</p>
-    </a>
+<a class="service-card" href="services.html?service=2">
+  <span class="number">SERVICE 02</span>
+  <h2>Product Catalogue</h2>
+  <p>Explore products, designs and CI codes</p>
+</a>
 
-    <a class="service-card" href="services.html?service=4">
-      <span class="number">SERVICE 04</span>
-      <h2>Sample Arrangement</h2>
-      <p>Sample availability and coordination</p>
-    </a>
+<a class="service-card" href="services.html?service=3">
+  <span class="number">SERVICE 03</span>
+  <h2>Price Quotation</h2>
+  <p>Product pricing and commercial details</p>
+</a>
 
-    <a class="service-card" href="services.html?service=5">
-      <span class="number">SERVICE 05</span>
-      <h2>Order Management</h2>
-      <p>Order follow-up and supplier coordination</p>
-    </a>
+<a class="service-card" href="services.html?service=4">
+  <span class="number">SERVICE 04</span>
+  <h2>Sample Arrangement</h2>
+  <p>Sample availability and coordination</p>
+</a>
 
-    <a class="service-card" href="services.html?service=6">
-      <span class="number">SERVICE 06</span>
-      <h2>Quality &amp; Packaging</h2>
-      <p>Product checking and packaging coordination</p>
-    </a>
+<a class="service-card" href="services.html?service=5">
+  <span class="number">SERVICE 05</span>
+  <h2>Order Management</h2>
+  <p>Order follow-up and supplier coordination</p>
+</a>
 
-    <a class="service-card" href="services.html?service=7">
-      <span class="number">SERVICE 07</span>
-      <h2>Export Documentation</h2>
-      <p>Export documents and process coordination</p>
-    </a>
+<a class="service-card" href="services.html?service=6">
+  <span class="number">SERVICE 06</span>
+  <h2>Quality &amp; Packaging</h2>
+  <p>Product checking and packaging coordination</p>
+</a>
 
-    <a class="service-card" href="services.html?service=8">
-      <span class="number">SERVICE 08</span>
-      <h2>Shipping Coordination</h2>
-      <p>Shipping and logistics coordination</p>
-    </a>
+<a class="service-card" href="services.html?service=7">
+  <span class="number">SERVICE 07</span>
+  <h2>Export Documentation</h2>
+  <p>Export documents and process coordination</p>
+</a>
 
-  </div>
+<a class="service-card" href="services.html?service=8">
+  <span class="number">SERVICE 08</span>
+  <h2>Shipping Coordination</h2>
+  <p>Shipping and logistics coordination</p>
+</a>
+
+</div>
 </main>
 
 
-<!-- SERVICE DETAIL -->
-<section class="container" id="serviceDetail" style="display:none;">
+<!-- SERVICE DETAILS -->
+<section class="container" id="serviceDetail" style="display:none">
 
-  <div class="detail-box">
-    <h1 id="detailTitle"></h1>
-    <div id="detailContent"></div>
+<div class="detail-box">
 
-    <a href="services.html" class="back-button">
-      ← Back to All Services
-    </a>
+  <h1 id="detailTitle"></h1>
+  <div id="detailContent"></div>
 
-    <a class="inquiry-link"
-       href="https://wa.me/919764409105"
-       target="_blank">
-       WhatsApp Inquiry
-    </a>
-  </div>
+  <a href="services.html" class="back-button">
+    ← Back to All Services
+  </a>
 
+  <a class="inquiry-link"
+     href="https://wa.me/919764409105"
+     target="_blank"
+     rel="noopener">
+     WhatsApp Inquiry
+  </a>
+
+  <a class="inquiry-link email-detail"
+     href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chandanhinge.international%40gmail.com&amp;su=Business%20Inquiry%20-%20Chandan%20International"
+     target="_blank"
+     rel="noopener">
+     Email Inquiry
+  </a>
+
+</div>
 </section>
 
 
@@ -441,172 +445,157 @@ body{
 
 
 <script>
-const services = {
 
-  1: {
-    title: "Product Sourcing",
-    content: `
-      <p>
-        Chandan International assists buyers in sourcing
-        products from India according to their business
-        requirements.
-      </p>
-      <ul>
-        <li>Understanding buyer product requirements.</li>
-        <li>Coordinating with suitable Indian suppliers.</li>
-        <li>Checking product designs, models and availability.</li>
-        <li>Sharing relevant product options with buyers.</li>
-        <li>Supporting sourcing of bindis, tikli and artificial jewellery.</li>
-      </ul>
-    `
-  },
+const services={
 
-  2: {
-    title: "Product Catalogue",
-    content: `
-      <p>
-        We provide product information to help international
-        buyers explore available Indian products and designs.
-      </p>
-      <ul>
-        <li>Product photographs and design details.</li>
-        <li>Product names and model information.</li>
-        <li>Unique CI Product Codes for product identification.</li>
-        <li>Product categories including bindis, tikli and jewellery.</li>
-        <li>Catalogue information for buyer enquiries.</li>
-      </ul>
-    `
-  },
+1:{
+title:"Product Sourcing",
+content:`
+<p>
+Chandan International assists buyers in sourcing products
+from India according to their business requirements.
+</p>
+<ul>
+<li>Understanding buyer product requirements.</li>
+<li>Coordinating with suitable Indian suppliers.</li>
+<li>Checking product designs, models and availability.</li>
+<li>Sharing relevant product options with buyers.</li>
+<li>Supporting sourcing of bindis, tikli and artificial jewellery.</li>
+</ul>`
+},
 
-  3: {
-    title: "Price Quotation",
-    content: `
-      <p>
-        We coordinate product price enquiries based on the
-        buyer's selected products and order requirements.
-      </p>
-      <ul>
-        <li>Product-wise price information.</li>
-        <li>Quotation based on required quantity.</li>
-        <li>Supplier price coordination.</li>
-        <li>Packaging and other applicable cost details.</li>
-        <li>Commercial terms shared for buyer consideration.</li>
-      </ul>
-    `
-  },
+2:{
+title:"Product Catalogue",
+content:`
+<p>
+We provide product information to help international buyers
+explore available Indian products and designs.
+</p>
+<ul>
+<li>Product photographs and design details.</li>
+<li>Product names and model information.</li>
+<li>Unique CI Product Codes for product identification.</li>
+<li>Product categories including bindis, tikli and jewellery.</li>
+<li>Catalogue information for buyer enquiries.</li>
+</ul>`
+},
 
-  4: {
-    title: "Sample Arrangement",
-    content: `
-      <p>
-        Buyers may enquire about product samples before
-        proceeding with a larger order. We coordinate
-        sample-related requirements with suppliers.
-      </p>
-      <ul>
-        <li>Checking sample availability.</li>
-        <li>Coordinating sample requirements with suppliers.</li>
-        <li>Sharing sample price information.</li>
-        <li>Coordinating courier and dispatch details.</li>
-        <li>Communicating estimated delivery information.</li>
-      </ul>
-    `
-  },
+3:{
+title:"Price Quotation",
+content:`
+<p>
+We coordinate product price enquiries based on the buyer's
+selected products and order requirements.
+</p>
+<ul>
+<li>Product-wise price information.</li>
+<li>Quotation based on required quantity.</li>
+<li>Supplier price coordination.</li>
+<li>Packaging and other applicable cost details.</li>
+<li>Commercial terms shared for buyer consideration.</li>
+</ul>`
+},
 
-  5: {
-    title: "Order Management",
-    content: `
-      <p>
-        We help coordinate buyer orders and communicate
-        order-related information with the relevant suppliers.
-      </p>
-      <ul>
-        <li>Recording product and quantity requirements.</li>
-        <li>Coordinating order details with suppliers.</li>
-        <li>Following up on order progress.</li>
-        <li>Communicating relevant order updates.</li>
-        <li>Coordinating order-related communication.</li>
-      </ul>
-    `
-  },
+4:{
+title:"Sample Arrangement",
+content:`
+<p>
+Buyers may enquire about product samples before proceeding
+with a larger order. We coordinate sample-related requirements
+with suppliers.
+</p>
+<ul>
+<li>Checking sample availability.</li>
+<li>Coordinating sample requirements with suppliers.</li>
+<li>Sharing sample price information.</li>
+<li>Coordinating courier and dispatch details.</li>
+<li>Communicating estimated delivery information.</li>
+</ul>`
+},
 
-  6: {
-    title: "Quality & Packaging",
-    content: `
-      <p>
-        We coordinate product checking and packaging
-        requirements according to the specifications agreed
-        with the buyer and supplier.
-      </p>
-      <ul>
-        <li>Coordination of product quantity and specifications.</li>
-        <li>Checking product details against agreed requirements.</li>
-        <li>Packaging requirement coordination.</li>
-        <li>Labelling information coordination, where applicable.</li>
-        <li>Third-party inspection coordination, if required.</li>
-      </ul>
-    `
-  },
+5:{
+title:"Order Management",
+content:`
+<p>
+We help coordinate buyer orders and communicate
+order-related information with the relevant suppliers.
+</p>
+<ul>
+<li>Recording product and quantity requirements.</li>
+<li>Coordinating order details with suppliers.</li>
+<li>Following up on order progress.</li>
+<li>Communicating relevant order updates.</li>
+<li>Coordinating order-related communication.</li>
+</ul>`
+},
 
-  7: {
-    title: "Export Documentation",
-    content: `
-      <p>
-        We coordinate export documentation requirements
-        for applicable shipments with the relevant authorised
-        professionals and service providers.
-      </p>
-      <ul>
-        <li>Commercial Invoice coordination.</li>
-        <li>Packing List coordination.</li>
-        <li>IEC and applicable export document information.</li>
-        <li>Shipping Bill and customs process coordination.</li>
-        <li>Coordination with authorised customs brokers when required.</li>
-      </ul>
-    `
-  },
+6:{
+title:"Quality & Packaging",
+content:`
+<p>
+We coordinate product checking and packaging requirements
+according to the specifications agreed with the buyer and supplier.
+</p>
+<ul>
+<li>Coordination of product quantity and specifications.</li>
+<li>Checking product details against agreed requirements.</li>
+<li>Packaging requirement coordination.</li>
+<li>Labelling information coordination, where applicable.</li>
+<li>Third-party inspection coordination, if required.</li>
+</ul>`
+},
 
-  8: {
-    title: "Shipping Coordination",
-    content: `
-      <p>
-        We coordinate shipping and logistics communication
-        to help buyers understand the available dispatch
-        and transportation arrangements.
-      </p>
-      <ul>
-        <li>Coordination with freight forwarders and logistics providers.</li>
-        <li>Sharing available shipping options.</li>
-        <li>Freight cost and estimated transit information.</li>
-        <li>Dispatch and shipment communication.</li>
-        <li>Sharing shipment updates when available.</li>
-      </ul>
-    `
-  }
+7:{
+title:"Export Documentation",
+content:`
+<p>
+We coordinate export documentation requirements for
+applicable shipments with the relevant authorised
+professionals and service providers.
+</p>
+<ul>
+<li>Commercial Invoice coordination.</li>
+<li>Packing List coordination.</li>
+<li>IEC and applicable export document information.</li>
+<li>Shipping Bill and customs process coordination.</li>
+<li>Coordination with authorised customs brokers when required.</li>
+</ul>`
+},
+
+8:{
+title:"Shipping Coordination",
+content:`
+<p>
+We coordinate shipping and logistics communication to help
+buyers understand the available dispatch and transportation
+arrangements.
+</p>
+<ul>
+<li>Coordination with freight forwarders and logistics providers.</li>
+<li>Sharing available shipping options.</li>
+<li>Freight cost and estimated transit information.</li>
+<li>Dispatch and shipment communication.</li>
+<li>Sharing shipment updates when available.</li>
+</ul>`
+}
 
 };
 
+const n = new URLSearchParams(window.location.search).get("service");
 
-const params = new URLSearchParams(window.location.search);
-const serviceNumber = params.get("service");
+if(n && services[n]){
 
-if(serviceNumber && services[serviceNumber]){
-
-  document.getElementById("servicesList").style.display = "none";
-  document.getElementById("serviceDetail").style.display = "block";
+  document.getElementById("servicesList").style.display="none";
+  document.getElementById("serviceDetail").style.display="block";
 
   document.getElementById("detailTitle").textContent =
-    services[serviceNumber].title;
+    services[n].title;
 
   document.getElementById("detailContent").innerHTML =
-    services[serviceNumber].content;
-
-}else{
-
-  document.getElementById("servicesList").style.display = "block";
-  document.getElementById("serviceDetail").style.display = "none";
+    services[n].content;
 
 }
+
 </script>
 
 </body>
