@@ -43,18 +43,24 @@ footer{background:#080d36;color:white;text-align:center;padding:22px 10px;margin
 </style>
 </head>
 <body>
+
 <header>
 <nav>
 <a href="index.html">Home</a>
-<a href="index.html#about">About</a>
-<a href="/products.html">Products</a>
+<a href="about.html">About</a>
+<a href="products.html">Products</a>
 <a href="services.html">Services</a>
 <a href="business-enquiries.html">Business Inquiry</a>
 <a href="contact-us.html">Contact Us</a>
 </nav>
+
 <div class="actions">
-<a class="wa" href="https://wa.me/919764409105" target="_blank" rel="noopener">WhatsApp</a>
-<a class="mail" href="#emailPanel" onclick="showEmailPanel(event)">Email Inquiry</a>
+<a class="wa" href="https://wa.me/919764409105" target="_blank" rel="noopener">
+<span aria-hidden="true">☎</span> WhatsApp
+</a>
+<a class="mail" href="#emailPanel" onclick="showEmailPanel(event)">
+<span aria-hidden="true">✉</span> Email Inquiry
+</a>
 </div>
 </header>
 
@@ -64,6 +70,7 @@ footer{background:#080d36;color:white;text-align:center;padding:22px 10px;margin
 <h2>Services</h2>
 <p>Reliable sourcing, coordination and export support for international buyers and business partners.</p>
 </div>
+
 <div class="grid">
 <a class="card" href="services.html?service=1"><small>SERVICE 01</small><h3>Product Sourcing</h3><p>Find products as per buyer requirements</p></a>
 <a class="card" href="services.html?service=2"><small>SERVICE 02</small><h3>Product Catalogue</h3><p>Explore products, designs and CI codes</p></a>
@@ -88,7 +95,8 @@ footer{background:#080d36;color:white;text-align:center;padding:22px 10px;margin
 
 <section id="emailPanel">
 <h2>Email Inquiry</h2>
-<p><strong>To:</strong> chandanhinge.international@gmail.com</p>
+<p><strong>To:</strong> inquiry@chandaninternational.com</p>
+
 <label for="emailSubject">Select Subject</label>
 <select id="emailSubject">
 <option value="">-- Select inquiry subject --</option>
@@ -103,8 +111,10 @@ footer{background:#080d36;color:white;text-align:center;padding:22px 10px;margin
 <option>Supplier Inquiry</option>
 <option>Other Business Inquiry</option>
 </select>
+
 <label for="emailMessage">Message</label>
 <textarea id="emailMessage" placeholder="Write your message here (optional)"></textarea>
+
 <button class="btn blue" onclick="openGmail()">Continue to Gmail Compose</button>
 </section>
 
@@ -112,7 +122,7 @@ footer{background:#080d36;color:white;text-align:center;padding:22px 10px;margin
 <strong>Chandan International</strong><br>
 Import • Export • Global Trade<br>
 WhatsApp: +91 97644 09105<br>
-Email: chandanhinge.international@gmail.com<br>
+Email: inquiry@chandaninternational.com<br>
 © 2026 Chandan International. All Rights Reserved.
 </footer>
 
@@ -127,6 +137,7 @@ const services={
 7:{title:"Export Documentation",html:`<p>We coordinate export documentation requirements for applicable shipments with relevant authorised professionals and service providers.</p><ul><li>Commercial Invoice coordination.</li><li>Packing List coordination.</li><li>IEC and applicable export document information.</li><li>Shipping Bill and customs process coordination.</li><li>Coordination with authorised customs brokers when required.</li></ul>`},
 8:{title:"Shipping Coordination",html:`<p>We coordinate shipping and logistics communication to help buyers understand available dispatch and transportation arrangements.</p><ul><li>Coordination with freight forwarders and logistics providers.</li><li>Sharing available shipping options.</li><li>Freight cost and estimated transit information.</li><li>Dispatch and shipment communication.</li><li>Sharing shipment updates when available.</li></ul>`}
 };
+
 const serviceNo=new URLSearchParams(location.search).get("service");
 if(serviceNo && services[serviceNo]){
  document.getElementById("serviceList").style.display="none";
@@ -134,17 +145,19 @@ if(serviceNo && services[serviceNo]){
  document.getElementById("detailTitle").textContent=services[serviceNo].title;
  document.getElementById("detailText").innerHTML=services[serviceNo].html;
 }
+
 function showEmailPanel(e){
  if(e)e.preventDefault();
  const panel=document.getElementById("emailPanel");
  panel.style.display="block";
  panel.scrollIntoView({behavior:"smooth",block:"center"});
 }
+
 function openGmail(){
  const subject=document.getElementById("emailSubject").value;
  const message=document.getElementById("emailMessage").value;
  if(!subject){alert("Please select an email subject.");return;}
- const url="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international%40gmail.com&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);
+ const url="https://mail.google.com/mail/?view=cm&fs=1&to=inquiry%40chandaninternational.com&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);
  window.open(url,"_blank","noopener");
 }
 </script>
