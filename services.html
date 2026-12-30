@@ -4,154 +4,797 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Chandan International | Services</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f6fc;color:#17233d}
-header{background:#080d36;border-bottom:5px solid #f5c400;padding:14px 3%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-nav,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-nav a{color:#fff;text-decoration:none;border:2px solid #d6a83b;border-radius:8px;padding:10px 13px;font-weight:bold;font-size:14px}
-nav a:hover{background:#d6a83b;color:#08103b}
-.actions a{color:#fff;text-decoration:none;padding:11px 16px;border-radius:25px;font-weight:bold}
-.wa{background:#159b42;border:2px solid white}
-.mail{background:#1766c5;border:2px solid white}
-.wrap{width:92%;max-width:1200px;margin:34px auto}
-.heading{text-align:center;margin-bottom:28px}
-.heading h1{font-size:32px;color:#071a55}
-.heading h2{font-size:28px;color:#087bd5;margin:7px 0 12px}
-.heading p{line-height:1.6;color:#555}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{min-height:140px;background:linear-gradient(135deg,#0645a0,#087bd5);color:#fff;border:2px solid #e0b33e;border-radius:13px;padding:22px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 5px 13px #0002}
-.card:hover{transform:translateY(-3px)}
-.card small{color:#ffdf63;font-weight:bold;margin-bottom:9px}
-.card h3{font-size:20px;margin-bottom:8px}
-.card p{font-size:14px;color:#eaf4ff}
-.detail{background:white;border-top:6px solid #087bd5;border-radius:14px;padding:30px;max-width:900px;margin:25px auto;box-shadow:0 5px 20px #0002}
-.detail h2{color:#0645a0;margin-bottom:18px}
-.detail p,.detail li{line-height:1.8;margin-bottom:9px}
-.btn{display:inline-block;text-decoration:none;color:white;background:#0645a0;padding:12px 18px;border-radius:7px;margin:12px 8px 0 0;border:0;cursor:pointer;font-weight:bold}
-.btn.green{background:#159b42}
-.btn.blue{background:#1766c5}
-footer{background:#080d36;color:white;text-align:center;padding:22px 10px;margin-top:40px;line-height:1.8;border-top:4px solid #e6b82e}
-#emailPanel{display:none;max-width:560px;margin:24px auto;background:#fff;padding:24px;border-radius:12px;box-shadow:0 5px 18px #0002}
-#emailPanel h2{color:#0645a0;margin-bottom:15px}
-#emailPanel label{display:block;font-weight:bold;margin:12px 0 6px}
-#emailPanel select,#emailPanel textarea{width:100%;padding:12px;border:1px solid #9aa8bd;border-radius:7px;font:inherit}
-#emailPanel textarea{min-height:95px;resize:vertical}
-@media(max-width:850px){header{justify-content:center}.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){nav{justify-content:center;width:100%}nav a{font-size:12px;padding:9px}.actions{width:100%;justify-content:center}.actions a{flex:1;text-align:center;font-size:13px}.grid{grid-template-columns:1fr}.heading h1{font-size:27px}.heading h2{font-size:24px}.detail{padding:20px 16px}}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#f3f6fc;
+  color:#17233d;
+}
+
+/* HEADER AND NAVIGATION */
+
+.header{
+  background:#080d36;
+  border-bottom:5px solid #f5c400;
+  padding:14px 3%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.navigation,
+.contact-buttons{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.navigation a{
+  color:white;
+  text-decoration:none;
+  border:2px solid #d6a83b;
+  border-radius:8px;
+  padding:10px 13px;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.navigation a:hover{
+  background:#d6a83b;
+  color:#08103b;
+}
+
+.contact-buttons a{
+  color:white;
+  text-decoration:none;
+  padding:11px 16px;
+  border-radius:25px;
+  font-weight:bold;
+}
+
+.whatsapp{
+  background:#159b42;
+  border:2px solid white;
+}
+
+.email{
+  background:#1766c5;
+  border:2px solid white;
+}
+
+/* MAIN SERVICES */
+
+.container{
+  width:92%;
+  max-width:1200px;
+  margin:34px auto;
+}
+
+.heading{
+  text-align:center;
+  margin-bottom:28px;
+}
+
+.heading h1{
+  font-size:32px;
+  color:#071a55;
+}
+
+.heading h2{
+  font-size:28px;
+  color:#087bd5;
+  margin:7px 0 12px;
+}
+
+.heading p{
+  line-height:1.6;
+  color:#555;
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.service-card{
+  min-height:140px;
+  background:linear-gradient(135deg,#0645a0,#087bd5);
+  color:white;
+  border:2px solid #e0b33e;
+  border-radius:13px;
+  padding:22px 14px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  box-shadow:0 5px 13px #0002;
+  transition:0.25s;
+}
+
+.service-card:hover{
+  transform:translateY(-4px);
+  background:linear-gradient(135deg,#082c78,#0798e8);
+}
+
+.service-card small{
+  color:#ffdf63;
+  font-weight:bold;
+  margin-bottom:9px;
+}
+
+.service-card h3{
+  font-size:20px;
+  margin-bottom:8px;
+}
+
+.service-card p{
+  font-size:14px;
+  color:#eaf4ff;
+}
+
+/* SERVICE DETAIL */
+
+.detail{
+  background:white;
+  border-top:6px solid #087bd5;
+  border-radius:14px;
+  padding:30px;
+  max-width:900px;
+  margin:25px auto;
+  box-shadow:0 5px 20px #0002;
+}
+
+.detail h2{
+  color:#0645a0;
+  margin-bottom:18px;
+}
+
+.detail p,
+.detail li{
+  line-height:1.8;
+  margin-bottom:9px;
+}
+
+.detail ul{
+  padding-left:22px;
+  margin-top:15px;
+}
+
+.btn{
+  display:inline-block;
+  text-decoration:none;
+  color:white;
+  background:#0645a0;
+  padding:12px 18px;
+  border-radius:7px;
+  margin:12px 8px 0 0;
+  border:0;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.btn.green{
+  background:#159b42;
+}
+
+.btn.blue{
+  background:#1766c5;
+}
+
+/* EMAIL INQUIRY FORM */
+
+#emailPanel{
+  display:none;
+  max-width:600px;
+  margin:25px auto;
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 5px 18px #0002;
+  border-top:5px solid #1766c5;
+}
+
+#emailPanel h2{
+  color:#0645a0;
+  margin-bottom:18px;
+}
+
+.email-address{
+  background:#edf4ff;
+  padding:12px;
+  border-radius:7px;
+  margin-bottom:15px;
+  overflow-wrap:anywhere;
+}
+
+#emailPanel label{
+  display:block;
+  font-weight:bold;
+  margin:14px 0 7px;
+}
+
+#emailPanel select,
+#emailPanel textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #9aa8bd;
+  border-radius:7px;
+  font:inherit;
+  background:white;
+}
+
+#emailPanel textarea{
+  min-height:110px;
+  resize:vertical;
+}
+
+#emailPanel button{
+  width:100%;
+  margin-top:18px;
+}
+
+/* FOOTER */
+
+.footer{
+  background:#080d36;
+  color:white;
+  text-align:center;
+  padding:22px 10px;
+  margin-top:40px;
+  line-height:1.8;
+  border-top:4px solid #e6b82e;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:850px){
+
+  .header{
+    justify-content:center;
+  }
+
+  .services-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:560px){
+
+  .navigation{
+    justify-content:center;
+    width:100%;
+  }
+
+  .navigation a{
+    font-size:12px;
+    padding:9px;
+  }
+
+  .contact-buttons{
+    width:100%;
+    justify-content:center;
+  }
+
+  .contact-buttons a{
+    flex:1;
+    text-align:center;
+    font-size:13px;
+  }
+
+  .services-grid{
+    grid-template-columns:1fr;
+  }
+
+  .heading h1{
+    font-size:27px;
+  }
+
+  .heading h2{
+    font-size:24px;
+  }
+
+  .detail{
+    padding:20px 16px;
+  }
+
+  #emailPanel{
+    padding:18px;
+  }
+
+}
 </style>
 </head>
+
 <body>
 
-<header>
-<nav>
+<!-- TOP NAVIGATION -->
+
+<header class="header">
+
+<nav class="navigation">
+
 <a href="index.html">Home</a>
+
 <a href="index.html#about">About</a>
+
 <a href="products.html">Products</a>
+
 <a href="services.html">Services</a>
+
 <a href="business-enquiries.html">Business Inquiry</a>
+
 <a href="contact-us.html">Contact Us</a>
+
 </nav>
-<div class="actions">
-<a class="wa" href="https://wa.me/919764409105" target="_blank" rel="noopener">WhatsApp</a>
-<a class="mail" href="#emailPanel" onclick="showEmailPanel(event)">Email Inquiry</a>
+
+<div class="contact-buttons">
+
+<a class="whatsapp"
+href="https://wa.me/919764409105"
+target="_blank"
+rel="noopener">
+☎ WhatsApp
+</a>
+
+<a class="email"
+href="#emailPanel"
+onclick="showEmailPanel(event)">
+✉ Email Inquiry
+</a>
+
 </div>
+
 </header>
 
-<main class="wrap" id="serviceList">
+
+<!-- SERVICES LIST -->
+
+<main class="container" id="serviceList">
+
 <div class="heading">
+
 <h1>Chandan International</h1>
+
 <h2>Services</h2>
-<p>Reliable sourcing, coordination and export support for international buyers and business partners.</p>
+
+<p>
+Reliable sourcing, coordination and export support
+for international buyers and business partners.
+</p>
+
 </div>
 
-<div class="grid">
-<a class="card" href="services.html?service=1"><small>SERVICE 01</small><h3>Product Sourcing</h3><p>Find products as per buyer requirements</p></a>
-<a class="card" href="services.html?service=2"><small>SERVICE 02</small><h3>Product Catalogue</h3><p>Explore products, designs and CI codes</p></a>
-<a class="card" href="services.html?service=3"><small>SERVICE 03</small><h3>Price Quotation</h3><p>Product pricing and commercial details</p></a>
-<a class="card" href="services.html?service=4"><small>SERVICE 04</small><h3>Sample Arrangement</h3><p>Sample availability and coordination</p></a>
-<a class="card" href="services.html?service=5"><small>SERVICE 05</small><h3>Order Management</h3><p>Order follow-up and supplier coordination</p></a>
-<a class="card" href="services.html?service=6"><small>SERVICE 06</small><h3>Quality &amp; Packaging</h3><p>Product checking and packaging coordination</p></a>
-<a class="card" href="services.html?service=7"><small>SERVICE 07</small><h3>Export Documentation</h3><p>Export documents and process coordination</p></a>
-<a class="card" href="services.html?service=8"><small>SERVICE 08</small><h3>Shipping Coordination</h3><p>Shipping and logistics coordination</p></a>
+<div class="services-grid">
+
+<a class="service-card"
+href="services.html?service=1">
+
+<small>SERVICE 01</small>
+<h3>Product Sourcing</h3>
+<p>Find products as per buyer requirements</p>
+
+</a>
+
+<a class="service-card"
+href="services.html?service=2">
+
+<small>SERVICE 02</small>
+<h3>Product Catalogue</h3>
+<p>Explore products, designs and CI codes</p>
+
+</a>
+
+<a class="service-card"
+href="services.html?service=3">
+
+<small>SERVICE 03</small>
+<h3>Price Quotation</h3>
+<p>Product pricing and commercial details</p>
+
+</a>
+
+<a class="service-card"
+href="services.html?service=4">
+
+<small>SERVICE 04</small>
+<h3>Sample Arrangement</h3>
+<p>Sample availability and coordination</p>
+
+</a>
+
+<a class="service-card"
+href="services.html?service=5">
+
+<small>SERVICE 05</small>
+<h3>Order Management</h3>
+<p>Order follow-up and supplier coordination</p>
+
+</a>
+
+<a class="service-card"
+href="services.html?service=6">
+
+<small>SERVICE 06</small>
+<h3>Quality &amp; Packaging</h3>
+<p>Product checking and packaging coordination</p>
+
+</a>
+
+<a class="service-card"
+href="services.html?service=7">
+
+<small>SERVICE 07</small>
+<h3>Export Documentation</h3>
+<p>Export documents and process coordination</p>
+
+</a>
+
+<a class="service-card"
+href="services.html?service=8">
+
+<small>SERVICE 08</small>
+<h3>Shipping Coordination</h3>
+<p>Shipping and logistics coordination</p>
+
+</a>
+
 </div>
+
 </main>
 
-<section class="wrap" id="serviceDetail" style="display:none">
+
+<!-- SERVICE DETAIL PAGE -->
+
+<section class="container"
+id="serviceDetail"
+style="display:none">
+
 <div class="detail">
+
 <h2 id="detailTitle"></h2>
+
 <div id="detailText"></div>
-<a class="btn" href="services.html">← Back to All Services</a>
-<a class="btn green" href="https://wa.me/919764409105" target="_blank" rel="noopener">WhatsApp Inquiry</a>
-<button class="btn blue" onclick="showEmailPanel()">Email Inquiry</button>
+
+<a class="btn"
+href="services.html">
+← Back to All Services
+</a>
+
+<a class="btn green"
+href="https://wa.me/919764409105"
+target="_blank"
+rel="noopener">
+WhatsApp Inquiry
+</a>
+
+<button class="btn blue"
+onclick="showEmailPanel()">
+Email Inquiry
+</button>
+
 </div>
+
 </section>
+
+
+<!-- EMAIL INQUIRY FORM -->
 
 <section id="emailPanel">
+
 <h2>Email Inquiry</h2>
-<p><strong>To:</strong> chandanhinge.international@gmail.com</p>
-<label for="emailSubject">Select Subject</label>
+
+<div class="email-address">
+<strong>To:</strong>
+inquiry@chandaninternational.com
+</div>
+
+<label for="emailSubject">
+Select Subject
+</label>
+
 <select id="emailSubject">
-<option value="">-- Select inquiry subject --</option>
+
+<option value="">
+-- Select inquiry subject --
+</option>
+
 <option>Product Inquiry</option>
+
 <option>Product Price Inquiry</option>
+
 <option>Product Catalogue Request</option>
+
 <option>Sample Request</option>
+
 <option>Bulk Order Inquiry</option>
+
 <option>Product Sourcing Inquiry</option>
+
 <option>Export Documentation Inquiry</option>
+
 <option>Shipping Coordination Inquiry</option>
+
 <option>Supplier Inquiry</option>
+
 <option>Other Business Inquiry</option>
+
 </select>
-<label for="emailMessage">Message</label>
-<textarea id="emailMessage" placeholder="Write your message here"></textarea>
-<button class="btn blue" onclick="openGmail()">Continue to Gmail Compose</button>
+
+<label for="emailMessage">
+Message
+</label>
+
+<textarea
+id="emailMessage"
+placeholder="Write your message here">
+</textarea>
+
+<button class="btn blue"
+onclick="openEmailCompose()">
+
+Continue to Email Compose
+
+</button>
+
 </section>
 
-<footer>
-<strong>Chandan International</strong><br>
-Import • Export • Global Trade<br>
-WhatsApp: +91 97644 09105<br>
-Email: chandanhinge.international@gmail.com<br>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<strong>Chandan International</strong>
+
+<br>
+
+Import • Export • Global Trade
+
+<br>
+
+WhatsApp: +91 97644 09105
+
+<br>
+
+Email: inquiry@chandaninternational.com
+
+<br>
+
 © 2026 Chandan International. All Rights Reserved.
+
 </footer>
 
+
 <script>
+
+/* SERVICE DETAILS */
+
 const services={
-1:{title:"Product Sourcing",html:`<p>Chandan International assists buyers in sourcing products from India according to their business requirements.</p><ul><li>Understanding buyer product requirements.</li><li>Coordinating with suitable Indian suppliers.</li><li>Checking product designs, models and availability.</li><li>Sharing relevant product options with buyers.</li><li>Supporting sourcing of bindis, tikli and artificial jewellery.</li></ul>`},
-2:{title:"Product Catalogue",html:`<p>We provide product information to help international buyers explore available Indian products and designs.</p><ul><li>Product photographs and design details.</li><li>Product names and model information.</li><li>Unique CI Product Codes for product identification.</li><li>Product categories including bindis, tikli and jewellery.</li><li>Catalogue information for buyer enquiries.</li></ul>`},
-3:{title:"Price Quotation",html:`<p>We coordinate product price enquiries based on the buyer's selected products and order requirements.</p><ul><li>Product-wise price information.</li><li>Quotation based on required quantity.</li><li>Supplier price coordination.</li><li>Packaging and other applicable cost details.</li><li>Commercial terms shared for buyer consideration.</li></ul>`},
-4:{title:"Sample Arrangement",html:`<p>Buyers may enquire about product samples before proceeding with a larger order.</p><ul><li>Checking sample availability.</li><li>Coordinating sample requirements with suppliers.</li><li>Sharing sample price information.</li><li>Coordinating courier and dispatch details.</li><li>Communicating estimated delivery information.</li></ul>`},
-5:{title:"Order Management",html:`<p>We help coordinate buyer orders and communicate order-related information with relevant suppliers.</p><ul><li>Recording product and quantity requirements.</li><li>Coordinating order details with suppliers.</li><li>Following up on order progress.</li><li>Communicating relevant order updates.</li><li>Coordinating order-related communication.</li></ul>`},
-6:{title:"Quality & Packaging",html:`<p>We coordinate product checking and packaging requirements according to specifications agreed with the buyer and supplier.</p><ul><li>Coordination of product quantity and specifications.</li><li>Checking product details against agreed requirements.</li><li>Packaging requirement coordination.</li><li>Labelling information coordination, where applicable.</li><li>Third-party inspection coordination, if required.</li></ul>`},
-7:{title:"Export Documentation",html:`<p>We coordinate export documentation requirements for applicable shipments with relevant authorised professionals and service providers.</p><ul><li>Commercial Invoice coordination.</li><li>Packing List coordination.</li><li>IEC and applicable export document information.</li><li>Shipping Bill and customs process coordination.</li><li>Coordination with authorised customs brokers when required.</li></ul>`},
-8:{title:"Shipping Coordination",html:`<p>We coordinate shipping and logistics communication to help buyers understand available dispatch and transportation arrangements.</p><ul><li>Coordination with freight forwarders and logistics providers.</li><li>Sharing available shipping options.</li><li>Freight cost and estimated transit information.</li><li>Dispatch and shipment communication.</li><li>Sharing shipment updates when available.</li></ul>`}
+
+1:{
+title:"Product Sourcing",
+html:`
+<p>
+Chandan International assists buyers in sourcing products
+from India according to their business requirements.
+</p>
+<ul>
+<li>Understanding buyer product requirements.</li>
+<li>Coordinating with suitable Indian suppliers.</li>
+<li>Checking product designs, models and availability.</li>
+<li>Sharing relevant product options with buyers.</li>
+<li>Supporting sourcing of bindis, tikli and artificial jewellery.</li>
+</ul>`
+},
+
+2:{
+title:"Product Catalogue",
+html:`
+<p>
+We provide product information to help international buyers
+explore available Indian products and designs.
+</p>
+<ul>
+<li>Product photographs and design details.</li>
+<li>Product names and model information.</li>
+<li>Unique CI Product Codes for product identification.</li>
+<li>Product categories including bindis, tikli and jewellery.</li>
+<li>Catalogue information for buyer enquiries.</li>
+</ul>`
+},
+
+3:{
+title:"Price Quotation",
+html:`
+<p>
+We coordinate product price enquiries based on the buyer's
+selected products and order requirements.
+</p>
+<ul>
+<li>Product-wise price information.</li>
+<li>Quotation based on required quantity.</li>
+<li>Supplier price coordination.</li>
+<li>Packaging and other applicable cost details.</li>
+<li>Commercial terms shared for buyer consideration.</li>
+</ul>`
+},
+
+4:{
+title:"Sample Arrangement",
+html:`
+<p>
+Buyers may enquire about product samples before proceeding
+with a larger order.
+</p>
+<ul>
+<li>Checking sample availability.</li>
+<li>Coordinating sample requirements with suppliers.</li>
+<li>Sharing sample price information.</li>
+<li>Coordinating courier and dispatch details.</li>
+<li>Communicating estimated delivery information.</li>
+</ul>`
+},
+
+5:{
+title:"Order Management",
+html:`
+<p>
+We help coordinate buyer orders and communicate
+order-related information with relevant suppliers.
+</p>
+<ul>
+<li>Recording product and quantity requirements.</li>
+<li>Coordinating order details with suppliers.</li>
+<li>Following up on order progress.</li>
+<li>Communicating relevant order updates.</li>
+<li>Coordinating order-related communication.</li>
+</ul>`
+},
+
+6:{
+title:"Quality & Packaging",
+html:`
+<p>
+We coordinate product checking and packaging requirements
+according to specifications agreed with the buyer and supplier.
+</p>
+<ul>
+<li>Coordination of product quantity and specifications.</li>
+<li>Checking product details against agreed requirements.</li>
+<li>Packaging requirement coordination.</li>
+<li>Labelling information coordination, where applicable.</li>
+<li>Third-party inspection coordination, if required.</li>
+</ul>`
+},
+
+7:{
+title:"Export Documentation",
+html:`
+<p>
+We coordinate export documentation requirements for
+applicable shipments with relevant authorised professionals
+and service providers.
+</p>
+<ul>
+<li>Commercial Invoice coordination.</li>
+<li>Packing List coordination.</li>
+<li>IEC and applicable export document information.</li>
+<li>Shipping Bill and customs process coordination.</li>
+<li>Coordination with authorised customs brokers when required.</li>
+</ul>`
+},
+
+8:{
+title:"Shipping Coordination",
+html:`
+<p>
+We coordinate shipping and logistics communication to help
+buyers understand available dispatch and transportation
+arrangements.
+</p>
+<ul>
+<li>Coordination with freight forwarders and logistics providers.</li>
+<li>Sharing available shipping options.</li>
+<li>Freight cost and estimated transit information.</li>
+<li>Dispatch and shipment communication.</li>
+<li>Sharing shipment updates when available.</li>
+</ul>`
+}
+
 };
 
-const serviceNo=new URLSearchParams(location.search).get("service");
+
+/* OPEN SERVICE DETAILS */
+
+const serviceNo =
+new URLSearchParams(window.location.search).get("service");
+
 if(serviceNo && services[serviceNo]){
- document.getElementById("serviceList").style.display="none";
- document.getElementById("serviceDetail").style.display="block";
- document.getElementById("detailTitle").textContent=services[serviceNo].title;
- document.getElementById("detailText").innerHTML=services[serviceNo].html;
+
+document.getElementById("serviceList").style.display="none";
+
+document.getElementById("serviceDetail").style.display="block";
+
+document.getElementById("detailTitle").textContent =
+services[serviceNo].title;
+
+document.getElementById("detailText").innerHTML =
+services[serviceNo].html;
+
 }
 
-function showEmailPanel(e){
- if(e)e.preventDefault();
- const panel=document.getElementById("emailPanel");
- panel.style.display="block";
- panel.scrollIntoView({behavior:"smooth",block:"center"});
+
+/* OPEN EMAIL FORM */
+
+function showEmailPanel(event){
+
+if(event){
+event.preventDefault();
 }
 
-function openGmail(){
- const subject=document.getElementById("emailSubject").value;
- const message=document.getElementById("emailMessage").value;
- if(!subject){alert("Please select an email subject.");return;}
- const url="https://mail.google.com/mail/?view=cm&fs=1&to=chandanhinge.international%40gmail.com&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);
- window.open(url,"_blank","noopener");
+const panel =
+document.getElementById("emailPanel");
+
+panel.style.display="block";
+
+panel.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
 }
+
+
+/* OPEN EMAIL COMPOSE */
+
+function openEmailCompose(){
+
+const subject =
+document.getElementById("emailSubject").value;
+
+const message =
+document.getElementById("emailMessage").value;
+
+if(!subject){
+
+alert("Please select an email subject.");
+
+return;
+
+}
+
+const emailAddress =
+"inquiry@chandaninternational.com";
+
+const composeURL =
+"https://mail.google.com/mail/?view=cm&fs=1&to="
++ encodeURIComponent(emailAddress)
++ "&su="
++ encodeURIComponent(subject)
++ "&body="
++ encodeURIComponent(message);
+
+window.open(composeURL,"_blank");
+
+}
+
 </script>
+
 </body>
 </html>
