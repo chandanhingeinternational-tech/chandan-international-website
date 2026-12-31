@@ -4,429 +4,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Traditional Tikli Collection | Chandan International</title>
 
 <style>
-*{
-box-sizing:border-box;
-}
-
+*{box-sizing:border-box}
 body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#fff8f5;
-color:#333;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff8f5;
+ color:#17233e;
 }
-
 header{
-background:#873b20;
-color:white;
-text-align:center;
-padding:12px 10px;
+ background:#080d25;
+ color:white;
+ border-bottom:3px solid #d5a43b;
 }
-
-header h1{
-font-size:25px;
-margin:0 0 5px;
+.header-main{
+ max-width:1450px;
+ margin:auto;
+ padding:8px 14px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
 }
-
-header p{
-font-size:13px;
-margin:0;
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ text-decoration:none;
 }
-
-main{
-max-width:1150px;
-margin:auto;
-padding:10px 15px;
+.brand-logo{
+ width:170px;
+ height:75px;
+ object-fit:contain;
+ background:white;
+ border-radius:8px;
+ padding:3px;
 }
-
-h2{
-text-align:center;
-color:#873b20;
-font-size:21px;
-margin:5px 0 8px;
+.brand-copy strong{
+ display:block;
+ font-size:15px;
+ color:white;
 }
-
-.intro{
-text-align:center;
-font-size:13px;
-color:#666;
-margin:0 0 12px;
+.brand-copy small{
+ display:block;
+ color:#e8c36a;
+ font-size:11px;
+ margin-top:5px;
+ font-weight:bold;
 }
-
-.model-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:14px;
+nav{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:3px;
 }
-
-.model-card{
-background:white;
-border-radius:10px;
-padding:8px;
-text-align:center;
-box-shadow:0 2px 9px rgba(0,0,0,0.12);
+nav a{
+ color:white;
+ text-decoration:none;
+ padding:9px 8px;
+ font-size:12px;
+ font-weight:bold;
+ border-radius:5px;
 }
-
-.model-card img{
-width:100%;
-height:190px;
-object-fit:contain;
-display:block;
-margin:auto;
-border-radius:7px;
-cursor:zoom-in;
+nav a:hover{
+ background:#d5a43b;
+ color:#10152c;
 }
-
-.model-card h3{
-font-size:16px;
-color:#873b20;
-margin:7px 0 3px;
+.dropdown{position:relative}
+.dropdown-menu{
+ display:none;
+ position:absolute;
+ top:100%;
+ left:0;
+ min-width:190px;
+ max-height:350px;
+ overflow:auto;
+ background:white;
+ border:1px solid #d5a43b;
+ border-radius:7px;
+ z-index:100;
 }
-
-/* CI PRODUCT CODE */
-
-.product-code{
-display:inline-block;
-background:#fff0e9;
-border:1px solid #ead1c5;
-border-radius:5px;
-padding:5px 9px;
-color:#873b20;
-font-size:11px;
-font-weight:bold;
-margin:5px 0 7px;
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu{display:block}
+.dropdown-menu a{
+ display:block;
+ color:#10245e;
+ padding:9px 12px;
 }
-
-/* PHOTO ZOOM LIGHTBOX */
-
-.lightbox{
-display:none;
-position:fixed;
-inset:0;
-z-index:9999;
-background:rgba(0,0,0,0.95);
-align-items:center;
-justify-content:center;
-padding:65px 15px 35px;
-overflow:hidden;
+.contact-buttons{
+ display:flex;
+ gap:6px;
+ flex-wrap:wrap;
 }
-
-.lightbox.active{
-display:flex;
+.contact-buttons a{
+ padding:10px;
+ border-radius:7px;
+ color:white;
+ text-decoration:none;
+ font-size:12px;
+ font-weight:bold;
 }
-
-.lightbox img{
-max-width:100%;
-max-height:100%;
-width:auto;
-height:auto;
-object-fit:contain;
-transform:scale(1);
-transform-origin:center center;
-transition:transform 0.2s ease;
-user-select:none;
--webkit-user-drag:none;
+.whatsapp{background:#128c45}
+.email{background:#1746a2}
+.hero{
+ background:linear-gradient(120deg,#160c1b,#2d111e,#160c1b);
+ color:white;
+ text-align:center;
+ padding:12px;
+ border-bottom:2px solid #d5a43b;
 }
-
-.zoom-controls{
-position:absolute;
-top:12px;
-left:50%;
-transform:translateX(-50%);
-display:flex;
-gap:10px;
-z-index:10001;
+.hero h1{
+ font-family:Georgia,serif;
+ font-size:29px;
+ margin:0;
 }
-
-.zoom-controls button,
-.lightbox-close{
-border:none;
-border-radius:8px;
-background:white;
-color:#873b20;
-font-size:22px;
-font-weight:bold;
-width:43px;
-height:43px;
-cursor:pointer;
-}
-
-.lightbox-close{
-position:absolute;
-top:12px;
-right:12px;
-font-size:28px;
-z-index:10002;
-}
-
-.zoom-hint{
-position:absolute;
-bottom:12px;
-left:0;
-width:100%;
-text-align:center;
-color:white;
-font-size:12px;
-pointer-events:none;
-}
-
-footer{
-background:#873b20;
-color:white;
-text-align:center;
-padding:10px;
-margin-top:12px;
-font-size:12px;
-}
-
-@media(max-width:600px){
-
-main{
-padding:8px;
-}
-
-.model-grid{
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:7px;
-}
-
-.model-card{
-padding:5px;
-}
-
-.model-card img{
-height:125px;
-}
-
-.model-card h3{
-font-size:11px;
-}
-
-header h1{
-font-size:19px;
-}
-
-h2{
-font-size:17px;
-}
-
-.intro{
-font-size:11px;
-}
-
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<h1>Traditional Tikli Collection</h1>
-<p>Chandan International | Traditional Indian Products</p>
-</header>
-
-<main>
-
-<h2>Traditional Tikli Models</h2>
-
-<p class="intro">
-Explore Our Beautiful Traditional Indian Tikli Collection
-</p>
-
-<div class="model-grid">
-
-<!-- 1 BRIDAL TIKLI -->
-
-<div class="model-card">
-<img src="Bridal%20Tikli%20Portrait.png"
-alt="Bridal Tikli Model"
-onclick="openZoom(this)">
-
-<h3>Bridal Tikli</h3>
-<p class="product-code">CI Product Code: CI-TT-001</p>
-</div>
-
-<!-- 2 CLASSIC ROUND TIKLI -->
-
-<div class="model-card">
-<img src="Classic%20Round%20Tikli%20Beauty%20Portrait.png"
-alt="Classic Round Tikli Model"
-onclick="openZoom(this)">
-
-<h3>Classic Round Tikli</h3>
-<p class="product-code">CI Product Code: CI-TT-002</p>
-</div>
-
-<!-- 3 DECORATIVE TIKLI -->
-
-<div class="model-card">
-<img src="Decorative%20Tikli%20Beauty%20Portrait.png"
-alt="Decorative Tikli Model"
-onclick="openZoom(this)">
-
-<h3>Decorative Tikli</h3>
-<p class="product-code">CI Product Code: CI-TT-003</p>
-</div>
-
-<!-- 4 FESTIVE TIKLI -->
-
-<div class="model-card">
-<img src="Delicate%20Festive%20Tikli%20Portrait.png"
-alt="Festive Tikli Model"
-onclick="openZoom(this)">
-
-<h3>Festive Tikli</h3>
-<p class="product-code">CI Product Code: CI-TT-004</p>
-</div>
-
-<!-- 5 FLORAL TIKLI -->
-
-<div class="model-card">
-<img src="Floral%20Tikli%20Beauty%20Portrait.png"
-alt="Floral Tikli Model"
-onclick="openZoom(this)">
-
-<h3>Floral Tikli</h3>
-<p class="product-code">CI Product Code: CI-TT-005</p>
-</div>
-
-<!-- 6 TRADITIONAL CHANDRAKOR -->
-
-<div class="model-card">
-<img
-src="./Traditional%20Chandrakor%20Tikli%20Portrait.png"
-alt="Traditional Chandrakor Tikli Model"
-loading="eager"
-onerror="this.onerror=null; this.alt='Image not found - check filename';"
-onclick="openZoom(this)">
-
-<h3>Traditional Chandrakor</h3>
-<p class="product-code">CI Product Code: CI-TT-006</p>
-</div>
-
-</div>
-
-</main>
-
-<!-- PHOTO ZOOM WINDOW -->
-
-<div class="lightbox" id="photoLightbox"
-onclick="closeZoom(event)">
-
-<button class="lightbox-close"
-type="button"
-onclick="closeZoom()"
-aria-label="Close">×</button>
-
-<div class="zoom-controls">
-
-<button type="button"
-onclick="changeZoom(-0.5)"
-aria-label="Zoom out">−</button>
-
-<button type="button"
-onclick="resetZoom()"
-aria-label="Reset zoom">↺</button>
-
-<button type="button"
-onclick="changeZoom(0.5)"
-aria-label="Zoom in">+</button>
-
-</div>
-
-<img id="zoomedPhoto"
-src=""
-alt="Zoomed Traditional Tikli Model"
-onclick="event.stopPropagation()">
-
-<div class="zoom-hint">
-Use + and − to zoom. Tap outside the photo or × to close.
-</div>
-
-</div>
-
-<footer>
-© Chandan International | Import • Export • Global Trade
-</footer>
-
-<script>
-
-let currentZoom = 1;
-
-function openZoom(photo){
-
-const lightbox = document.getElementById("photoLightbox");
-const zoomedPhoto = document.getElementById("zoomedPhoto");
-
-zoomedPhoto.src = photo.src;
-zoomedPhoto.alt = photo.alt;
-
-currentZoom = 1;
-zoomedPhoto.style.transform = "scale(1)";
-
-lightbox.classList.add("active");
-document.body.style.overflow = "hidden";
-
-}
-
-function changeZoom(amount){
-
-const zoomedPhoto = document.getElementById("zoomedPhoto");
-
-currentZoom = Math.min(4,Math.max(1,currentZoom + amount));
-
-zoomedPhoto.style.transform = "scale(" + currentZoom + ")";
-
-}
-
-function resetZoom(){
-
-currentZoom = 1;
-
-document.getElementById("zoomedPhoto").style.transform = "scale(1)";
-
-}
-
-function closeZoom(event){
-
-if(event && event.target !== document.getElementById("photoLightbox")){
-return;
-}
-
-document.getElementById("photoLightbox").classList.remove("active");
-document.getElementById("zoomedPhoto").src = "";
-document.body.style.overflow = "";
-
-currentZoom = 1;
-
-}
-
-document.addEventListener("keydown",function(event){
-
-const lightbox = document.getElementById("photoLightbox");
-
-if(!lightbox.classList.contains("active")){
-return;
-}
-
-if(event.key === "Escape"){
-closeZoom();
-}
-
-if(event.key === "+" || event.key === "="){
-changeZoom(0.5);
-}
-
-if(event.key === "-"){
-changeZoom(-0.5);
-}
-
-});
-
-</script>
-
-</body>
-</html>
+.hero
