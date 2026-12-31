@@ -4,45 +4,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Traditional Tikli | Chandan International</title>
+<title>Traditional Tikli Collection | Chandan International</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#222}
-header{background:#102b50;color:white;padding:16px 4%;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{width:65px;height:65px;object-fit:contain;background:white;border-radius:8px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f7fb;
+ color:#222;
+}
+header{
+ background:#102b50;
+ color:white;
+ padding:15px 4%;
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+.logo{
+ width:65px;
+ height:65px;
+ object-fit:contain;
+ background:white;
+ border-radius:8px;
+}
 .brand h1{margin:0;font-size:25px}
-.brand p{margin:5px 0 0;font-size:12px;letter-spacing:1.5px}
-nav{background:#173e6d;padding:13px 10px;text-align:center}
-nav a{color:white;text-decoration:none;margin:7px 12px;font-weight:bold;font-size:14px}
-nav a:hover{text-decoration:underline}
-.actions{text-align:center;padding:18px 8px}
-.btn{display:inline-block;padding:11px 17px;margin:5px;border-radius:6px;text-decoration:none;color:white;font-weight:bold}
+.brand p{margin:5px 0;font-size:12px;letter-spacing:1.5px}
+nav{
+ background:#173e6d;
+ padding:13px 8px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:7px 11px;
+ font-size:14px;
+ font-weight:bold;
+ display:inline-block;
+}
+.actions{text-align:center;padding:18px 5px}
+.btn{
+ display:inline-block;
+ padding:12px 18px;
+ margin:5px;
+ border-radius:6px;
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+}
 .whatsapp{background:#159b50}
 .email{background:#155a9b}
 .container{max-width:1150px;margin:auto;padding:15px}
-.breadcrumb{font-size:13px;color:#666;margin:10px 0 18px}
-h2{text-align:center;color:#173e6d;margin:15px 0 8px}
+.breadcrumb{font-size:13px;color:#666;margin:12px 0}
+h2{text-align:center;color:#173e6d;margin:20px 0 8px}
 .intro{text-align:center;color:#555;margin-bottom:25px}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.product{background:white;border-radius:10px;padding:13px;text-align:center;box-shadow:0 3px 12px #00000012}
-.product img{width:100%;height:280px;object-fit:contain;background:#f7f7f7;border-radius:7px;cursor:zoom-in}
-.product h3{font-size:17px;margin:12px 0 5px;color:#173e6d}
+.products{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:22px;
+}
+.product{
+ background:white;
+ padding:13px;
+ border-radius:10px;
+ text-align:center;
+ box-shadow:0 3px 12px #00000012;
+}
+.product img{
+ width:100%;
+ height:290px;
+ object-fit:contain;
+ background:#f7f7f7;
+ border-radius:7px;
+ cursor:zoom-in;
+}
+.product h3{color:#173e6d;font-size:17px;margin:12px 0 7px}
 .code{font-weight:bold;color:#b47700;font-size:15px}
 .page-nav{text-align:center;padding:25px 5px}
-.page-nav a{display:inline-block;background:#173e6d;color:white;text-decoration:none;padding:11px 20px;border-radius:6px;margin:5px}
-footer{background:#102b50;color:white;text-align:center;padding:20px;margin-top:25px;font-size:13px}
-
-/* Photo zoom viewer */
-#viewer{display:none;position:fixed;z-index:9999;inset:0;background:#000e;align-items:center;justify-content:center;flex-direction:column}
-#viewer img{max-width:90vw;max-height:75vh;object-fit:contain;transform:scale(1);cursor:grab;touch-action:none}
-.zoom-controls{margin:15px}
-.zoom-controls button,#close{border:0;border-radius:5px;padding:10px 15px;margin:4px;font-size:17px;cursor:pointer}
-#close{position:absolute;right:18px;top:15px}
+.page-nav a{
+ display:inline-block;
+ background:#173e6d;
+ color:white;
+ padding:12px 18px;
+ border-radius:6px;
+ text-decoration:none;
+ margin:5px;
+}
+footer{
+ background:#102b50;
+ color:white;
+ text-align:center;
+ padding:20px;
+ margin-top:25px;
+ font-size:13px;
+}
+#viewer{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:rgba(0,0,0,.94);
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ overflow:hidden;
+}
+#zoomImage{
+ max-width:90vw;
+ max-height:75vh;
+ object-fit:contain;
+ cursor:grab;
+ touch-action:none;
+}
+#close{
+ position:absolute;
+ right:18px;
+ top:15px;
+ padding:10px 15px;
+ border:0;
+ border-radius:5px;
+ font-size:20px;
+ cursor:pointer;
+}
+.zoom-controls{margin-top:18px}
+.zoom-controls button{
+ padding:11px 17px;
+ margin:4px;
+ border:0;
+ border-radius:5px;
+ font-size:18px;
+ cursor:pointer;
+}
 @media(max-width:750px){
- .products{grid-template-columns:repeat(2,1fr);gap:12px}
- .product img{height:210px}
- nav a{display:inline-block;margin:7px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .product img{height:220px}
+ header{flex-wrap:wrap}
 }
 @media(max-width:450px){
  .products{grid-template-columns:1fr}
@@ -77,12 +175,16 @@ footer{background:#102b50;color:white;text-align:center;padding:20px;margin-top:
 </div>
 
 <main class="container">
+
 <div class="breadcrumb">
 Home / Products / Traditional Tikli
 </div>
 
 <h2>Traditional Tikli Collection</h2>
-<p class="intro">Explore our traditional and designer Tikli collection. Contact us for product details and bulk orders.</p>
+<p class="intro">
+Explore our beautiful Traditional Tikli collection.
+Contact us for product details and bulk orders.
+</p>
 
 <div class="products">
 
@@ -93,31 +195,31 @@ Home / Products / Traditional Tikli
 </div>
 
 <div class="product">
-<img src="Classic Round Tikli Portrait.png" alt="Classic Round Tikli" onclick="openViewer(this)">
+<img src="Classic Round Tikli Beauty Portrait.png" alt="Classic Round Tikli" onclick="openViewer(this)">
 <h3>Classic Round Tikli</h3>
 <div class="code">CI-TT-002</div>
 </div>
 
 <div class="product">
-<img src="Decorative Tikli Portrait.png" alt="Decorative Tikli" onclick="openViewer(this)">
+<img src="Decorative Tikli Beauty Portrait.png" alt="Decorative Tikli" onclick="openViewer(this)">
 <h3>Decorative Tikli</h3>
 <div class="code">CI-TT-003</div>
 </div>
 
 <div class="product">
-<img src="Festive Tikli Portrait.png" alt="Festive Tikli" onclick="openViewer(this)">
+<img src="Delicate Festive Tikli Portrait.png" alt="Festive Tikli" onclick="openViewer(this)">
 <h3>Festive Tikli</h3>
 <div class="code">CI-TT-004</div>
 </div>
 
 <div class="product">
-<img src="Floral Tikli Portrait.png" alt="Floral Tikli" onclick="openViewer(this)">
+<img src="Floral Tikli Beauty Portrait.png" alt="Floral Tikli" onclick="openViewer(this)">
 <h3>Floral Tikli</h3>
 <div class="code">CI-TT-005</div>
 </div>
 
 <div class="product">
-<img src="Traditional Chandrakor Portrait.png" alt="Traditional Chandrakor" onclick="openViewer(this)">
+<img src="Traditional Chandrakor Tikli Portrait.png" alt="Traditional Chandrakor" onclick="openViewer(this)">
 <h3>Traditional Chandrakor</h3>
 <div class="code">CI-TT-006</div>
 </div>
@@ -130,6 +232,7 @@ Home / Products / Traditional Tikli
 <a href="earrings.html">Next →</a>
 <p>Page 8 of 11</p>
 </div>
+
 </main>
 
 <footer>
@@ -138,10 +241,10 @@ Home / Products / Traditional Tikli
 
 <div id="viewer" onclick="backgroundClose(event)">
 <button id="close" onclick="closeViewer()">✕</button>
-<img id="zoomImage" alt="Zoomed product photo">
+<img id="zoomImage" alt="Zoomed Traditional Tikli">
 <div class="zoom-controls">
-<button onclick="changeZoom(0.2)">＋</button>
-<button onclick="changeZoom(-0.2)">－</button>
+<button onclick="changeZoom(0.25)">＋</button>
+<button onclick="changeZoom(-0.25)">－</button>
 <button onclick="resetZoom()">Reset</button>
 </div>
 </div>
@@ -149,33 +252,53 @@ Home / Products / Traditional Tikli
 <script>
 const viewer=document.getElementById("viewer");
 const zoomImage=document.getElementById("zoomImage");
-let scale=1, posX=0, posY=0, dragging=false, startX=0, startY=0;
+
+let scale=1;
+let posX=0;
+let posY=0;
+let dragging=false;
+let startX=0;
+let startY=0;
 
 function openViewer(img){
  zoomImage.src=img.src;
  viewer.style.display="flex";
  resetZoom();
 }
-function closeViewer(){viewer.style.display="none"}
-function backgroundClose(e){if(e.target===viewer)closeViewer()}
+
+function closeViewer(){
+ viewer.style.display="none";
+}
+
+function backgroundClose(e){
+ if(e.target===viewer)closeViewer();
+}
+
 function changeZoom(amount){
  scale=Math.max(1,Math.min(4,scale+amount));
  applyZoom();
 }
+
 function resetZoom(){
- scale=1;posX=0;posY=0;applyZoom();
+ scale=1;
+ posX=0;
+ posY=0;
+ applyZoom();
 }
+
 function applyZoom(){
- zoomImage.style.transform=`translate(${posX}px,${posY}px) scale(${scale})`;
+ zoomImage.style.transform=
+ `translate(${posX}px,${posY}px) scale(${scale})`;
 }
-viewer.addEventListener("wheel",e=>{
+
+viewer.addEventListener("wheel",function(e){
  if(viewer.style.display==="flex"){
   e.preventDefault();
   changeZoom(e.deltaY<0?0.15:-0.15);
  }
 },{passive:false});
 
-zoomImage.addEventListener("pointerdown",e=>{
+zoomImage.addEventListener("pointerdown",function(e){
  if(scale<=1)return;
  dragging=true;
  startX=e.clientX-posX;
@@ -183,17 +306,25 @@ zoomImage.addEventListener("pointerdown",e=>{
  zoomImage.setPointerCapture(e.pointerId);
  zoomImage.style.cursor="grabbing";
 });
-zoomImage.addEventListener("pointermove",e=>{
+
+zoomImage.addEventListener("pointermove",function(e){
  if(!dragging)return;
  posX=e.clientX-startX;
  posY=e.clientY-startY;
  applyZoom();
 });
-zoomImage.addEventListener("pointerup",()=>{
+
+zoomImage.addEventListener("pointerup",function(){
  dragging=false;
  zoomImage.style.cursor="grab";
 });
-document.addEventListener("keydown",e=>{
+
+zoomImage.addEventListener("pointercancel",function(){
+ dragging=false;
+ zoomImage.style.cursor="grab";
+});
+
+document.addEventListener("keydown",function(e){
  if(e.key==="Escape")closeViewer();
 });
 </script>
