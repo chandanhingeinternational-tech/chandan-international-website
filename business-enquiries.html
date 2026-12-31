@@ -7,1374 +7,546 @@
 <title>Business Inquiry | Chandan International</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f3f6fc;
-    color: #17233e;
-}
-
-/* HEADER AND NAVIGATION */
-
-header {
-    background: #071c59;
-    padding: 18px 4%;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 3px 12px #0002;
-}
-
-.header-inner {
-    max-width: 1250px;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.logo {
-    color: white;
-    font-size: 21px;
-    font-weight: bold;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-    padding: 11px 13px;
-    border-radius: 5px;
-    transition: 0.2s;
-}
-
-nav a:hover,
-nav a.active {
-    background: #d5a43b;
-    color: #071c59;
-}
-
-/* HERO */
-
-.hero {
-    background: linear-gradient(120deg, #071c59, #1746a2);
-    color: white;
-    text-align: center;
-    padding: 48px 18px;
-}
-
-.hero h1 {
-    font-size: 35px;
-    margin-bottom: 13px;
-}
-
-.hero p {
-    font-size: 16px;
-    line-height: 1.7;
-}
-
-/* MAIN CONTAINER */
-
-.container {
-    max-width: 1050px;
-    margin: 40px auto;
-    padding: 0 18px;
-}
-
-.form-card {
-    background: white;
-    border-radius: 14px;
-    padding: 30px;
-    box-shadow: 0 5px 22px #00000012;
-    border-top: 5px solid #d5a43b;
-}
-
-.form-card h2 {
-    color: #09265d;
-    font-size: 27px;
-    margin-bottom: 9px;
-}
-
-.form-description {
-    color: #68758a;
-    margin-bottom: 22px;
-    line-height: 1.7;
-}
-
-/* BUYER / SUPPLIER SELECTOR */
-
-.type-selector {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 28px;
-}
-
-.type-button {
-    width: 100%;
-    min-height: 46px;
-    border: none;
-    border-radius: 7px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    color: white;
-    background: #aab3c2;
-    transition: 0.2s;
-}
-
-.type-button.buyer.active {
-    background: #1877d2;
-}
-
-.type-button.supplier.active {
-    background: #168a45;
-}
-
-/* FORM FIELDS */
-
-.section-title {
-    font-size: 18px;
-    color: #09265d;
-    margin: 22px 0 14px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 17px;
-}
-
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.field.full {
-    grid-column: 1 / -1;
-}
-
-label {
-    color: #24395d;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd3e1;
-    border-radius: 7px;
-    background: white;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    color: #26334a;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    outline: 2px solid #a9c4fa;
-    border-color: #1746a2;
-}
-
-textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-/* PRODUCT CATEGORY ROWS */
-
-.product-list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.product-row {
-    border: 1px solid #d7deeb;
-    border-radius: 9px;
-    padding: 15px;
-    background: #fbfcff;
-}
-
-.product-row h4 {
-    color: #09265d;
-    font-size: 15px;
-    margin-bottom: 10px;
-}
-
-.product-row select {
-    margin-bottom: 13px;
-}
-
-.code-heading {
-    font-size: 13px;
-    font-weight: bold;
-    color: #24395d;
-    margin-bottom: 10px;
-}
-
-.code-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
-}
-
-.code-option {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 9px;
-    border: 1px solid #dce3ef;
-    border-radius: 7px;
-    background: white;
-    cursor: pointer;
-    min-width: 0;
-}
-
-.code-option:hover {
-    border-color: #1877d2;
-    background: #f2f7ff;
-}
-
-.code-option input {
-    width: 16px;
-    height: 16px;
-    min-width: 16px;
-    margin: 0;
-    accent-color: #1877d2;
-}
-
-.code-text {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.code-id {
-    font-size: 12px;
-    font-weight: bold;
-    color: #09265d;
-}
-
-.code-name {
-    font-size: 11px;
-    color: #68758a;
-}
-
-/* ADD PRODUCT BUTTON */
-
-.add-product {
-    margin-top: 15px;
-    width: 100%;
-    min-height: 42px;
-    border: 1px dashed #1746a2;
-    border-radius: 7px;
-    background: #f2f6ff;
-    color: #1746a2;
-    font-weight: bold;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.add-product:hover {
-    background: #e5efff;
-}
-
-.add-product:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-/* TOTAL SUMMARY */
-
-.summary-box {
-    margin-top: 22px;
-    background: #f1f5fc;
-    border: 1px solid #dbe3f1;
-    border-radius: 9px;
-    padding: 18px;
-}
-
-.summary-box h3 {
-    color: #09265d;
-    font-size: 18px;
-    margin-bottom: 15px;
-}
-
-.summary-line {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 9px 0;
-    border-bottom: 1px solid #dbe3f1;
-    font-size: 14px;
-}
-
-.summary-line:last-of-type {
-    border-bottom: none;
-}
-
-.summary-line strong {
-    color: #09265d;
-}
-
-.total-line {
-    font-size: 16px;
-    font-weight: bold;
-    color: #168a45;
-    padding-top: 13px;
-}
-
-.summary-note {
-    color: #68758a;
-    font-size: 12px;
-    line-height: 1.5;
-    margin-top: 10px;
-}
-
-/* SEND INQUIRY BUTTONS */
-
-.send-title {
-    color: #09265d;
-    font-size: 19px;
-    margin-top: 25px;
-    margin-bottom: 12px;
-}
-
-.action-buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 10px;
-}
-
-.action-button {
-    width: 100%;
-    height: 44px;
-    min-width: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 7px;
-    border: none;
-    border-radius: 7px;
-    color: white;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    text-decoration: none;
-}
-
-.whatsapp-button {
-    background: #168a45;
-}
-
-.email-button {
-    background: #1877d2;
-}
-
-.action-button:hover {
-    filter: brightness(0.92);
-}
-
-.action-button svg {
-    width: 17px;
-    height: 17px;
-    flex-shrink: 0;
-}
-
-.form-note {
-    color: #68758a;
-    font-size: 12px;
-    line-height: 1.6;
-    margin-top: 13px;
-}
-
-.status-message {
-    margin-top: 12px;
-    font-size: 13px;
-    color: #c62828;
-}
-
-/* FOOTER */
-
-footer {
-    background: #071c59;
-    color: white;
-    text-align: center;
-    padding: 24px 15px;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media(max-width: 700px) {
-
-    header {
-        padding: 15px 10px;
-    }
-
-    .header-inner {
-        flex-direction: column;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 4px;
-    }
-
-    nav a {
-        padding: 9px 8px;
-        font-size: 12px;
-    }
-
-    .hero h1 {
-        font-size: 27px;
-    }
-
-    .container {
-        margin: 22px auto;
-        padding: 0 12px;
-    }
-
-    .form-card {
-        padding: 22px 15px;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .field.full {
-        grid-column: auto;
-    }
-
-    .code-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .type-selector {
-        gap: 8px;
-    }
-
-    .type-button {
-        font-size: 13px;
-    }
-
-    .action-buttons {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-    }
-
-    .action-button {
-        height: 44px;
-        font-size: 11px;
-        gap: 5px;
-        padding: 5px;
-    }
-
-    .action-button svg {
-        width: 15px;
-        height: 15px;
-    }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fc;color:#17233e}
+header{background:#071c59;padding:17px 4%;position:sticky;top:0;z-index:10}
+.header-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{color:white;font-size:21px;font-weight:bold}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;padding:10px;font-size:13px;font-weight:bold;border-radius:5px}
+nav a:hover,nav a.active{background:#d5a43b;color:#071c59}
+.hero{background:linear-gradient(120deg,#071c59,#1746a2);color:white;text-align:center;padding:40px 15px}
+.hero h1{font-size:32px;margin-bottom:12px}
+.hero p{line-height:1.7}
+.container{max-width:1000px;margin:30px auto;padding:0 15px}
+.form-card{background:white;border-radius:13px;padding:28px;box-shadow:0 5px 22px #00000012;border-top:5px solid #d5a43b}
+h2{color:#09265d;font-size:26px;margin-bottom:10px}
+.description{color:#68758a;line-height:1.6;margin-bottom:22px}
+.type-selector{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:25px}
+.type-button{padding:15px;border:0;border-radius:8px;color:white;background:#aab3c2;font-size:15px;font-weight:bold;cursor:pointer}
+.type-button.buyer.active{background:#1877d2}
+.type-button.supplier.active{background:#168a45}
+.section-title{font-size:18px;color:#09265d;margin:23px 0 14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:bold;color:#24395d}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd3e1;border-radius:7px;background:white;font-size:14px;color:#26334a}
+textarea{min-height:95px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #a9c4fa;border-color:#1746a2}
+.product-list{display:flex;flex-direction:column;gap:14px}
+.product-row{border:1px solid #d7deeb;border-radius:9px;padding:15px;background:#fbfcff}
+.product-row h4{color:#09265d;margin-bottom:12px}
+.product-row select{margin-bottom:12px}
+.code-heading{font-size:13px;font-weight:bold;color:#24395d;margin:8px 0}
+.code-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.code-option{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #dce3ef;border-radius:7px;background:white;cursor:pointer}
+.code-option input{width:16px;height:16px;flex-shrink:0;padding:0}
+.code-text{display:flex;flex-direction:column;gap:3px}
+.code-id{font-size:12px;font-weight:bold;color:#09265d}
+.code-name{font-size:11px;color:#68758a}
+.quantity-field{margin-top:13px;max-width:220px}
+.add-product{margin-top:15px;width:100%;min-height:44px;border:1px dashed #1746a2;border-radius:7px;background:#f2f6ff;color:#1746a2;font-weight:bold;font-size:14px;cursor:pointer}
+.add-product:disabled{opacity:.5;cursor:not-allowed}
+.summary-box{margin-top:22px;background:#f1f5fc;border:1px solid #dbe3f1;border-radius:9px;padding:18px}
+.summary-box h3{color:#09265d;margin-bottom:14px}
+.summary-line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #dbe3f1;font-size:14px}
+.summary-line strong{color:#09265d}
+.total-line{font-weight:bold;color:#168a45;border:0}
+.send-title{color:#09265d;font-size:19px;margin:25px 0 12px}
+.action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action-button{height:46px;border:0;border-radius:7px;color:white;font-weight:bold;font-size:14px;cursor:pointer}
+.whatsapp-button{background:#168a45}
+.email-button{background:#1877d2}
+.form-note{font-size:12px;color:#68758a;line-height:1.6;margin-top:12px}
+.status-message{color:#c62828;margin-top:10px;font-size:13px}
+footer{background:#071c59;color:white;text-align:center;padding:23px;line-height:1.8;font-size:13px}
+@media(max-width:700px){
+.header-inner{flex-direction:column}
+nav{justify-content:center}
+nav a{font-size:11px;padding:8px 6px}
+.hero h1{font-size:26px}
+.container{margin:18px auto;padding:0 10px}
+.form-card{padding:20px 13px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.code-grid{grid-template-columns:repeat(2,1fr)}
+.type-button{font-size:12px;padding:12px 5px}
+.action-buttons{gap:8px}
+.action-button{font-size:11px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- TOP NAVIGATION -->
-
 <header>
-    <div class="header-inner">
-
-        <div class="logo">CHANDAN INTERNATIONAL</div>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="consumer-products.html">Products</a>
-            <a href="services.html">Services</a>
-            <a href="business-enquiries.html" class="active">Inquiry</a>
-            <a href="contact-us.html">Contact Us</a>
-        </nav>
-
-    </div>
+<div class="header-inner">
+<div class="logo">CHANDAN INTERNATIONAL</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="consumer-products.html">Products</a>
+<a href="services.html">Services</a>
+<a href="business-enquiries.html" class="active">Business Inquiry</a>
+<a href="contact-us.html">Contact Us</a>
+</nav>
+</div>
 </header>
 
-<!-- HERO -->
-
 <section class="hero">
-    <h1>Business Inquiry</h1>
-
-    <p>
-        Welcome to Chandan International<br>
-        We welcome inquiries from International Buyers and Indian Suppliers.
-    </p>
+<h1>Business Inquiry</h1>
+<p>Welcome to Chandan International<br>
+Connecting Indian Products with International Markets</p>
 </section>
-
-<!-- MAIN FORM -->
 
 <div class="container">
-
 <section class="form-card">
 
-    <h2>Business Inquiry Form</h2>
+<h2>Business Inquiry Form</h2>
+<p class="description">Please select Buyer or Supplier and complete the inquiry form.</p>
 
-    <p class="form-description">
-        Please complete the form below to contact Chandan International.
-    </p>
-
-    <!-- BUYER / SUPPLIER SELECTOR -->
-
-    <div class="type-selector">
-
-        <button type="button"
-        class="type-button buyer active"
-        id="buyerButton"
-        onclick="setInquiryType('Buyer')">
-            Buyer Inquiry
-        </button>
-
-        <button type="button"
-        class="type-button supplier"
-        id="supplierButton"
-        onclick="setInquiryType('Supplier')">
-            Supplier Inquiry
-        </button>
-
-    </div>
-
-    <form id="businessForm">
-
-        <!-- CONTACT DETAILS -->
-
-        <h3 class="section-title">Contact Details</h3>
-
-        <div class="form-grid">
-
-            <div class="field">
-                <label for="name">Full Name *</label>
-                <input type="text" id="name"
-                placeholder="Enter your full name" required>
-            </div>
-
-            <div class="field">
-                <label for="company">Company Name (Optional)</label>
-                <input type="text" id="company"
-                placeholder="Enter company name">
-            </div>
-
-            <div class="field">
-                <label for="email">Email Address *</label>
-                <input type="email" id="email"
-                placeholder="Enter your email address" required>
-            </div>
-
-            <div class="field">
-                <label for="phone">WhatsApp / Phone Number *</label>
-                <input type="tel" id="phone"
-                placeholder="Country code and phone number" required>
-            </div>
-
-            <div class="field">
-                <label for="country">Country *</label>
-                <input type="text" id="country"
-                placeholder="Enter your country" required>
-            </div>
-
-            <div class="field">
-                <label for="subject">Inquiry Subject *</label>
-                <select id="subject" required>
-                    <option value="">Select Inquiry Subject</option>
-                </select>
-            </div>
-
-        </div>
-
-        <!-- PRODUCT DETAILS -->
-
-        <h3 class="section-title">Product Details</h3>
-
-        <div class="product-list" id="productList">
-
-        </div>
-
-        <button type="button"
-        class="add-product"
-        id="addProductButton"
-        onclick="addProductRow()">
-            + Add Another Product
-        </button>
-
-        <!-- TOTAL PRODUCT SUMMARY -->
-
-        <div class="summary-box">
-
-            <h3>Total Product Summary</h3>
-
-            <div class="summary-line">
-                <span>Total Product Category</span>
-                <strong id="totalCategories">0</strong>
-            </div>
-
-            <div class="summary-line">
-                <span>Total CI Code Quantity</span>
-                <strong id="totalCodes">0</strong>
-            </div>
-
-            <div class="summary-line total-line">
-                <span>Total Product Quantity</span>
-                <strong id="totalQuantity">0</strong>
-            </div>
-
-            <p class="summary-note">
-                Total Product Quantity is automatically calculated
-                from the number of selected CI Codes.
-            </p>
-
-        </div>
-
-        <!-- MESSAGE -->
-
-        <h3 class="section-title">Your Message (Optional)</h3>
-
-        <div class="field">
-            <textarea id="message"
-            placeholder="Write your message here..."></textarea>
-        </div>
-
-        <!-- SEND INQUIRY -->
-
-        <h3 class="send-title">Send Inquiry</h3>
-
-        <div class="action-buttons">
-
-            <button type="button"
-            class="action-button whatsapp-button"
-            onclick="sendInquiry('whatsapp')">
-
-                <!-- PHONE ICON -->
-
-                <svg viewBox="0 0 24 24"
-                fill="none" stroke="white"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round">
-
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18
-                    2 19.79 19.79 0 0 1-8.63-3.07
-                    19.5 19.5 0 0 1-6-6A19.79
-                    19.79 0 0 1 2.12 4.18
-                    2 2 0 0 1 4.11 2h3a2 2 0 0 1
-                    2 1.72c.12.96.36 1.9.7 2.8
-                    a2 2 0 0 1-.45 2.11L8.09 9.91
-                    a16 16 0 0 0 6 6l1.27-1.27
-                    a2 2 0 0 1 2.11-.45
-                    c.9.34 1.84.58 2.8.7
-                    A2 2 0 0 1 22 16.92z"/>
-
-                </svg>
-
-                WhatsApp Inquiry
-
-            </button>
-
-            <button type="button"
-            class="action-button email-button"
-            onclick="sendInquiry('email')">
-
-                <!-- EMAIL ICON -->
-
-                <svg viewBox="0 0 24 24"
-                fill="none" stroke="white"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round">
-
-                    <rect x="2" y="4" width="20"
-                    height="16" rx="2"/>
-
-                    <path d="m22 7-10 6L2 7"/>
-
-                </svg>
-
-                Email Inquiry
-
-            </button>
-
-        </div>
-
-        <p class="form-note">
-            Your inquiry will open in WhatsApp or your email composer.
-            Please review and send your message.
-        </p>
-
-        <p class="status-message" id="statusMessage"
-        role="alert"></p>
-
-    </form>
-
-</section>
-
+<div class="type-selector">
+<button type="button" class="type-button buyer active" id="buyerButton" onclick="setInquiryType('Buyer')">BUYER INQUIRY</button>
+<button type="button" class="type-button supplier" id="supplierButton" onclick="setInquiryType('Supplier')">SUPPLIER INQUIRY</button>
 </div>
 
-<!-- FOOTER -->
+<form id="businessForm">
+
+<h3 class="section-title">Contact Details</h3>
+
+<div class="form-grid">
+<div class="field">
+<label for="name">Your Full Name *</label>
+<input id="name" required placeholder="Enter your full name">
+</div>
+
+<div class="field">
+<label for="company">Company Name</label>
+<input id="company" placeholder="Enter company name">
+</div>
+
+<div class="field">
+<label for="email">Email Address *</label>
+<input type="email" id="email" required placeholder="Enter your email address">
+</div>
+
+<div class="field">
+<label for="phone">Phone / WhatsApp Number *</label>
+<input type="tel" id="phone" required placeholder="Country code and phone number">
+</div>
+
+<div class="field">
+<label for="country">Country *</label>
+<input id="country" required placeholder="Enter your country">
+</div>
+
+<div class="field">
+<label for="subject">Inquiry Subject *</label>
+<select id="subject" required></select>
+</div>
+</div>
+
+<h3 class="section-title">Product Details</h3>
+<p class="form-note">Select a product category first. Its six CI Product Codes will then appear below.</p>
+
+<div class="product-list" id="productList"></div>
+
+<button type="button" class="add-product" id="addProductButton" onclick="addProductRow()" disabled>
++ Add Another Product
+</button>
+
+<div class="summary-box">
+<h3>Total Product Summary</h3>
+<div class="summary-line">
+<span>Total Product Category</span>
+<strong id="totalCategories">0</strong>
+</div>
+<div class="summary-line">
+<span>Total CI Code Quantity</span>
+<strong id="totalCodes">0</strong>
+</div>
+<div class="summary-line total-line">
+<span>Total Product Quantity</span>
+<strong id="totalQuantity">0</strong>
+</div>
+<p class="form-note">Quantity is calculated from the quantities entered for selected products.</p>
+</div>
+
+<h3 class="section-title">Your Message (Optional)</h3>
+<textarea id="message" placeholder="Write your message here..."></textarea>
+
+<h3 class="send-title">Send Inquiry</h3>
+<div class="action-buttons">
+<button type="button" class="action-button whatsapp-button" onclick="sendInquiry('whatsapp')">WhatsApp Inquiry</button>
+<button type="button" class="action-button email-button" onclick="sendInquiry('email')">Email Inquiry</button>
+</div>
+
+<p class="form-note">Please review your inquiry before sending it.</p>
+<p class="status-message" id="statusMessage"></p>
+
+</form>
+</section>
+</div>
 
 <footer>
-    <p>© Chandan International | Import • Export • Global Trade</p>
-    <p>India | Connecting Indian Products with International Markets</p>
+<p>© Chandan International | Import • Export • Global Trade</p>
+<p>India | Connecting Indian Products with International Markets</p>
 </footer>
 
 <script>
-
-/* BUSINESS CONTACT DETAILS */
-
 const BUSINESS_WHATSAPP = "919764409105";
 const BUSINESS_EMAIL = "chandanhinge.international@gmail.com";
 
-/* PRODUCT CATEGORIES AND CI CODES */
-
 const products = {
-
-    "Sticker Bindi": [
-        "CI-SB-001","CI-SB-002","CI-SB-003",
-        "CI-SB-004","CI-SB-005","CI-SB-006"
-    ],
-
-    "Plain Bindi": [
-        "CI-PB-001","CI-PB-002","CI-PB-003",
-        "CI-PB-004","CI-PB-005","CI-PB-006"
-    ],
-
-    "Velvet Bindi": [
-        "CI-VB-001","CI-VB-002","CI-VB-003",
-        "CI-VB-004","CI-VB-005","CI-VB-006"
-    ],
-
-    "Fancy Bindi": [
-        "CI-FB-001","CI-FB-002","CI-FB-003",
-        "CI-FB-004","CI-FB-005","CI-FB-006"
-    ],
-
-    "Bridal Stone Bindi": [
-        "CI-BS-001","CI-BS-002","CI-BS-003",
-        "CI-BS-004","CI-BS-005","CI-BS-006"
-    ],
-
-    "Chandra Kaur Tikli": [
-        "CI-CK-001","CI-CK-002","CI-CK-003",
-        "CI-CK-004","CI-CK-005","CI-CK-006"
-    ],
-
-    "Multicolour Bindi": [
-        "CI-MB-001","CI-MB-002","CI-MB-003",
-        "CI-MB-004","CI-MB-005","CI-MB-006"
-    ],
-
-    "Traditional Tikli": [
-        "CI-TT-001","CI-TT-002","CI-TT-003",
-        "CI-TT-004","CI-TT-005","CI-TT-006"
-    ],
-
-    "Earrings": [
-        "CI-AE-001","CI-AE-002","CI-AE-003",
-        "CI-AE-004","CI-AE-005","CI-AE-006"
-    ],
-
-    "Necklaces": [
-        "CI-AN-001","CI-AN-002","CI-AN-003",
-        "CI-AN-004","CI-AN-005","CI-AN-006"
-    ],
-
-    "Pendants": [
-        "CI-AP-001","CI-AP-002","CI-AP-003",
-        "CI-AP-004","CI-AP-005","CI-AP-006"
-    ]
-
+"Sticker Bindi":["CI-SB-001","CI-SB-002","CI-SB-003","CI-SB-004","CI-SB-005","CI-SB-006"],
+"Plain Bindi":["CI-PB-001","CI-PB-002","CI-PB-003","CI-PB-004","CI-PB-005","CI-PB-006"],
+"Velvet Bindi":["CI-VB-001","CI-VB-002","CI-VB-003","CI-VB-004","CI-VB-005","CI-VB-006"],
+"Fancy Bindi":["CI-FB-001","CI-FB-002","CI-FB-003","CI-FB-004","CI-FB-005","CI-FB-006"],
+"Bridal Stone Bindi":["CI-BS-001","CI-BS-002","CI-BS-003","CI-BS-004","CI-BS-005","CI-BS-006"],
+"Chandra Kaur Tikli":["CI-CK-001","CI-CK-002","CI-CK-003","CI-CK-004","CI-CK-005","CI-CK-006"],
+"Multicolour Bindi":["CI-MB-001","CI-MB-002","CI-MB-003","CI-MB-004","CI-MB-005","CI-MB-006"],
+"Traditional Tikli":["CI-TT-001","CI-TT-002","CI-TT-003","CI-TT-004","CI-TT-005","CI-TT-006"],
+"Earrings":["CI-AE-001","CI-AE-002","CI-AE-003","CI-AE-004","CI-AE-005","CI-AE-006"],
+"Necklaces":["CI-AN-001","CI-AN-002","CI-AN-003","CI-AN-004","CI-AN-005","CI-AN-006"],
+"Pendants":["CI-AP-001","CI-AP-002","CI-AP-003","CI-AP-004","CI-AP-005","CI-AP-006"]
 };
-
-/* PRODUCT MODEL NAMES */
 
 const productNames = {
-
-    "CI-CK-001": "Traditional Chandra Kor",
-    "CI-CK-002": "Stone Chandra Kor",
-    "CI-CK-003": "Gold-Tone Chandra Kor",
-    "CI-CK-004": "Red Chandra Kor",
-    "CI-CK-005": "Designer Chandra Kor",
-    "CI-CK-006": "Bridal Chandra Kor",
-
-    "CI-MB-001": "Blue Bindi",
-    "CI-MB-002": "Red & Maroon Bindi",
-    "CI-MB-003": "Green Bindi",
-    "CI-MB-004": "Multicolor Designer Bindi",
-    "CI-MB-005": "Rainbow Bindi",
-    "CI-MB-006": "Yellow & Golden Bindi",
-
-    "CI-TT-001": "Bridal Tikli",
-    "CI-TT-002": "Classic Round Tikli",
-    "CI-TT-003": "Decorative Tikli",
-    "CI-TT-004": "Festive Tikli",
-    "CI-TT-005": "Floral Tikli",
-    "CI-TT-006": "Traditional Chandrakor",
-
-    "CI-AE-001": "Bridal Earrings",
-    "CI-AE-002": "Jhumka Earrings",
-    "CI-AE-003": "Party Wear Earrings",
-    "CI-AE-004": "Stud Earrings",
-    "CI-AE-005": "Hoop Earrings",
-    "CI-AE-006": "Traditional Earrings",
-
-    "CI-AN-001": "Traditional Necklace",
-    "CI-AN-002": "Stone Necklace",
-    "CI-AN-003": "Party Wear Necklace",
-    "CI-AN-004": "Bridal Necklace",
-    "CI-AN-005": "Beaded Necklace",
-    "CI-AN-006": "Fashion Necklace Set",
-
-    "CI-AP-001": "Traditional Pendant",
-    "CI-AP-002": "Stone Pendant",
-    "CI-AP-003": "Designer Pendant",
-    "CI-AP-004": "Bridal Pendant",
-    "CI-AP-005": "Fashion Pendant",
-    "CI-AP-006": "Traditional Pendant Set"
-
+"CI-CK-001":"Traditional Chandra Kor",
+"CI-CK-002":"Stone Chandra Kor",
+"CI-CK-003":"Gold-Tone Chandra Kor",
+"CI-CK-004":"Red Chandra Kor",
+"CI-CK-005":"Designer Chandra Kor",
+"CI-CK-006":"Bridal Chandra Kor",
+"CI-MB-001":"Blue Bindi",
+"CI-MB-002":"Red & Maroon Bindi",
+"CI-MB-003":"Green Bindi",
+"CI-MB-004":"Multicolor Designer Bindi",
+"CI-MB-005":"Rainbow Bindi",
+"CI-MB-006":"Yellow & Golden Bindi",
+"CI-TT-001":"Bridal Tikli",
+"CI-TT-002":"Classic Round Tikli",
+"CI-TT-003":"Decorative Tikli",
+"CI-TT-004":"Festive Tikli",
+"CI-TT-005":"Floral Tikli",
+"CI-TT-006":"Traditional Chandrakor",
+"CI-AE-001":"Bridal Earrings",
+"CI-AE-002":"Jhumka Earrings",
+"CI-AE-003":"Party Wear Earrings",
+"CI-AE-004":"Stud Earrings",
+"CI-AE-005":"Hoop Earrings",
+"CI-AE-006":"Traditional Earrings",
+"CI-AN-001":"Traditional Necklace",
+"CI-AN-002":"Stone Necklace",
+"CI-AN-003":"Party Wear Necklace",
+"CI-AN-004":"Bridal Necklace",
+"CI-AN-005":"Beaded Necklace",
+"CI-AN-006":"Fashion Necklace Set",
+"CI-AP-001":"Traditional Pendant",
+"CI-AP-002":"Stone Pendant",
+"CI-AP-003":"Designer Pendant",
+"CI-AP-004":"Bridal Pendant",
+"CI-AP-005":"Fashion Pendant",
+"CI-AP-006":"Traditional Pendant Set"
 };
 
-/* INQUIRY TYPE */
-
 let inquiryType = "Buyer";
-
-function setInquiryType(type) {
-
-    inquiryType = type;
-
-    document.getElementById("buyerButton")
-        .classList.toggle("active", type === "Buyer");
-
-    document.getElementById("supplierButton")
-        .classList.toggle("active", type === "Supplier");
-
-    updateSubjects();
-
-}
-
-/* SUBJECT OPTIONS */
-
-function updateSubjects() {
-
-    const subject = document.getElementById("subject");
-
-    const buyerSubjects = [
-        "Product Inquiry",
-        "Product Price Inquiry",
-        "Sample Request",
-        "Bulk Order Inquiry",
-        "Product Catalogue",
-        "Other"
-    ];
-
-    const supplierSubjects = [
-        "Product Inquiry",
-        "Product Supply Offer",
-        "Wholesale Pricing",
-        "Manufacturing",
-        "Business Partnership",
-        "Other"
-    ];
-
-    const options = inquiryType === "Buyer"
-        ? buyerSubjects
-        : supplierSubjects;
-
-    subject.innerHTML =
-        '<option value="">Select Inquiry Subject</option>';
-
-    options.forEach(item => {
-
-        const option = document.createElement("option");
-        option.value = item;
-        option.textContent = item;
-        subject.appendChild(option);
-
-    });
-
-}
-
-/* CATEGORY OPTIONS */
-
-function getCategoryOptions() {
-
-    return Object.keys(products).map(category => {
-
-        return `<option value="${category}">
-            ${category}
-        </option>`;
-
-    }).join("");
-
-}
-
-/* ADD PRODUCT ROW */
-
 let rowCount = 0;
 
+const buyerSubjects = [
+"Product Inquiry","Product Price Inquiry","Sample Request",
+"Bulk Order Inquiry","Product Catalogue","Other"
+];
+
+const supplierSubjects = [
+"Product Supply Offer","Wholesale Pricing","Manufacturing",
+"Product Availability","Business Partnership","Other"
+];
+
+function setInquiryType(type) {
+inquiryType = type;
+document.getElementById("buyerButton").classList.toggle("active",type==="Buyer");
+document.getElementById("supplierButton").classList.toggle("active",type==="Supplier");
+updateSubjects();
+}
+
+function updateSubjects() {
+const subject = document.getElementById("subject");
+const options = inquiryType==="Buyer" ? buyerSubjects : supplierSubjects;
+subject.innerHTML = '<option value="">Select Inquiry Subject</option>';
+options.forEach(item=>{
+const option=document.createElement("option");
+option.value=item;
+option.textContent=item;
+subject.appendChild(option);
+});
+}
+
+function getCategoryOptions() {
+return Object.keys(products).map(category=>
+`<option value="${category}">${category}</option>`
+).join("");
+}
+
 function addProductRow() {
+const list=document.getElementById("productList");
+const rows=list.querySelectorAll(".product-row");
 
-    const list = document.getElementById("productList");
+if(rows.length>=11) return;
 
-    if (list.children.length >= 11) {
-        return;
-    }
-
-    rowCount++;
-
-    const row = document.createElement("div");
-
-    row.className = "product-row";
-
-    row.dataset.row = rowCount;
-
-    row.innerHTML = `
-
-        <h4>Product Category ${rowCount}</h4>
-
-        <select class="category-select"
-        aria-label="Select product category">
-
-            <option value="">Select Product Category</option>
-
-            ${getCategoryOptions()}
-
-        </select>
-
-        <div class="code-area"></div>
-
-    `;
-
-    const select = row.querySelector(".category-select");
-
-    select.addEventListener("change", function() {
-
-        const selectedCategory = this.value;
-
-        const duplicate = Array.from(
-            document.querySelectorAll(".category-select")
-        ).some(other =>
-            other !== this &&
-            other.value === selectedCategory &&
-            selectedCategory !== ""
-        );
-
-        if (duplicate) {
-
-            alert("This category is already selected. Please choose another category.");
-
-            this.value = "";
-            row.querySelector(".code-area").innerHTML = "";
-
-            updateSummary();
-            return;
-
-        }
-
-        showCodes(row, selectedCategory);
-        updateCategoryLabels();
-        updateSummary();
-
-    });
-
-    list.appendChild(row);
-
-    updateCategoryLabels();
-    updateAddButton();
-
+if(rows.length) {
+const last=rows[rows.length-1];
+if(!last.querySelector(".category-select").value ||
+!last.querySelector(".code-checkbox:checked")) {
+alert("Please select a Product Category and at least one CI Code first.");
+return;
+}
 }
 
-/* SHOW CI CODES */
+rowCount++;
+const row=document.createElement("div");
+row.className="product-row";
 
-function showCodes(row, category) {
+row.innerHTML=`
+<h4>Product Category ${rowCount}</h4>
+<select class="category-select" required>
+<option value="">Select Product Category</option>
+${getCategoryOptions()}
+</select>
+<div class="code-area"></div>
+<div class="field quantity-field">
+<label>Product Quantity *</label>
+<input type="number" class="product-quantity" min="1" value="1" required>
+</div>
+`;
 
-    const area = row.querySelector(".code-area");
+const select=row.querySelector(".category-select");
 
-    area.innerHTML = "";
+select.addEventListener("change",()=>{
+const category=select.value;
+const duplicate=Array.from(document.querySelectorAll(".category-select"))
+.some(other=>other!==select && other.value===category && category!=="");
 
-    if (!category || !products[category]) {
-        updateSummary();
-        return;
-    }
-
-    const heading = document.createElement("p");
-
-    heading.className = "code-heading";
-    heading.textContent = "Select CI Codes";
-
-    area.appendChild(heading);
-
-    const grid = document.createElement("div");
-
-    grid.className = "code-grid";
-
-    products[category].forEach(code => {
-
-        const label = document.createElement("label");
-
-        label.className = "code-option";
-
-        const checkbox = document.createElement("input");
-
-        checkbox.type = "checkbox";
-        checkbox.value = code;
-        checkbox.className = "code-checkbox";
-
-        checkbox.addEventListener("change", updateSummary);
-
-        const text = document.createElement("span");
-
-        text.className = "code-text";
-
-        const codeId = document.createElement("span");
-
-        codeId.className = "code-id";
-        codeId.textContent = code;
-
-        const model = document.createElement("span");
-
-        model.className = "code-name";
-        model.textContent = productNames[code] || "Product Model";
-
-        text.appendChild(codeId);
-        text.appendChild(model);
-
-        label.appendChild(checkbox);
-        label.appendChild(text);
-
-        grid.appendChild(label);
-
-    });
-
-    area.appendChild(grid);
-
+if(duplicate) {
+alert("This product category is already selected. Please choose another category.");
+select.value="";
+row.querySelector(".code-area").innerHTML="";
+updateSummary();
+updateAddButton();
+return;
 }
 
-/* UPDATE CATEGORY LABELS */
+showCodes(row,category);
+updateSummary();
+updateAddButton();
+});
+
+row.querySelector(".product-quantity").addEventListener("input",updateSummary);
+
+list.appendChild(row);
+updateCategoryLabels();
+updateAddButton();
+updateSummary();
+}
+
+function showCodes(row,category) {
+const area=row.querySelector(".code-area");
+area.innerHTML="";
+if(!category) return;
+
+const heading=document.createElement("p");
+heading.className="code-heading";
+heading.textContent="Select CI Product Codes";
+area.appendChild(heading);
+
+const grid=document.createElement("div");
+grid.className="code-grid";
+
+products[category].forEach(code=>{
+const label=document.createElement("label");
+label.className="code-option";
+
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";
+checkbox.className="code-checkbox";
+checkbox.value=code;
+checkbox.addEventListener("change",()=>{
+updateSummary();
+updateAddButton();
+});
+
+const text=document.createElement("span");
+text.className="code-text";
+
+const id=document.createElement("span");
+id.className="code-id";
+id.textContent=code;
+
+const name=document.createElement("span");
+name.className="code-name";
+name.textContent=productNames[code]||"Product Model";
+
+text.appendChild(id);
+text.appendChild(name);
+label.appendChild(checkbox);
+label.appendChild(text);
+grid.appendChild(label);
+});
+
+area.appendChild(grid);
+}
 
 function updateCategoryLabels() {
-
-    document.querySelectorAll(".product-row").forEach((row, index) => {
-
-        row.querySelector("h4").textContent =
-            "Product Category " + (index + 1);
-
-    });
-
+document.querySelectorAll(".product-row").forEach((row,index)=>{
+row.querySelector("h4").textContent="Product Category "+(index+1);
+});
 }
-
-/* ADD BUTTON LIMIT */
 
 function updateAddButton() {
+const rows=Array.from(document.querySelectorAll(".product-row"));
+const button=document.getElementById("addProductButton");
 
-    const count =
-        document.querySelectorAll(".product-row").length;
-
-    const button =
-        document.getElementById("addProductButton");
-
-    button.disabled = count >= 11;
-
-    button.textContent = count >= 11
-        ? "Maximum 11 Product Categories Selected"
-        : "+ Add Another Product";
-
+if(rows.length>=11) {
+button.disabled=true;
+button.textContent="Maximum 11 Product Categories Selected";
+return;
 }
 
-/* AUTOMATIC TOTAL CALCULATION */
+const last=rows[rows.length-1];
+const complete=last &&
+last.querySelector(".category-select").value &&
+last.querySelector(".code-checkbox:checked");
+
+button.disabled=!complete;
+button.textContent=complete
+? "+ Add Another Product"
+: "+ Add Another Product (Select Category and CI Code First)";
+}
 
 function updateSummary() {
+const rows=Array.from(document.querySelectorAll(".product-row"));
+let categories=0,codes=0,quantity=0;
 
-    const rows =
-        document.querySelectorAll(".product-row");
-
-    let categories = 0;
-    let codes = 0;
-
-    rows.forEach(row => {
-
-        const category =
-            row.querySelector(".category-select").value;
-
-        if (category) {
-            categories++;
-        }
-
-        codes += row.querySelectorAll(
-            ".code-checkbox:checked"
-        ).length;
-
-    });
-
-    document.getElementById("totalCategories")
-        .textContent = categories;
-
-    document.getElementById("totalCodes")
-        .textContent = codes;
-
-    document.getElementById("totalQuantity")
-        .textContent = codes;
-
+rows.forEach(row=>{
+if(row.querySelector(".category-select").value) categories++;
+codes+=row.querySelectorAll(".code-checkbox:checked").length;
+if(row.querySelector(".category-select").value) {
+quantity+=Number(row.querySelector(".product-quantity").value)||0;
 }
+});
 
-/* VALIDATE FORM */
+document.getElementById("totalCategories").textContent=categories;
+document.getElementById("totalCodes").textContent=codes;
+document.getElementById("totalQuantity").textContent=quantity;
+}
 
 function validateInquiry() {
+const fields=["name","email","phone","country","subject"];
 
-    const requiredFields = [
-        "name",
-        "email",
-        "phone",
-        "country",
-        "subject"
-    ];
-
-    for (const id of requiredFields) {
-
-        const field = document.getElementById(id);
-
-        if (!field.value.trim()) {
-
-            field.focus();
-
-            alert("Please complete all required contact details.");
-
-            return false;
-
-        }
-
-    }
-
-    const email = document.getElementById("email").value.trim();
-
-    const emailPattern =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
-
-        alert("Please enter a valid email address.");
-
-        document.getElementById("email").focus();
-
-        return false;
-
-    }
-
-    const rows =
-        document.querySelectorAll(".product-row");
-
-    if (!rows.length) {
-
-        alert("Please add a product category.");
-
-        return false;
-
-    }
-
-    let hasSelectedCode = false;
-
-    for (const row of rows) {
-
-        const category =
-            row.querySelector(".category-select").value;
-
-        const selectedCodes =
-            row.querySelectorAll(".code-checkbox:checked");
-
-        if (!category) {
-
-            alert("Please select a Product Category in every added row.");
-
-            row.querySelector(".category-select").focus();
-
-            return false;
-
-        }
-
-        if (selectedCodes.length === 0) {
-
-            alert("Please select at least one CI Code for " + category + ".");
-
-            return false;
-
-        }
-
-        hasSelectedCode = true;
-
-    }
-
-    if (!hasSelectedCode) {
-
-        alert("Please select at least one CI Code.");
-
-        return false;
-
-    }
-
-    return true;
-
+for(const id of fields) {
+const field=document.getElementById(id);
+if(!field.value.trim()) {
+alert("Please complete all required contact details.");
+field.focus();
+return false;
+}
 }
 
-/* COLLECT INQUIRY DETAILS */
+if(!document.getElementById("email").checkValidity()) {
+alert("Please enter a valid email address.");
+return false;
+}
+
+const rows=Array.from(document.querySelectorAll(".product-row"));
+
+if(!rows.length) {
+alert("Please select at least one product.");
+return false;
+}
+
+for(const row of rows) {
+const category=row.querySelector(".category-select");
+const codes=row.querySelectorAll(".code-checkbox:checked");
+const quantity=row.querySelector(".product-quantity");
+
+if(!category.value) {
+alert("Please select a Product Category in every product row.");
+category.focus();
+return false;
+}
+if(!codes.length) {
+alert("Please select at least one CI Product Code for "+category.value+".");
+return false;
+}
+if(!quantity.value || Number(quantity.value)<1) {
+alert("Please enter a valid product quantity.");
+quantity.focus();
+return false;
+}
+}
+return true;
+}
 
 function collectInquiryMessage() {
+const rows=Array.from(document.querySelectorAll(".product-row"));
+const details=[];
 
-    const name =
-        document.getElementById("name").value.trim();
+rows.forEach((row,index)=>{
+const category=row.querySelector(".category-select").value;
+const codes=Array.from(row.querySelectorAll(".code-checkbox:checked"))
+.map(box=>box.value+" - "+(productNames[box.value]||"Product Model"));
 
-    const company =
-        document.getElementById("company").value.trim();
+details.push(
+(index+1)+". "+category+
+"\nCI Product Codes:\n"+codes.join("\n")+
+"\nQuantity: "+row.querySelector(".product-quantity").value
+);
+});
 
-    const email =
-        document.getElementById("email").value.trim();
-
-    const phone =
-        document.getElementById("phone").value.trim();
-
-    const country =
-        document.getElementById("country").value.trim();
-
-    const subject =
-        document.getElementById("subject").value;
-
-    const message =
-        document.getElementById("message").value.trim();
-
-    const rows =
-        document.querySelectorAll(".product-row");
-
-    let productDetails = [];
-
-    rows.forEach((row, index) => {
-
-        const category =
-            row.querySelector(".category-select").value;
-
-        const selectedCodes = Array.from(
-            row.querySelectorAll(".code-checkbox:checked")
-        ).map(box => {
-
-            return box.value + " - " +
-                (productNames[box.value] || "Product Model");
-
-        });
-
-        productDetails.push(
-            (index + 1) + ". " + category +
-            "\nSelected CI Codes:\n" +
-            selectedCodes.join("\n")
-        );
-
-    });
-
-    const totalCategories =
-        document.querySelectorAll(".product-row .category-select")
-        .length;
-
-    const selectedCategories = Array.from(
-        document.querySelectorAll(".category-select")
-    ).filter(select => select.value).length;
-
-    const totalCodes =
-        document.querySelectorAll(".code-checkbox:checked").length;
-
-    return [
-
-        "CHANDAN INTERNATIONAL",
-        "IMPORT • EXPORT • GLOBAL TRADE",
-        "--------------------------------",
-        "Inquiry Type: " + inquiryType,
-        "Full Name: " + name,
-        "Company Name: " + (company || "Not provided"),
-        "Email: " + email,
-        "Phone / WhatsApp: " + phone,
-        "Country: " + country,
-        "Inquiry Subject: " + subject,
-        "--------------------------------",
-        "PRODUCT DETAILS",
-        productDetails.join("\n\n"),
-        "--------------------------------",
-        "TOTAL PRODUCT SUMMARY",
-        "Total Product Category: " + selectedCategories,
-        "Total CI Code Quantity: " + totalCodes,
-        "Total Product Quantity: " + totalCodes,
-        "--------------------------------",
-        "Your Message: " + (message || "Not provided")
-
-    ].join("\n");
-
+return [
+"CHANDAN INTERNATIONAL",
+"IMPORT • EXPORT • GLOBAL TRADE",
+"------------------------------",
+"Inquiry Type: "+inquiryType,
+"Full Name: "+document.getElementById("name").value,
+"Company Name: "+(document.getElementById("company").value||"Not provided"),
+"Email: "+document.getElementById("email").value,
+"Phone / WhatsApp: "+document.getElementById("phone").value,
+"Country: "+document.getElementById("country").value,
+"Inquiry Subject: "+document.getElementById("subject").value,
+"------------------------------",
+"PRODUCT DETAILS",
+details.join("\n\n"),
+"------------------------------",
+"TOTAL PRODUCT SUMMARY",
+"Total Product Category: "+document.getElementById("totalCategories").textContent,
+"Total CI Code Quantity: "+document.getElementById("totalCodes").textContent,
+"Total Product Quantity: "+document.getElementById("totalQuantity").textContent,
+"------------------------------",
+"Message: "+(document.getElementById("message").value||"Not provided")
+].join("\n");
 }
-
-/* SEND WHATSAPP OR EMAIL */
 
 function sendInquiry(method) {
+if(!validateInquiry()) return;
 
-    if (!validateInquiry()) {
-        return;
-    }
+const message=collectInquiryMessage();
 
-    const message = collectInquiryMessage();
-
-    if (method === "whatsapp") {
-
-        const whatsappURL =
-            "https://wa.me/" + BUSINESS_WHATSAPP +
-            "?text=" + encodeURIComponent(message);
-
-        window.open(whatsappURL, "_blank");
-
-    } else {
-
-        const emailURL =
-            "https://mail.google.com/mail/?view=cm&fs=1" +
-            "&to=" + encodeURIComponent(BUSINESS_EMAIL) +
-            "&su=" + encodeURIComponent(
-                inquiryType + " - " +
-                document.getElementById("subject").value
-            ) +
-            "&body=" + encodeURIComponent(message);
-
-        window.open(emailURL, "_blank");
-
-    }
-
+if(method==="whatsapp") {
+const url="https://wa.me/"+BUSINESS_WHATSAPP+"?text="+encodeURIComponent(message);
+window.open(url,"_blank");
+} else {
+const url="https://mail.google.com/mail/?view=cm&fs=1"+
+"&to="+encodeURIComponent(BUSINESS_EMAIL)+
+"&su="+encodeURIComponent(inquiryType+" - "+document.getElementById("subject").value)+
+"&body="+encodeURIComponent(message);
+window.open(url,"_blank");
 }
-
-/* INITIALIZE FORM */
+}
 
 updateSubjects();
 addProductRow();
-
 </script>
 
 </body>
