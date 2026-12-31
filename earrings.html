@@ -4,526 +4,737 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Artificial Earrings | Chandan International</title>
+<title>Artificial Earrings Collection | Chandan International</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff8f5;
+ color:#17233e;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #fff8f5;
-    color: #333;
+/* HEADER */
+header{
+ background:#080d25;
+ color:white;
+ border-bottom:3px solid #d5a43b;
+}
+
+.header-main{
+ max-width:1450px;
+ margin:auto;
+ padding:8px 14px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ text-decoration:none;
+}
+
+.brand-logo{
+ width:190px;
+ height:82px;
+ object-fit:contain;
+ background:white;
+ border-radius:8px;
+ padding:3px;
+}
+
+.brand-copy strong{
+ display:block;
+ font-size:16px;
+ color:white;
+}
+
+.brand-copy small{
+ display:block;
+ color:#e8c36a;
+ font-size:11px;
+ margin-top:5px;
+ font-weight:bold;
 }
 
 /* NAVIGATION */
-
-nav {
-    background: #171717;
-    padding: 10px 4%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 48px;
+nav{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:3px;
 }
 
-nav strong {
-    color: #e8c58a;
-    font-size: 17px;
-    letter-spacing: 1px;
+nav a{
+ color:white;
+ text-decoration:none;
+ padding:9px 8px;
+ font-size:12px;
+ font-weight:bold;
+ border-radius:5px;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 18px;
-    font-size: 13px;
+nav a:hover{
+ background:#d5a43b;
+ color:#10152c;
 }
 
-/* COMPACT HEADER */
+.dropdown{position:relative}
 
-header {
-    background: linear-gradient(120deg, #18243e, #743b70);
-    color: white;
-    text-align: center;
-    padding: 9px 10px;
+.dropdown-menu{
+ display:none;
+ position:absolute;
+ top:100%;
+ left:0;
+ min-width:190px;
+ max-height:350px;
+ overflow:auto;
+ background:white;
+ border:1px solid #d5a43b;
+ border-radius:7px;
+ z-index:100;
+ box-shadow:0 5px 15px #0003;
 }
 
-header h1 {
-    font-size: 22px;
-    margin: 0;
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu{
+ display:block;
+}
+
+.dropdown-menu a{
+ display:block;
+ color:#10245e;
+ padding:9px 12px;
+}
+
+.dropdown-menu a:hover{
+ background:#eee5d0;
+ color:#713b32;
+}
+
+/* CONTACT BUTTONS */
+.contact-buttons{
+ display:flex;
+ gap:6px;
+ flex-wrap:wrap;
+}
+
+.contact-buttons a{
+ padding:10px 11px;
+ border-radius:7px;
+ color:white;
+ text-decoration:none;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.whatsapp{background:#128c45}
+.email{background:#1746a2}
+
+/* TITLE */
+.hero{
+ background:linear-gradient(120deg,#160c1b,#2d111e,#160c1b);
+ color:white;
+ text-align:center;
+ padding:10px;
+ border-bottom:2px solid #d5a43b;
+}
+
+.hero h1{
+ font-family:Georgia,serif;
+ font-size:30px;
+ margin:0;
+}
+
+.hero p{
+ margin:4px 0 0;
+ font-size:13px;
 }
 
 /* MAIN */
-
-main {
-    max-width: 1200px;
-    margin: auto;
-    padding: 10px 18px;
+main{
+ max-width:1500px;
+ margin:auto;
+ padding:12px 18px 20px;
 }
 
-h2 {
-    color: #743b70;
-    text-align: center;
-    font-size: 20px;
-    margin: 5px 0 12px;
+.breadcrumb{
+ background:#eee9ff;
+ padding:9px 12px;
+ border-radius:6px;
+ font-size:12px;
 }
 
-/* SIX MODEL GRID */
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px 18px;
+.breadcrumb a{
+ color:#10245e;
+ font-weight:bold;
+ text-decoration:none;
 }
 
-/* MODEL CARD */
-
-.card {
-    background: white;
-    border-radius: 10px;
-    overflow: hidden;
-    text-align: center;
-    box-shadow: 0 2px 9px rgba(0,0,0,0.12);
-    transition: transform 0.2s;
+.heading{
+ text-align:center;
+ margin:12px 0;
 }
 
-.card:hover {
-    transform: translateY(-3px);
+.heading h2{
+ font-size:27px;
+ margin:0 0 5px;
+ color:#10245e;
 }
 
-/* MODEL PHOTO */
-
-.card img {
-    display: block;
-    width: 100%;
-    height: 230px;
-    object-fit: contain;
-    object-position: center;
-    background: #ffffff;
-    cursor: zoom-in;
+.heading p{
+ font-size:13px;
+ color:#555;
 }
 
-/* MODEL NAME */
-
-.card h3 {
-    color: #743b70;
-    font-size: 16px;
-    margin: 7px 4px 5px;
+/* TOP BUTTONS */
+.top-controls{
+ display:grid;
+ grid-template-columns:1fr 2fr 1fr;
+ gap:12px;
+ align-items:center;
+ margin:12px 0 16px;
 }
 
-/* CI PRODUCT CODE */
-
-.product-code {
-    display: inline-block;
-    background: #f7edf7;
-    border: 1px solid #e5d4e7;
-    border-radius: 5px;
-    color: #743b70;
-    padding: 5px 9px;
-    font-size: 11px;
-    font-weight: bold;
-    margin: 3px 0 10px;
+.top-controls a{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ color:white;
+ font-weight:bold;
+ border-radius:8px;
 }
 
-/* PHOTO ZOOM */
-
-.lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: rgba(0,0,0,0.95);
-    align-items: center;
-    justify-content: center;
-    padding: 65px 15px 35px;
-    overflow: hidden;
+.back{
+ justify-self:start;
+ background:#a81722;
+ padding:7px 13px;
+ font-size:12px;
 }
 
-.lightbox.active {
-    display: flex;
+.next{
+ justify-self:end;
+ background:#128a35;
+ padding:7px 13px;
+ font-size:12px;
 }
 
-.lightbox img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    transform: scale(1);
-    transform-origin: center center;
-    transition: transform 0.2s ease;
-    user-select: none;
-    -webkit-user-drag: none;
+.inquiry{
+ background:#0753bd;
+ padding:10px 12px;
+ font-size:13px;
 }
 
-.zoom-controls {
-    position: absolute;
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 10px;
-    z-index: 10001;
+/* PRODUCT GRID */
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:18px;
 }
 
-.zoom-controls button,
-.lightbox-close {
-    border: none;
-    border-radius: 8px;
-    background: white;
-    color: #743b70;
-    font-size: 22px;
-    font-weight: bold;
-    width: 43px;
-    height: 43px;
-    cursor: pointer;
+.card{
+ background:white;
+ border:1px solid #dcd1cc;
+ border-radius:13px;
+ padding:10px;
+ text-align:center;
+ overflow:hidden;
+ box-shadow:0 3px 12px #00000016;
 }
 
-.lightbox-close {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    font-size: 28px;
-    z-index: 10002;
+.photo-frame{
+ width:100%;
+ height:440px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ background:#f5efec;
+ border-radius:10px;
 }
 
-.zoom-hint {
-    position: absolute;
-    bottom: 12px;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    color: white;
-    font-size: 12px;
-    pointer-events: none;
+.photo-frame img{
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:center center;
+ cursor:zoom-in;
 }
 
-/* ENQUIRY */
-
-.enquiry {
-    text-align: center;
-    padding: 12px;
-    margin-top: 15px;
-    background: #f0e7f5;
-    border-radius: 10px;
+.card h3{
+ display:inline-block;
+ margin:9px 0 5px;
+ background:#713b32;
+ color:white;
+ border:2px solid #d5a43b;
+ border-radius:22px;
+ padding:7px 15px;
+ font-size:14px;
 }
 
-.enquiry h2 {
-    margin: 0 0 5px;
+.product-code{
+ font-size:13px;
+ font-weight:bold;
+ color:#17233e;
+ margin:7px 0;
 }
 
-.enquiry p {
-    font-size: 13px;
-    margin: 5px;
+.card p{
+ font-size:12px;
+ color:#555;
+ margin:4px;
 }
 
-.button {
-    display: inline-block;
-    background: #743b70;
-    color: white;
-    padding: 9px 20px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 13px;
-    margin-top: 5px;
-}
-
-/* BACK LINK */
-
-.back-link {
-    text-align: center;
-    margin: 12px 0;
-}
-
-.back-link a {
-    color: #743b70;
-    font-weight: bold;
-    text-decoration: none;
-    font-size: 13px;
+.page-number{
+ text-align:center;
+ font-size:14px;
+ font-weight:bold;
+ margin:16px 0;
 }
 
 /* FOOTER */
+footer{
+ background:#09265d;
+ color:white;
+ text-align:center;
+ padding:12px;
+ font-size:12px;
+}
 
-footer {
-    background: #743b70;
-    color: white;
-    text-align: center;
-    padding: 10px;
-    font-size: 12px;
+/* ZOOM WINDOW */
+.lightbox{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.96);
+ z-index:99999;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ padding:70px 15px 45px;
+ touch-action:none;
+}
+
+.lightbox.active{display:flex}
+
+.zoom-image{
+ max-width:calc(100vw - 30px);
+ max-height:calc(100vh - 120px);
+ width:auto;
+ height:auto;
+ object-fit:contain;
+ transform-origin:center center;
+ cursor:grab;
+ user-select:none;
+ -webkit-user-select:none;
+ -webkit-user-drag:none;
+ touch-action:none;
+}
+
+.zoom-image.dragging{cursor:grabbing}
+
+.zoom-bar{
+ position:absolute;
+ top:12px;
+ left:50%;
+ transform:translateX(-50%);
+ display:flex;
+ gap:10px;
+ z-index:3;
+}
+
+.zoom-bar button,.close{
+ width:43px;
+ height:43px;
+ border:0;
+ border-radius:8px;
+ background:white;
+ color:#173b83;
+ font-size:24px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.close{
+ position:absolute;
+ right:12px;
+ top:12px;
+ z-index:4;
+}
+
+.zoom-hint{
+ position:absolute;
+ bottom:12px;
+ color:white;
+ font-size:12px;
+ text-align:center;
+ width:100%;
+ padding:0 8px;
 }
 
 /* TABLET */
-
-@media(max-width: 750px) {
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+@media(max-width:1000px){
+ .header-main{justify-content:center}
+ .brand{justify-content:center}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .photo-frame{height:380px}
 }
 
 /* MOBILE */
-
-@media(max-width: 480px) {
-    nav {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    nav a {
-        margin: 0 7px;
-    }
-
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-
-    .card img {
-        height: 125px;
-    }
-
-    .card h3 {
-        font-size: 14px;
-    }
-
-    main {
-        padding: 10px;
-    }
+@media(max-width:600px){
+ .header-main{flex-direction:column}
+ .brand-logo{width:145px;height:65px}
+ .brand-copy strong{font-size:13px}
+ nav{justify-content:center}
+ nav a{font-size:11px;padding:8px 6px}
+ .contact-buttons{width:100%;justify-content:center}
+ .contact-buttons a{flex:1;text-align:center}
+ main{padding:9px}
+ .heading h2{font-size:22px}
+ .top-controls{
+  grid-template-columns:auto 1fr auto;
+  gap:6px;
+ }
+ .back,.next{font-size:11px;padding:7px 9px}
+ .inquiry{font-size:11px;padding:9px 5px}
+ .grid{grid-template-columns:1fr}
+ .photo-frame{
+  height:auto;
+  aspect-ratio:4/5;
+  min-height:360px;
+  max-height:550px;
+ }
+ .card{padding:8px}
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-    <strong>CHANDAN INTERNATIONAL</strong>
+<header>
+<div class="header-main">
 
-    <div>
-        <a href="index.html">Home</a>
-        <a href="fashion-accessories.html">Products</a>
-        <a href="contact-us.html">Contact</a>
-    </div>
+<a class="brand" href="index.html">
+<img class="brand-logo"
+src="chandan-logo.jpg"
+alt="Chandan International Company Logo">
+
+<span class="brand-copy">
+<strong>CHANDAN INTERNATIONAL</strong>
+<small>IMPORT • EXPORT • GLOBAL TRADE</small>
+</span>
+</a>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+
+<div class="dropdown">
+<a href="consumer-products.html">Products ▼</a>
+
+<div class="dropdown-menu">
+<a href="consumer-products.html">All Products</a>
+<a href="sticker-bindi.html">Sticker Bindi</a>
+<a href="plain-bindi.html">Plain Bindi</a>
+<a href="velvet-bindi.html">Velvet Bindi</a>
+<a href="fancy-bindi.html">Fancy Bindi</a>
+<a href="bridal-stone-bindi.html">Bridal Stone Bindi</a>
+<a href="chandra-kor-tikli.html">Chandra Kor Tikli</a>
+<a href="multicolor-bindi.html">Multicolor Bindi</a>
+<a href="traditional-tikli.html">Traditional Tikli</a>
+<a href="earrings.html">Earrings</a>
+<a href="necklaces.html">Necklaces</a>
+<a href="pendants.html">Pendants</a>
+</div>
+</div>
+
+<a href="services.html">Services</a>
+<a href="business-enquiries.html">Business Inquiry</a>
+<a href="contact-us.html">Contact Us</a>
 </nav>
 
-<header>
-    <h1>Artificial Earrings Collection</h1>
+<div class="contact-buttons">
+<a class="whatsapp"
+href="https://wa.me/919764409105"
+target="_blank" rel="noopener">
+WhatsApp Inquiry
+</a>
+
+<a class="email"
+href="mailto:inquiry@chandaninternational.com?subject=Product%20Inquiry%20-%20Chandan%20International">
+Email Inquiry
+</a>
+</div>
+
+</div>
+
+<div class="hero">
+<h1>Artificial Earrings Collection</h1>
+<p>Chandan International | Indian Fashion Jewellery</p>
+</div>
 </header>
 
 <main>
 
+<div class="breadcrumb">
+<a href="index.html">Home</a> ›
+<a href="consumer-products.html">Products</a> ›
+<a href="fashion-accessories.html">Bindi & Jewellery</a> ›
+Earrings
+</div>
+
+<div class="heading">
 <h2>Our Earrings Collection</h2>
+<p>Explore traditional, bridal and party-wear artificial earrings.</p>
+</div>
+
+<div class="top-controls">
+<a class="back" href="traditional-tikli.html">← Back</a>
+
+<a class="inquiry" href="business-enquiries.html">
+✉ Send Business Inquiry
+</a>
+
+<a class="next" href="necklaces.html">Next →</a>
+</div>
 
 <div class="grid">
 
-<!-- 1. BRIDAL EARRINGS -->
+<div class="card">
+<div class="photo-frame">
+<img src="Elegant Bridal Jewelry Portrait.png"
+alt="Bridal Earrings" onclick="openZoom(this)">
+</div>
+<h3>Bridal Earrings</h3>
+<div class="product-code">CI Product Code: CI-AE-001</div>
+<p>Beautiful bridal earrings designs.</p>
+</div>
 
 <div class="card">
-    <img
-    src="Elegant%20Bridal%20Jewelry%20Portrait.png"
-    alt="Bridal Earrings Model"
-    onclick="openZoom(this)">
-
-    <h3>Bridal Earrings</h3>
-    <p class="product-code">CI Product Code: CI-AE-001</p>
+<div class="photo-frame">
+<img src="Elegant Jhumka Earrings Portrait.png"
+alt="Jhumka Earrings" onclick="openZoom(this)">
 </div>
-
-<!-- 2. JHUMKA EARRINGS -->
+<h3>Jhumka Earrings</h3>
+<div class="product-code">CI Product Code: CI-AE-002</div>
+<p>Traditional Indian jhumka designs.</p>
+</div>
 
 <div class="card">
-    <img
-    src="Elegant%20Jhumka%20Earrings%20Portrait.png"
-    alt="Jhumka Earrings Model"
-    onclick="openZoom(this)">
-
-    <h3>Jhumka Earrings</h3>
-    <p class="product-code">CI Product Code: CI-AE-002</p>
+<div class="photo-frame">
+<img src="Elegant Party Wear Earrings Portrait.png"
+alt="Party Wear Earrings" onclick="openZoom(this)">
 </div>
-
-<!-- 3. PARTY WEAR EARRINGS -->
+<h3>Party Wear Earrings</h3>
+<div class="product-code">CI Product Code: CI-AE-003</div>
+<p>Elegant earrings for special occasions.</p>
+</div>
 
 <div class="card">
-    <img
-    src="Elegant%20Party%20Wear%20Earrings%20Portrait.png"
-    alt="Party Wear Earrings Model"
-    onclick="openZoom(this)">
-
-    <h3>Party Wear Earrings</h3>
-    <p class="product-code">CI Product Code: CI-AE-003</p>
+<div class="photo-frame">
+<img src="Elegant Stud Earrings Portrait.png"
+alt="Stud Earrings" onclick="openZoom(this)">
 </div>
-
-<!-- 4. STUD EARRINGS -->
+<h3>Stud Earrings</h3>
+<div class="product-code">CI Product Code: CI-AE-004</div>
+<p>Beautiful modern stud designs.</p>
+</div>
 
 <div class="card">
-    <img
-    src="Elegant%20Stud%20Earrings%20Portrait.png"
-    alt="Stud Earrings Model"
-    onclick="openZoom(this)">
-
-    <h3>Stud Earrings</h3>
-    <p class="product-code">CI Product Code: CI-AE-004</p>
+<div class="photo-frame">
+<img src="Radiant Hoop Earrings Portrait.png"
+alt="Hoop Earrings" onclick="openZoom(this)">
 </div>
-
-<!-- 5. HOOP EARRINGS -->
+<h3>Hoop Earrings</h3>
+<div class="product-code">CI Product Code: CI-AE-005</div>
+<p>Stylish hoop earrings collection.</p>
+</div>
 
 <div class="card">
-    <img
-    src="Radiant%20Hoop%20Earrings%20Portrait.png"
-    alt="Hoop Earrings Model"
-    onclick="openZoom(this)">
-
-    <h3>Hoop Earrings</h3>
-    <p class="product-code">CI Product Code: CI-AE-005</p>
+<div class="photo-frame">
+<img src="Traditional Indian Earrings Elegance.png"
+alt="Traditional Earrings" onclick="openZoom(this)">
 </div>
-
-<!-- 6. TRADITIONAL EARRINGS -->
-
-<div class="card">
-    <img
-    src="Traditional%20Indian%20Earrings%20Elegance.png"
-    alt="Traditional Earrings Model"
-    onclick="openZoom(this)">
-
-    <h3>Traditional Earrings</h3>
-    <p class="product-code">CI Product Code: CI-AE-006</p>
+<h3>Traditional Earrings</h3>
+<div class="product-code">CI Product Code: CI-AE-006</div>
+<p>Classic traditional Indian earrings.</p>
 </div>
 
 </div>
 
-<div class="enquiry">
-
-    <h2>Wholesale Enquiries</h2>
-
-    <p>Contact us for bulk orders and international enquiries.</p>
-
-    <a class="button" href="business-enquiries.html">
-        Send Business Enquiry →
-    </a>
-
-</div>
-
-<div class="back-link">
-    <a href="fashion-accessories.html">
-        ← Back to Bindi & Jewellery
-    </a>
+<div class="page-number">
+Page 9 of 11 (Earrings)
 </div>
 
 </main>
 
-<!-- PHOTO ZOOM WINDOW -->
+<footer>
+© Chandan International | All Rights Reserved |
+Import • Export • Global Trade
+</footer>
 
-<div class="lightbox" id="photoLightbox"
-     onclick="closeZoom(event)">
+<!-- PHOTO ZOOM -->
+<div class="lightbox" id="lightbox">
 
-    <button class="lightbox-close"
-            type="button"
-            onclick="closeZoom()"
-            aria-label="Close">×</button>
+<button class="close" onclick="closeZoom()">×</button>
 
-    <div class="zoom-controls">
+<div class="zoom-bar">
+<button onclick="changeZoom(-0.25)">−</button>
+<button onclick="resetZoom()">↺</button>
+<button onclick="changeZoom(0.25)">+</button>
+</div>
 
-        <button type="button"
-                onclick="changeZoom(-0.5)"
-                aria-label="Zoom out">−</button>
+<img id="zoomImage" class="zoom-image"
+alt="Zoomed Earrings Photo" draggable="false">
 
-        <button type="button"
-                onclick="resetZoom()"
-                aria-label="Reset zoom">↺</button>
-
-        <button type="button"
-                onclick="changeZoom(0.5)"
-                aria-label="Zoom in">+</button>
-
-    </div>
-
-    <img id="zoomedPhoto"
-         src=""
-         alt="Zoomed Earrings Model"
-         onclick="event.stopPropagation()">
-
-    <div class="zoom-hint">
-        Use + and − to zoom. Tap outside the photo or × to close.
-    </div>
+<div class="zoom-hint">
+Mouse Wheel: Zoom In / Out |
+Hold Left Mouse Button: Drag Photo |
+Reset: ↺
+</div>
 
 </div>
 
-<footer>
-© Chandan International | Import • Export • Global Trade
-</footer>
-
 <script>
+const lightbox=document.getElementById("lightbox");
+const zoomImage=document.getElementById("zoomImage");
 
-let currentZoom = 1;
+let zoom=1;
+let panX=0;
+let panY=0;
+let dragging=false;
+let startX=0;
+let startY=0;
+let originX=0;
+let originY=0;
 
-function openZoom(photo) {
-
-    const lightbox = document.getElementById("photoLightbox");
-    const zoomedPhoto = document.getElementById("zoomedPhoto");
-
-    zoomedPhoto.src = photo.src;
-    zoomedPhoto.alt = photo.alt;
-
-    currentZoom = 1;
-    zoomedPhoto.style.transform = "scale(1)";
-
-    lightbox.classList.add("active");
-    document.body.style.overflow = "hidden";
+function applyTransform(){
+ zoomImage.style.transform=
+ `translate3d(${panX}px,${panY}px,0) scale(${zoom})`;
 }
 
-function changeZoom(amount) {
+function limitPan(){
+ if(zoom<=1){
+  panX=0;
+  panY=0;
+  return;
+ }
 
-    const zoomedPhoto = document.getElementById("zoomedPhoto");
+ const maxX=Math.max(0,
+ (zoomImage.offsetWidth*zoom-lightbox.clientWidth)/2);
 
-    currentZoom = Math.min(4, Math.max(1, currentZoom + amount));
+ const maxY=Math.max(0,
+ (zoomImage.offsetHeight*zoom-lightbox.clientHeight)/2);
 
-    zoomedPhoto.style.transform = "scale(" + currentZoom + ")";
+ panX=Math.max(-maxX,Math.min(maxX,panX));
+ panY=Math.max(-maxY,Math.min(maxY,panY));
 }
 
-function resetZoom() {
-
-    currentZoom = 1;
-
-    document.getElementById("zoomedPhoto").style.transform = "scale(1)";
+function openZoom(img){
+ zoomImage.src=img.src;
+ zoomImage.alt=img.alt;
+ zoom=1;
+ panX=0;
+ panY=0;
+ lightbox.classList.add("active");
+ document.body.style.overflow="hidden";
+ applyTransform();
 }
 
-function closeZoom(event) {
-
-    if (event && event.target !== document.getElementById("photoLightbox")) {
-        return;
-    }
-
-    document.getElementById("photoLightbox").classList.remove("active");
-    document.getElementById("zoomedPhoto").src = "";
-    document.body.style.overflow = "";
-
-    currentZoom = 1;
+function changeZoom(amount){
+ zoom=Math.max(1,Math.min(5,zoom+amount));
+ limitPan();
+ applyTransform();
 }
 
-document.addEventListener("keydown", function(event) {
+function resetZoom(){
+ zoom=1;
+ panX=0;
+ panY=0;
+ applyTransform();
+}
 
-    const lightbox = document.getElementById("photoLightbox");
+function closeZoom(){
+ lightbox.classList.remove("active");
+ zoomImage.src="";
+ document.body.style.overflow="";
+ zoom=1;
+ panX=0;
+ panY=0;
+ dragging=false;
+ zoomImage.classList.remove("dragging");
+}
 
-    if (!lightbox.classList.contains("active")) {
-        return;
-    }
-
-    if (event.key === "Escape") {
-        closeZoom();
-    }
-
-    if (event.key === "+" || event.key === "=") {
-        changeZoom(0.5);
-    }
-
-    if (event.key === "-") {
-        changeZoom(-0.5);
-    }
-
+lightbox.addEventListener("click",e=>{
+ if(e.target===lightbox)closeZoom();
 });
 
+/* MOUSE WHEEL ZOOM */
+lightbox.addEventListener("wheel",e=>{
+ if(!lightbox.classList.contains("active"))return;
+ e.preventDefault();
+ changeZoom(e.deltaY<0?0.25:-0.25);
+},{passive:false});
+
+/* MOUSE DRAG */
+zoomImage.addEventListener("pointerdown",e=>{
+ if(e.pointerType==="mouse"&&e.button!==0)return;
+ if(zoom<=1)return;
+
+ e.preventDefault();
+ dragging=true;
+
+ startX=e.clientX;
+ startY=e.clientY;
+ originX=panX;
+ originY=panY;
+
+ zoomImage.classList.add("dragging");
+ zoomImage.setPointerCapture(e.pointerId);
+});
+
+zoomImage.addEventListener("pointermove",e=>{
+ if(!dragging)return;
+
+ panX=originX+e.clientX-startX;
+ panY=originY+e.clientY-startY;
+
+ limitPan();
+ applyTransform();
+});
+
+function stopDrag(){
+ dragging=false;
+ zoomImage.classList.remove("dragging");
+}
+
+zoomImage.addEventListener("pointerup",stopDrag);
+zoomImage.addEventListener("pointercancel",stopDrag);
+zoomImage.addEventListener("lostpointercapture",stopDrag);
+
+zoomImage.addEventListener("dragstart",e=>{
+ e.preventDefault();
+});
+
+/* KEYBOARD */
+document.addEventListener("keydown",e=>{
+ if(!lightbox.classList.contains("active"))return;
+
+ if(e.key==="Escape")closeZoom();
+ if(e.key==="+"||e.key==="=")changeZoom(0.25);
+ if(e.key==="-")changeZoom(-0.25);
+ if(e.key==="0")resetZoom();
+});
 </script>
 
 </body>
