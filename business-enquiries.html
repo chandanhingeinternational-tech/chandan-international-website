@@ -289,65 +289,89 @@ return Object.keys(products).map(category=>
 ).join("");
 }
 
+
 function addProductRow() {
-const list=document.getElementById("productList");
-const rows=list.querySelectorAll(".product-row");
+const list = document.getElementById("productList");
+const rows = list.querySelectorAll(".product-row");
 
-if(rows.length>=11) return;
+if (rows.length >= 11) return;
 
-if(rows.length) {
-const last=rows[rows.length-1];
-if(!last.querySelector(".category-select").value ||
-!last.querySelector(".code-checkbox:checked")) {
+if (rows.length) {
+const last = rows[rows.length - 1];
+
+if (
+!last.querySelector(".category-select").value ||
+!last.querySelector(".code-checkbox:checked")
+) {
 alert("Please select a Product Category and at least one CI Code first.");
 return;
 }
 }
 
-rowCount++;
-const row=document.createElement("div");
-row.className="product-row";
+const row = document.createElement("div");
+row.className = "product-row";
 
-row.innerHTML=`
-<h4>Product Category ${rowCount}</h4>
+row.innerHTML = `
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+<h4 style="margin:0;">Product Category</h4>
+${rows.length > 0 ? '<button type="button" class="remove-product" style="background:#dc3545;color:white;border:0;border-radius:6px;padding:8px 15px;cursor:pointer;font-weight:bold;">Remove</button>' : ''}
+</div>
+
 <select class="category-select" required>
 <option value="">Select Product Category</option>
 ${getCategoryOptions()}
 </select>
+
 <div class="code-area"></div>
+
 <div class="field quantity-field">
 <label>Product Quantity *</label>
 <input type="number" class="product-quantity" min="1" value="1" required>
 </div>
 `;
 
-const select=row.querySelector(".category-select");
+const select = row.querySelector(".category-select");
 
-select.addEventListener("change",()=>{
-const category=select.value;
-const duplicate=Array.from(document.querySelectorAll(".category-select"))
-.some(other=>other!==select && other.value===category && category!=="");
+select.addEventListener("change", () => {
+const category = select.value;
 
-if(duplicate) {
+const duplicate = Array.from(
+document.querySelectorAll(".category-select")
+).some(other => other !== select && other.value === category && category !== "");
+
+if (duplicate) {
 alert("This product category is already selected. Please choose another category.");
-select.value="";
-row.querySelector(".code-area").innerHTML="";
+select.value = "";
+row.querySelector(".code-area").innerHTML = "";
 updateSummary();
 updateAddButton();
 return;
 }
 
-showCodes(row,category);
+showCodes(row, category);
 updateSummary();
 updateAddButton();
 });
 
-row.querySelector(".product-quantity").addEventListener("input",updateSummary);
+row.querySelector(".product-quantity").addEventListener("input", updateSummary);
+
+const removeButton = row.querySelector(".remove-product");
+
+if (removeButton) {
+removeButton.addEventListener("click", () => {
+row.remove();
+updateCategoryLabels();
+updateAddButton();
+updateSummary();
+});
+}
 
 list.appendChild(row);
 updateCategoryLabels();
 updateAddButton();
 updateSummary();
+}
+
 }
 
 function showCodes(row,category) {
@@ -397,11 +421,18 @@ grid.appendChild(label);
 area.appendChild(grid);
 }
 
+
 function updateCategoryLabels() {
-document.querySelectorAll(".product-row").forEach((row,index)=>{
-row.querySelector("h4").textContent="Product Category "+(index+1);
+const rows = document.querySelectorAll(".product-row");
+
+rows.forEach((row, index) => {
+row.querySelector("h4").textContent =
+"Product Category " + (index + 1);
 });
+
+rowCount = rows.length;
 }
+
 
 function updateAddButton() {
 const rows=Array.from(document.querySelectorAll(".product-row"));
