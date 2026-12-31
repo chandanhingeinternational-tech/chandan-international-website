@@ -4,138 +4,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Traditional Tikli Collection | Chandan International</title>
+<title>Traditional Tikli | Chandan International</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f5f7fb;
- color:#222;
-}
-header{
- background:#102b50;
- color:white;
- padding:15px 4%;
- display:flex;
- align-items:center;
- gap:15px;
-}
-.logo{
- width:65px;
- height:65px;
- object-fit:contain;
- background:white;
- border-radius:8px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#222}
+header{background:#102b50;color:white;padding:15px 4%;display:flex;align-items:center;gap:15px}
+.logo{width:65px;height:65px;object-fit:contain;background:white;border-radius:8px}
 .brand h1{margin:0;font-size:25px}
 .brand p{margin:5px 0;font-size:12px;letter-spacing:1.5px}
-nav{
- background:#173e6d;
- padding:13px 8px;
- text-align:center;
-}
-nav a{
- color:white;
- text-decoration:none;
- margin:7px 11px;
- font-size:14px;
- font-weight:bold;
- display:inline-block;
-}
+nav{background:#173e6d;padding:13px 8px;text-align:center}
+nav a{color:white;text-decoration:none;margin:7px 11px;font-size:14px;font-weight:bold;display:inline-block}
 .actions{text-align:center;padding:18px 5px}
-.btn{
- display:inline-block;
- padding:12px 18px;
- margin:5px;
- border-radius:6px;
- color:white;
- text-decoration:none;
- font-weight:bold;
-}
+.btn{display:inline-block;padding:12px 18px;margin:5px;border-radius:6px;color:white;text-decoration:none;font-weight:bold}
 .whatsapp{background:#159b50}
 .email{background:#155a9b}
 .container{max-width:1150px;margin:auto;padding:15px}
 .breadcrumb{font-size:13px;color:#666;margin:12px 0}
 h2{text-align:center;color:#173e6d;margin:20px 0 8px}
 .intro{text-align:center;color:#555;margin-bottom:25px}
-.products{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:22px;
-}
-.product{
- background:white;
- padding:13px;
- border-radius:10px;
- text-align:center;
- box-shadow:0 3px 12px #00000012;
-}
-.product img{
- width:100%;
- height:290px;
- object-fit:contain;
- background:#f7f7f7;
- border-radius:7px;
- cursor:zoom-in;
-}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.product{background:white;padding:13px;border-radius:10px;text-align:center;box-shadow:0 3px 12px #00000012}
+.product img{width:100%;height:290px;object-fit:contain;background:#f7f7f7;border-radius:7px;cursor:zoom-in}
 .product h3{color:#173e6d;font-size:17px;margin:12px 0 7px}
 .code{font-weight:bold;color:#b47700;font-size:15px}
 .page-nav{text-align:center;padding:25px 5px}
-.page-nav a{
- display:inline-block;
- background:#173e6d;
- color:white;
- padding:12px 18px;
- border-radius:6px;
- text-decoration:none;
- margin:5px;
-}
-footer{
- background:#102b50;
- color:white;
- text-align:center;
- padding:20px;
- margin-top:25px;
- font-size:13px;
-}
+.page-nav a{display:inline-block;background:#173e6d;color:white;padding:12px 18px;border-radius:6px;text-decoration:none;margin:5px}
+footer{background:#102b50;color:white;text-align:center;padding:20px;margin-top:25px;font-size:13px}
+
+/* ZOOM VIEWER */
 #viewer{
  display:none;
  position:fixed;
  inset:0;
- z-index:9999;
- background:rgba(0,0,0,.94);
+ z-index:99999;
+ background:rgba(0,0,0,.96);
  align-items:center;
  justify-content:center;
  flex-direction:column;
  overflow:hidden;
 }
+#imageArea{
+ width:100%;
+ height:78vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ touch-action:none;
+}
 #zoomImage{
  max-width:90vw;
  max-height:75vh;
+ width:auto;
+ height:auto;
  object-fit:contain;
- cursor:grab;
+ transform-origin:center center;
+ user-select:none;
+ -webkit-user-select:none;
+ -webkit-user-drag:none;
  touch-action:none;
+ cursor:grab;
 }
+#zoomImage.dragging{cursor:grabbing}
 #close{
  position:absolute;
- right:18px;
- top:15px;
- padding:10px 15px;
+ right:15px;
+ top:12px;
+ z-index:2;
  border:0;
  border-radius:5px;
- font-size:20px;
+ padding:10px 16px;
+ font-size:21px;
  cursor:pointer;
 }
-.zoom-controls{margin-top:18px}
+.zoom-controls{
+ position:absolute;
+ bottom:18px;
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ z-index:3;
+}
 .zoom-controls button{
- padding:11px 17px;
- margin:4px;
  border:0;
- border-radius:5px;
- font-size:18px;
+ border-radius:6px;
+ padding:12px 17px;
+ font-size:20px;
  cursor:pointer;
+ background:white;
+ color:#102b50;
+ font-weight:bold;
 }
 @media(max-width:750px){
  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -175,16 +134,10 @@ footer{
 </div>
 
 <main class="container">
-
-<div class="breadcrumb">
-Home / Products / Traditional Tikli
-</div>
+<div class="breadcrumb">Home / Products / Traditional Tikli</div>
 
 <h2>Traditional Tikli Collection</h2>
-<p class="intro">
-Explore our beautiful Traditional Tikli collection.
-Contact us for product details and bulk orders.
-</p>
+<p class="intro">Explore our beautiful Traditional Tikli collection. Contact us for product details and bulk orders.</p>
 
 <div class="products">
 
@@ -232,16 +185,15 @@ Contact us for product details and bulk orders.
 <a href="earrings.html">Next →</a>
 <p>Page 8 of 11</p>
 </div>
-
 </main>
 
-<footer>
-© 2026 Chandan International. All Rights Reserved.
-</footer>
+<footer>© 2026 Chandan International. All Rights Reserved.</footer>
 
-<div id="viewer" onclick="backgroundClose(event)">
+<div id="viewer">
 <button id="close" onclick="closeViewer()">✕</button>
+<div id="imageArea">
 <img id="zoomImage" alt="Zoomed Traditional Tikli">
+</div>
 <div class="zoom-controls">
 <button onclick="changeZoom(0.25)">＋</button>
 <button onclick="changeZoom(-0.25)">－</button>
@@ -251,79 +203,121 @@ Contact us for product details and bulk orders.
 
 <script>
 const viewer=document.getElementById("viewer");
+const imageArea=document.getElementById("imageArea");
 const zoomImage=document.getElementById("zoomImage");
 
 let scale=1;
-let posX=0;
-let posY=0;
-let dragging=false;
-let startX=0;
-let startY=0;
+let posX=0,posY=0;
+let pointers=new Map();
+let startX=0,startY=0;
+let initialDistance=0,initialScale=1;
+let initialMidX=0,initialMidY=0;
+let initialPosX=0,initialPosY=0;
 
 function openViewer(img){
  zoomImage.src=img.src;
  viewer.style.display="flex";
  resetZoom();
 }
-
 function closeViewer(){
  viewer.style.display="none";
+ pointers.clear();
 }
-
-function backgroundClose(e){
- if(e.target===viewer)closeViewer();
-}
-
 function changeZoom(amount){
- scale=Math.max(1,Math.min(4,scale+amount));
- applyZoom();
+ scale=Math.max(1,Math.min(5,scale+amount));
+ if(scale===1){posX=0;posY=0}
+ applyTransform();
 }
-
 function resetZoom(){
- scale=1;
- posX=0;
- posY=0;
- applyZoom();
+ scale=1;posX=0;posY=0;
+ applyTransform();
 }
-
-function applyZoom(){
+function applyTransform(){
  zoomImage.style.transform=
  `translate(${posX}px,${posY}px) scale(${scale})`;
 }
+function distance(a,b){
+ return Math.hypot(a.x-b.x,a.y-b.y);
+}
+function midpoint(a,b){
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+}
 
-viewer.addEventListener("wheel",function(e){
- if(viewer.style.display==="flex"){
-  e.preventDefault();
-  changeZoom(e.deltaY<0?0.15:-0.15);
+/* Mouse and touch pointer handling */
+imageArea.addEventListener("pointerdown",function(e){
+ e.preventDefault();
+ imageArea.setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+
+ if(pointers.size===1){
+  startX=e.clientX-posX;
+  startY=e.clientY-posY;
+  zoomImage.classList.add("dragging");
  }
+ if(pointers.size===2){
+  const pts=[...pointers.values()];
+  initialDistance=distance(pts[0],pts[1]);
+  initialScale=scale;
+  const mid=midpoint(pts[0],pts[1]);
+  initialMidX=mid.x;
+  initialMidY=mid.y;
+  initialPosX=posX;
+  initialPosY=posY;
+ }
+});
+
+imageArea.addEventListener("pointermove",function(e){
+ if(!pointers.has(e.pointerId))return;
+ e.preventDefault();
+
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+
+ if(pointers.size===1 && scale>1){
+  posX=e.clientX-startX;
+  posY=e.clientY-startY;
+  applyTransform();
+ }
+
+ if(pointers.size===2){
+  const pts=[...pointers.values()];
+  const currentDistance=distance(pts[0],pts[1]);
+  const mid=midpoint(pts[0],pts[1]);
+
+  scale=Math.max(1,Math.min(5,
+   initialScale*(currentDistance/initialDistance)
+  ));
+
+  posX=initialPosX+(mid.x-initialMidX);
+  posY=initialPosY+(mid.y-initialMidY);
+
+  if(scale===1){posX=0;posY=0}
+  applyTransform();
+ }
+});
+
+function endPointer(e){
+ pointers.delete(e.pointerId);
+ if(pointers.size===1){
+  const p=[...pointers.values()][0];
+  startX=p.x-posX;
+  startY=p.y-posY;
+ }
+ if(pointers.size===0)zoomImage.classList.remove("dragging");
+}
+imageArea.addEventListener("pointerup",endPointer);
+imageArea.addEventListener("pointercancel",endPointer);
+imageArea.addEventListener("lostpointercapture",endPointer);
+
+/* Mouse wheel zoom */
+imageArea.addEventListener("wheel",function(e){
+ e.preventDefault();
+ changeZoom(e.deltaY<0?0.15:-0.15);
 },{passive:false});
 
-zoomImage.addEventListener("pointerdown",function(e){
- if(scale<=1)return;
- dragging=true;
- startX=e.clientX-posX;
- startY=e.clientY-posY;
- zoomImage.setPointerCapture(e.pointerId);
- zoomImage.style.cursor="grabbing";
+/* Close viewer */
+viewer.addEventListener("click",function(e){
+ if(e.target===viewer)closeViewer();
 });
-
-zoomImage.addEventListener("pointermove",function(e){
- if(!dragging)return;
- posX=e.clientX-startX;
- posY=e.clientY-startY;
- applyZoom();
-});
-
-zoomImage.addEventListener("pointerup",function(){
- dragging=false;
- zoomImage.style.cursor="grab";
-});
-
-zoomImage.addEventListener("pointercancel",function(){
- dragging=false;
- zoomImage.style.cursor="grab";
-});
-
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape")closeViewer();
 });
