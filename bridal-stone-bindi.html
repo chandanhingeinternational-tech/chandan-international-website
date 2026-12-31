@@ -4,259 +4,261 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Bridal Stone Bindi Collection | Chandan International</title>
-
+<title>Bridal Stone Bindi | Chandan International</title>
 <style>
-
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#222}
+header{background:#fff;box-shadow:0 2px 10px #0001}
+.header-top{max-width:1200px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:75px;height:75px;object-fit:contain}
+.brand h2{margin:0;color:#123b70;font-size:23px}
+.brand p{margin:5px 0 0;font-size:12px;letter-spacing:1px;color:#555}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:17px;padding:12px 15px;background:#123b70}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:#ffd36a}
+.contact-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.contact-buttons a{padding:11px 16px;border-radius:5px;color:white;text-decoration:none;font-weight:bold;font-size:13px}
+.whatsapp{background:#168b45}
+.email{background:#174c88}
+.hero{background:linear-gradient(120deg,#123b70,#2878ad);color:white;text-align:center;padding:35px 15px}
+.hero h1{margin:0 0 10px;font-size:30px}
+.hero p{margin:0}
+main{max-width:1200px;margin:25px auto;padding:0 18px}
+.breadcrumb{font-size:13px;margin-bottom:25px;color:#555}
+.breadcrumb a{color:#175a9a;text-decoration:none}
+.heading{text-align:center;margin-bottom:20px}
+.heading h2{color:#123b70;font-size:27px;margin-bottom:8px}
+.heading p{color:#555}
+.top-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:25px 0}
+.top-controls a{text-decoration:none;color:white;padding:12px 20px;border-radius:5px;font-weight:bold;font-size:14px}
+.back{background:#555}
+.inquiry{background:#168b45}
+.next{background:#174c88}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:white;border-radius:10px;padding:14px;text-align:center;box-shadow:0 3px 14px #0001;border:1px solid #e5e5e5}
+.photo-frame{width:100%;height:290px;background:#f1f1f1;border-radius:7px;overflow:hidden}
+.photo-frame img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.card h3{color:#123b70;margin:14px 0 8px}
+.product-code{display:inline-block;background:#eaf2ff;color:#174c88;padding:8px 12px;border-radius:5px;font-size:14px;font-weight:bold}
+.card p{font-size:13px;color:#666}
+.page-number{text-align:center;margin:30px 0;color:#555;font-weight:bold}
+footer{text-align:center;background:#123b70;color:white;padding:22px 15px;margin-top:35px;font-size:13px}
+.lightbox{display:none;position:fixed;z-index:9999;inset:0;background:rgba(0,0,0,.94);align-items:center;justify-content:center;overflow:hidden}
+.lightbox.active{display:flex}
+.zoom-image{max-width:85vw;max-height:82vh;object-fit:contain;cursor:grab;user-select:none;transform:translate(0px,0px) scale(1)}
+.zoom-controls{position:absolute;top:18px;right:18px;display:flex;gap:8px;z-index:2}
+.zoom-controls button{width:42px;height:42px;border:0;border-radius:5px;background:white;color:#123b70;font-size:23px;font-weight:bold;cursor:pointer}
+.zoom-help{position:absolute;bottom:18px;color:white;text-align:center;font-size:13px;padding:0 10px}
+@media(max-width:750px){
+.header-top{justify-content:center;text-align:center}
+.brand{justify-content:center}
+nav{gap:12px}
+nav a{font-size:12px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.photo-frame{height:210px}
+.card{padding:9px}
+.card h3{font-size:15px}
+.product-code{font-size:12px;padding:7px}
+.top-controls{justify-content:center}
+.top-controls a{padding:10px 12px;font-size:12px}
+.hero h1{font-size:24px}
 }
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #fff8f5;
-    color: #333;
+@media(max-width:420px){
+.grid{grid-template-columns:1fr}
+.photo-frame{height:280px}
 }
-
-header {
-    background: linear-gradient(135deg,#74143b,#a83262);
-    color: white;
-    text-align: center;
-    padding: 38px 15px;
-}
-
-header h1 {
-    font-size: 34px;
-    margin: 0 0 12px;
-}
-
-header p {
-    font-size: 16px;
-    margin: 0;
-}
-
-main {
-    max-width: 1200px;
-    margin: auto;
-    padding: 35px 20px;
-}
-
-h2 {
-    color: #74143b;
-    text-align: center;
-    font-size: 28px;
-}
-
-.intro {
-    text-align: center;
-    max-width: 850px;
-    margin: 15px auto 35px;
-    line-height: 1.7;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.card {
-    background: white;
-    border: 2px solid #ead1dc;
-    border-radius: 12px;
-    overflow: hidden;
-    text-align: center;
-    box-shadow: 0 4px 14px rgba(116,20,59,0.12);
-    transition: transform 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-}
-
-.card img {
-    width: 100%;
-    height: 130px;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-}
-
-.card-content {
-    padding: 18px;
-}
-
-.card h3 {
-    color: #74143b;
-    font-size: 21px;
-    margin: 5px 0 10px;
-}
-
-.card p {
-    line-height: 1.6;
-    font-size: 14px;
-}
-
-/* CI PRODUCT CODE */
-
-.product-code {
-    display: inline-block;
-    color: #74143b;
-    background: #fff0f5;
-    border: 1px solid #ead1dc;
-    border-radius: 5px;
-    padding: 5px 10px;
-    font-size: 12px !important;
-    font-weight: bold;
-    margin: 5px 0 8px;
-}
-
-.enquiry {
-    text-align: center;
-    margin: 45px 0 25px;
-}
-
-.enquiry a,
-.back-link {
-    display: inline-block;
-    background: #74143b;
-    color: white;
-    padding: 13px 25px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.back {
-    text-align: center;
-    margin: 30px 0;
-}
-
-footer {
-    background: #74143b;
-    color: white;
-    text-align: center;
-    padding: 22px;
-}
-
-@media(max-width:850px) {
-    .grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-}
-
-@media(max-width:550px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    header h1 {
-        font-size: 26px;
-    }
-}
-
 </style>
 </head>
-
 <body>
-
 <header>
-    <h1>Bridal Stone Bindi Collection</h1>
-    <p>Chandan International | Indian Traditional Products</p>
+<div class="header-top">
+<div class="brand">
+<img src="chandan-logo.jpg" alt="Chandan International Logo">
+<div>
+<h2>Chandan International</h2>
+<p>IMPORT • EXPORT • GLOBAL TRADE</p>
+</div>
+</div>
+<div class="contact-buttons">
+<a class="whatsapp" href="https://wa.me/919764409105" target="_blank">WhatsApp Inquiry</a>
+<a class="email" href="mailto:inquiry@chandaninternational.com?subject=Bridal%20Stone%20Bindi%20Inquiry">Email Inquiry</a>
+</div>
+</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="consumer-products.html">Products</a>
+<a href="services.html">Services</a>
+<a href="business-enquiries.html">Business Inquiry</a>
+<a href="contact-us.html">Contact Us</a>
+</nav>
+<div class="hero">
+<h1>Bridal Stone Bindi Collection</h1>
+<p>Chandan International | Indian Traditional Products</p>
+</div>
 </header>
 
 <main>
+<div class="breadcrumb">
+<a href="index.html">Home</a> ›
+<a href="consumer-products.html">Products</a> ›
+<a href="fashion-accessories.html">Bindi & Jewellery</a> ›
+Bridal Stone Bindi
+</div>
 
-<h2>Bridal Bindi Designs</h2>
+<div class="heading">
+<h2>Our Bridal Stone Bindi Collection</h2>
+<p>Explore our beautiful bridal, stone and designer bindi collections.</p>
+</div>
 
-<p class="intro">
-Explore our beautiful collection of traditional Indian bridal stone bindis.
-Discover different designs for weddings, celebrations and special occasions.
-</p>
+<div class="top-controls">
+<a class="back" href="fancy-bindi.html">← Back</a>
+<a class="inquiry" href="business-enquiries.html">✉ Send Business Inquiry</a>
+<a class="next" href="chandra-kor-tikli.html">Next →</a>
+</div>
 
 <div class="grid">
 
-    <!-- MODEL 1 -->
-    <div class="card">
-        <img src="bindi-model-1.jpg" alt="Red Stone Bindi Model">
-        <div class="card-content">
-            <h3>Red Stone Bindi</h3>
-            <p class="product-code">CI Product Code: CI-BS-001</p>
-            <p>Beautiful red stone decorative bridal bindi designs.</p>
-        </div>
-    </div>
+<div class="card">
+<div class="photo-frame">
+<img src="Bridal Stone Bindi Portrait.png" alt="Bridal Stone Bindi" onclick="openZoom(this)">
+</div>
+<h3>Bridal Stone Bindi</h3>
+<div class="product-code">CI Product Code: CI-BSB-001</div>
+<p>Elegant stone bindi designs for bridal occasions.</p>
+</div>
 
-    <!-- MODEL 2 -->
-    <div class="card">
-        <img src="bindi-model-2.jpg" alt="White Stone Bindi Model">
-        <div class="card-content">
-            <h3>White Stone Bindi</h3>
-            <p class="product-code">CI Product Code: CI-BS-002</p>
-            <p>Elegant white stone bindi designs for special occasions.</p>
-        </div>
-    </div>
+<div class="card">
+<div class="photo-frame">
+<img src="Red Stone Bridal Bindi Portrait.png" alt="Red Stone Bindi" onclick="openZoom(this)">
+</div>
+<h3>Red Stone Bindi</h3>
+<div class="product-code">CI Product Code: CI-BSB-002</div>
+<p>Beautiful red stone traditional designs.</p>
+</div>
 
-    <!-- MODEL 3 -->
-    <div class="card">
-        <img src="bindi-model-3.jpg" alt="Floral Bridal Bindi Model">
-        <div class="card-content">
-            <h3>Floral Bridal Bindi</h3>
-            <p class="product-code">CI Product Code: CI-BS-003</p>
-            <p>Beautiful flower-inspired traditional bindi patterns.</p>
-        </div>
-    </div>
+<div class="card">
+<div class="photo-frame">
+<img src="Maroon Stone Bridal Bindi Portrait.png" alt="Maroon Stone Bindi" onclick="openZoom(this)">
+</div>
+<h3>Maroon Stone Bindi</h3>
+<div class="product-code">CI Product Code: CI-BSB-003</div>
+<p>Attractive maroon stone bindi collection.</p>
+</div>
 
-    <!-- MODEL 4 -->
-    <div class="card">
-        <img src="bindi-model-4.jpg" alt="Traditional Bridal Bindi Model">
-        <div class="card-content">
-            <h3>Traditional Bridal Bindi</h3>
-            <p class="product-code">CI Product Code: CI-BS-004</p>
-            <p>Traditional Indian bindi designs for bridal wear.</p>
-        </div>
-    </div>
+<div class="card">
+<div class="photo-frame">
+<img src="Gold Stone Bridal Bindi Portrait.png" alt="Gold Stone Bindi" onclick="openZoom(this)">
+</div>
+<h3>Gold Stone Bindi</h3>
+<div class="product-code">CI Product Code: CI-BSB-004</div>
+<p>Traditional gold-tone stone bindi designs.</p>
+</div>
 
-    <!-- MODEL 5 -->
-    <div class="card">
-        <img src="bindi-model-5.jpg" alt="Designer Stone Bindi Model">
-        <div class="card-content">
-            <h3>Designer Stone Bindi</h3>
-            <p class="product-code">CI Product Code: CI-BS-005</p>
-            <p>Attractive designer stone bindi patterns.</p>
-        </div>
-    </div>
+<div class="card">
+<div class="photo-frame">
+<img src="Designer Bridal Stone Bindi Portrait.png" alt="Designer Bridal Stone Bindi" onclick="openZoom(this)">
+</div>
+<h3>Designer Bridal Stone Bindi</h3>
+<div class="product-code">CI Product Code: CI-BSB-005</div>
+<p>Decorative designer bindi for special occasions.</p>
+</div>
 
-    <!-- MODEL 6 -->
-    <div class="card">
-        <img src="bindi-model-6.jpg" alt="Wedding Bindi Model">
-        <div class="card-content">
-            <h3>Wedding Bindi Sets</h3>
-            <p class="product-code">CI Product Code: CI-BS-006</p>
-            <p>Beautiful bindi designs for wedding celebrations.</p>
-        </div>
-    </div>
+<div class="card">
+<div class="photo-frame">
+<img src="Multicolor Bridal Stone Bindi Portrait.png" alt="Multicolor Bridal Stone Bindi" onclick="openZoom(this)">
+</div>
+<h3>Multicolor Bridal Stone Bindi</h3>
+<div class="product-code">CI Product Code: CI-BSB-006</div>
+<p>Colourful stone bindi designs for festive wear.</p>
+</div>
 
 </div>
 
-<div class="enquiry">
-    <h2>Wholesale Enquiries</h2>
-    <p>Contact us for product details, bulk orders and international sourcing.</p>
-    <a href="business-enquiries.html">Send a Business Enquiry</a>
-</div>
+<div class="page-number">Page 5 of 11 — Bridal Stone Bindi</div>
 
-<div class="back">
-    <a class="back-link" href="fashion-accessories.html">
-        ← Back to Bindi & Jewellery
-    </a>
+<div class="top-controls">
+<a class="back" href="fancy-bindi.html">← Back</a>
+<a class="inquiry" href="business-enquiries.html">✉ Send Business Inquiry</a>
+<a class="next" href="chandra-kor-tikli.html">Next →</a>
 </div>
-
 </main>
 
 <footer>
-    © Chandan International | Import • Export • Global Trade
+<strong>CHANDAN INTERNATIONAL</strong><br>
+IMPORT • EXPORT • GLOBAL TRADE<br><br>
+WhatsApp: +91 97644 09105<br>
+Email: inquiry@chandaninternational.com<br><br>
+© 2026 Chandan International. All Rights Reserved.
 </footer>
 
+<div class="lightbox" id="lightbox" onclick="closeZoom(event)">
+<div class="zoom-controls">
+<button onclick="zoomIn(event)">+</button>
+<button onclick="zoomOut(event)">−</button>
+<button onclick="resetZoom(event)">↺</button>
+<button onclick="closeZoom()">×</button>
+</div>
+<img id="zoomImage" class="zoom-image" alt="Zoomed Product">
+<div class="zoom-help">Use mouse wheel or + / − to zoom. Drag the image to move. Press ESC to close.</div>
+</div>
+
+<script>
+const lightbox=document.getElementById("lightbox");
+const zoomImage=document.getElementById("zoomImage");
+let scale=1,posX=0,posY=0,dragging=false,startX=0,startY=0;
+
+function updateZoom(){
+zoomImage.style.transform=`translate(${posX}px,${posY}px) scale(${scale})`;
+}
+function openZoom(img){
+zoomImage.src=img.src;
+zoomImage.alt=img.alt;
+scale=1;posX=0;posY=0;
+updateZoom();
+lightbox.classList.add("active");
+}
+function closeZoom(event){
+if(event&&event.target!==lightbox)return;
+lightbox.classList.remove("active");
+}
+function zoomIn(event){
+if(event)event.stopPropagation();
+scale=Math.min(scale+0.25,5);updateZoom();
+}
+function zoomOut(event){
+if(event)event.stopPropagation();
+scale=Math.max(scale-0.25,0.5);updateZoom();
+}
+function resetZoom(event){
+if(event)event.stopPropagation();
+scale=1;posX=0;posY=0;updateZoom();
+}
+lightbox.addEventListener("wheel",function(e){
+if(!lightbox.classList.contains("active"))return;
+e.preventDefault();
+scale=e.deltaY<0?Math.min(scale+0.15,5):Math.max(scale-0.15,0.5);
+updateZoom();
+},{passive:false});
+zoomImage.addEventListener("mousedown",function(e){
+if(scale<=1)return;
+dragging=true;
+startX=e.clientX-posX;startY=e.clientY-posY;
+zoomImage.style.cursor="grabbing";
+e.preventDefault();
+});
+window.addEventListener("mousemove",function(e){
+if(!dragging)return;
+posX=e.clientX-startX;posY=e.clientY-startY;
+updateZoom();
+});
+window.addEventListener("mouseup",function(){
+dragging=false;zoomImage.style.cursor="grab";
+});
+document.addEventListener("keydown",function(e){
+if(e.key==="Escape")lightbox.classList.remove("active");
+});
+</script>
 </body>
 </html>
