@@ -7,7 +7,6 @@
 
 <title>Artificial Necklaces Collection | Chandan International</title>
 
-<!-- PRELOAD ALL SIX NECKLACE PHOTOS -->
 <link rel="preload" as="image" href="Traditional Indian Bridal Jewelry Portrait.png">
 <link rel="preload" as="image" href="Glamorous Blue Stone Necklace Portrait.png">
 <link rel="preload" as="image" href="Elegant Sapphire Party Jewelry Portrait.png">
@@ -16,9 +15,7 @@
 <link rel="preload" as="image" href="Elegant Indian Bridal Jewelry Portrait.png">
 
 <style>
-*{
-    box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
     margin:0;
@@ -34,15 +31,8 @@ header{
     padding:18px 10px;
 }
 
-header h1{
-    margin:0;
-    font-size:26px;
-}
-
-header p{
-    margin:7px 0 0;
-    font-size:14px;
-}
+header h1{margin:0;font-size:26px}
+header p{margin:7px 0 0;font-size:14px}
 
 main{
     max-width:1050px;
@@ -64,8 +54,6 @@ h2{
     margin:0 0 14px;
 }
 
-/* SIX RECTANGLE MODEL BOXES */
-
 .grid{
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
@@ -81,8 +69,6 @@ h2{
     box-shadow:0 2px 9px rgba(0,0,0,.13);
     border:1px solid #eee0d8;
 }
-
-/* MODEL IMAGE */
 
 .card img{
     display:block;
@@ -107,8 +93,6 @@ h2{
     margin:0 0 5px;
 }
 
-/* CI PRODUCT CODE */
-
 .product-code{
     display:inline-block;
     color:#713b32 !important;
@@ -121,35 +105,43 @@ h2{
     margin:5px 0 8px !important;
 }
 
-/* PHOTO ZOOM LIGHTBOX */
+/* ZOOM AND DRAG PHOTO WINDOW */
 
 .lightbox{
     display:none;
     position:fixed;
     inset:0;
     z-index:9999;
-    background:rgba(0,0,0,0.95);
+    background:rgba(0,0,0,.95);
     align-items:center;
     justify-content:center;
-    padding:65px 15px 35px;
+    padding:70px 15px 45px;
     overflow:hidden;
+    touch-action:none;
 }
 
-.lightbox.active{
-    display:flex;
-}
+.lightbox.active{display:flex}
 
 .lightbox img{
-    max-width:100%;
-    max-height:100%;
+    display:block;
+    max-width:calc(100vw - 30px);
+    max-height:calc(100vh - 120px);
     width:auto;
     height:auto;
     object-fit:contain;
-    transform:scale(1);
+    transform:translate3d(0,0,0) scale(1);
     transform-origin:center center;
-    transition:transform 0.2s ease;
+    transition:transform .12s ease-out;
     user-select:none;
+    -webkit-user-select:none;
     -webkit-user-drag:none;
+    cursor:grab;
+    touch-action:none;
+}
+
+.lightbox img.dragging{
+    cursor:grabbing;
+    transition:none;
 }
 
 .zoom-controls{
@@ -192,25 +184,18 @@ h2{
     color:white;
     font-size:12px;
     pointer-events:none;
+    padding:0 8px;
 }
-
-/* ENQUIRY */
 
 .enquiry{
     text-align:center;
     margin:17px 0 10px;
 }
 
-.enquiry h2{
-    font-size:19px;
-}
+.enquiry h2{font-size:19px}
+.enquiry p{font-size:13px}
 
-.enquiry p{
-    font-size:13px;
-}
-
-.enquiry a,
-.back a{
+.enquiry a,.back a{
     color:#8b5a24;
     font-weight:bold;
     text-decoration:none;
@@ -229,35 +214,19 @@ footer{
     font-size:13px;
 }
 
-/* MOBILE VIEW */
-
 @media(max-width:700px){
-
     .grid{
         grid-template-columns:repeat(2,minmax(0,1fr));
         gap:10px;
     }
-
-    .card img{
-        height:165px;
-    }
-
-    header h1{
-        font-size:21px;
-    }
+    .card img{height:165px}
+    header h1{font-size:21px}
 }
 
 @media(max-width:380px){
-
-    .card img{
-        height:190px;
-    }
-
-    .card h3{
-        font-size:13px;
-    }
+    .card img{height:190px}
+    .card h3{font-size:13px}
 }
-
 </style>
 </head>
 
@@ -278,109 +247,61 @@ Explore our beautiful traditional, party wear and fashion necklace collections.
 
 <div class="grid">
 
-<!-- 1 TRADITIONAL NECKLACE -->
-
 <div class="card">
-<img
-src="Traditional Indian Bridal Jewelry Portrait.png"
+<img src="Traditional Indian Bridal Jewelry Portrait.png"
 alt="Traditional Necklace Model"
-loading="eager"
-fetchpriority="high"
-decoding="sync"
-width="400"
-height="190"
-onclick="openZoom(this)">
-
+loading="eager" fetchpriority="high"
+width="400" height="190" onclick="openZoom(this)">
 <h3>Traditional Necklace</h3>
 <p class="product-code">CI Product Code: CI-AN-001</p>
 <p>Classic Indian traditional styles.</p>
 </div>
 
-<!-- 2 STONE NECKLACE -->
-
 <div class="card">
-<img
-src="Glamorous Blue Stone Necklace Portrait.png"
+<img src="Glamorous Blue Stone Necklace Portrait.png"
 alt="Stone Necklace Model"
-loading="eager"
-fetchpriority="high"
-decoding="sync"
-width="400"
-height="190"
-onclick="openZoom(this)">
-
+loading="eager" fetchpriority="high"
+width="400" height="190" onclick="openZoom(this)">
 <h3>Stone Necklace</h3>
 <p class="product-code">CI Product Code: CI-AN-002</p>
 <p>Beautiful stone-style designs.</p>
 </div>
 
-<!-- 3 PARTY WEAR NECKLACE -->
-
 <div class="card">
-<img
-src="Elegant Sapphire Party Jewelry Portrait.png"
+<img src="Elegant Sapphire Party Jewelry Portrait.png"
 alt="Party Wear Necklace Model"
-loading="eager"
-fetchpriority="high"
-decoding="sync"
-width="400"
-height="190"
-onclick="openZoom(this)">
-
+loading="eager" fetchpriority="high"
+width="400" height="190" onclick="openZoom(this)">
 <h3>Party Wear Necklace</h3>
 <p class="product-code">CI Product Code: CI-AN-003</p>
 <p>Elegant styles for special occasions.</p>
 </div>
 
-<!-- 4 BRIDAL NECKLACE -->
-
 <div class="card">
-<img
-src="Bridal Necklace Elegance.png"
+<img src="Bridal Necklace Elegance.png"
 alt="Bridal Necklace Model"
-loading="eager"
-fetchpriority="high"
-decoding="sync"
-width="400"
-height="190"
-onclick="openZoom(this)">
-
+loading="eager" fetchpriority="high"
+width="400" height="190" onclick="openZoom(this)">
 <h3>Bridal Necklace</h3>
 <p class="product-code">CI Product Code: CI-AN-004</p>
 <p>Beautiful wedding jewellery designs.</p>
 </div>
 
-<!-- 5 BEADED NECKLACE -->
-
 <div class="card">
-<img
-src="Elegant Maroon Beaded Bridal Jewelry.png"
+<img src="Elegant Maroon Beaded Bridal Jewelry.png"
 alt="Beaded Necklace Model"
-loading="eager"
-fetchpriority="high"
-decoding="sync"
-width="400"
-height="190"
-onclick="openZoom(this)">
-
+loading="eager" fetchpriority="high"
+width="400" height="190" onclick="openZoom(this)">
 <h3>Beaded Necklace</h3>
 <p class="product-code">CI Product Code: CI-AN-005</p>
 <p>Colourful bead-inspired designs.</p>
 </div>
 
-<!-- 6 FASHION NECKLACE -->
-
 <div class="card">
-<img
-src="Elegant Indian Bridal Jewelry Portrait.png"
+<img src="Elegant Indian Bridal Jewelry Portrait.png"
 alt="Fashion Necklace Model"
-loading="eager"
-fetchpriority="high"
-decoding="sync"
-width="400"
-height="190"
-onclick="openZoom(this)">
-
+loading="eager" fetchpriority="high"
+width="400" height="190" onclick="openZoom(this)">
 <h3>Fashion Necklace Set</h3>
 <p class="product-code">CI Product Code: CI-AN-006</p>
 <p>Fashionable necklace set designs.</p>
@@ -389,61 +310,47 @@ onclick="openZoom(this)">
 </div>
 
 <section class="enquiry">
-
 <h2>Wholesale Enquiries</h2>
-
 <p>
 For product details, bulk requirements and sourcing enquiries,
 please contact us.
 </p>
-
-<a href="business-enquiries.html">
-Send a Business Enquiry →
-</a>
-
+<a href="business-enquiries.html">Send a Business Enquiry →</a>
 </section>
 
 <div class="back">
-<a href="fashion-accessories.html">
-← Back to Bindi & Jewellery
-</a>
+<a href="fashion-accessories.html">← Back to Bindi & Jewellery</a>
 </div>
 
 </main>
-
-<!-- PHOTO ZOOM WINDOW -->
 
 <div class="lightbox" id="photoLightbox"
 onclick="closeZoom(event)">
 
 <button class="lightbox-close"
-type="button"
-onclick="closeZoom()"
+type="button" onclick="closeZoom()"
 aria-label="Close">×</button>
 
-<div class="zoom-controls">
+<div class="zoom-controls"
+onclick="event.stopPropagation()">
 
 <button type="button"
-onclick="changeZoom(-0.5)"
-aria-label="Zoom out">−</button>
+onclick="changeZoom(-0.5)">−</button>
 
 <button type="button"
-onclick="resetZoom()"
-aria-label="Reset zoom">↺</button>
+onclick="resetZoom()">↺</button>
 
 <button type="button"
-onclick="changeZoom(0.5)"
-aria-label="Zoom in">+</button>
+onclick="changeZoom(0.5)">+</button>
 
 </div>
 
-<img id="zoomedPhoto"
-src=""
-alt="Zoomed Necklace Model"
-onclick="event.stopPropagation()">
+<img id="zoomedPhoto" src=""
+alt="Zoomed Necklace Model" draggable="false">
 
 <div class="zoom-hint">
-Use + and − to zoom. Tap outside the photo or × to close.
+Mouse Wheel = Zoom | Hold Left Mouse Button = Drag Photo |
+↺ = Reset
 </div>
 
 </div>
@@ -453,75 +360,193 @@ Use + and − to zoom. Tap outside the photo or × to close.
 </footer>
 
 <script>
+let currentZoom=1;
+let panX=0;
+let panY=0;
 
-let currentZoom = 1;
+let isDragging=false;
+let dragStartX=0;
+let dragStartY=0;
+let dragOriginX=0;
+let dragOriginY=0;
+
+const lightbox=document.getElementById("photoLightbox");
+const zoomedPhoto=document.getElementById("zoomedPhoto");
+
+function applyPhotoTransform(){
+    zoomedPhoto.style.transform=
+    "translate3d("+panX+"px,"+panY+"px,0) scale("+currentZoom+")";
+}
+
+function limitPan(){
+
+    if(currentZoom<=1){
+        panX=0;
+        panY=0;
+        return;
+    }
+
+    const boxWidth=lightbox.clientWidth-30;
+    const boxHeight=lightbox.clientHeight-120;
+
+    const imageWidth=zoomedPhoto.offsetWidth;
+    const imageHeight=zoomedPhoto.offsetHeight;
+
+    const maxX=Math.max(0,(imageWidth*currentZoom-boxWidth)/2);
+    const maxY=Math.max(0,(imageHeight*currentZoom-boxHeight)/2);
+
+    panX=Math.max(-maxX,Math.min(maxX,panX));
+    panY=Math.max(-maxY,Math.min(maxY,panY));
+}
 
 function openZoom(photo){
 
-    const lightbox = document.getElementById("photoLightbox");
-    const zoomedPhoto = document.getElementById("zoomedPhoto");
+    zoomedPhoto.src=photo.src;
+    zoomedPhoto.alt=photo.alt;
 
-    zoomedPhoto.src = photo.src;
-    zoomedPhoto.alt = photo.alt;
-
-    currentZoom = 1;
-    zoomedPhoto.style.transform = "scale(1)";
+    currentZoom=1;
+    panX=0;
+    panY=0;
+    isDragging=false;
 
     lightbox.classList.add("active");
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow="hidden";
+
+    zoomedPhoto.onload=function(){
+        applyPhotoTransform();
+    };
+
+    applyPhotoTransform();
 }
 
 function changeZoom(amount){
 
-    const zoomedPhoto = document.getElementById("zoomedPhoto");
+    currentZoom=Math.min(5,Math.max(1,currentZoom+amount));
 
-    currentZoom = Math.min(4,Math.max(1,currentZoom + amount));
+    if(currentZoom===1){
+        panX=0;
+        panY=0;
+    }
 
-    zoomedPhoto.style.transform = "scale(" + currentZoom + ")";
+    limitPan();
+    applyPhotoTransform();
 }
 
 function resetZoom(){
 
-    currentZoom = 1;
+    currentZoom=1;
+    panX=0;
+    panY=0;
 
-    document.getElementById("zoomedPhoto").style.transform = "scale(1)";
+    applyPhotoTransform();
 }
 
 function closeZoom(event){
 
-    if(event && event.target !== document.getElementById("photoLightbox")){
+    if(event && event.target!==lightbox){
         return;
     }
 
-    document.getElementById("photoLightbox").classList.remove("active");
-    document.getElementById("zoomedPhoto").src = "";
-    document.body.style.overflow = "";
+    lightbox.classList.remove("active");
+    zoomedPhoto.src="";
+    document.body.style.overflow="";
 
-    currentZoom = 1;
+    currentZoom=1;
+    panX=0;
+    panY=0;
+    isDragging=false;
+
+    zoomedPhoto.classList.remove("dragging");
 }
 
-document.addEventListener("keydown",function(event){
+/* MOUSE WHEEL ZOOM */
 
-    const lightbox = document.getElementById("photoLightbox");
+lightbox.addEventListener("wheel",function(event){
 
-    if(!lightbox.classList.contains("active")){
-        return;
+    if(!lightbox.classList.contains("active"))return;
+
+    event.preventDefault();
+
+    if(event.deltaY<0){
+        changeZoom(0.25);
+    }else{
+        changeZoom(-0.25);
     }
 
-    if(event.key === "Escape"){
-        closeZoom();
-    }
+},{passive:false});
 
-    if(event.key === "+" || event.key === "="){
-        changeZoom(0.5);
-    }
+/* DRAG WITH LEFT MOUSE BUTTON */
 
-    if(event.key === "-"){
-        changeZoom(-0.5);
-    }
+zoomedPhoto.addEventListener("pointerdown",function(event){
+
+    if(event.pointerType==="mouse" && event.button!==0)return;
+    if(currentZoom<=1)return;
+
+    event.preventDefault();
+
+    isDragging=true;
+
+    dragStartX=event.clientX;
+    dragStartY=event.clientY;
+
+    dragOriginX=panX;
+    dragOriginY=panY;
+
+    zoomedPhoto.classList.add("dragging");
+    zoomedPhoto.setPointerCapture(event.pointerId);
 
 });
 
+zoomedPhoto.addEventListener("pointermove",function(event){
+
+    if(!isDragging)return;
+
+    panX=dragOriginX+(event.clientX-dragStartX);
+    panY=dragOriginY+(event.clientY-dragStartY);
+
+    limitPan();
+    applyPhotoTransform();
+
+});
+
+function stopDragging(){
+
+    isDragging=false;
+    zoomedPhoto.classList.remove("dragging");
+
+}
+
+zoomedPhoto.addEventListener("pointerup",stopDragging);
+zoomedPhoto.addEventListener("pointercancel",stopDragging);
+zoomedPhoto.addEventListener("lostpointercapture",stopDragging);
+
+zoomedPhoto.addEventListener("dragstart",function(event){
+    event.preventDefault();
+});
+
+/* KEYBOARD SHORTCUTS */
+
+document.addEventListener("keydown",function(event){
+
+    if(!lightbox.classList.contains("active"))return;
+
+    if(event.key==="Escape"){
+        closeZoom();
+    }
+
+    if(event.key==="+" || event.key==="="){
+        changeZoom(0.5);
+    }
+
+    if(event.key==="-"){
+        changeZoom(-0.5);
+    }
+
+    if(event.key==="0"){
+        resetZoom();
+    }
+
+});
 </script>
 
 </body>
