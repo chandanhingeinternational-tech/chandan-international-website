@@ -4,228 +4,251 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Artificial Necklaces Collection | Chandan International</title>
-
-<link rel="preload" as="image" href="Traditional Indian Bridal Jewelry Portrait.png">
-<link rel="preload" as="image" href="Glamorous Blue Stone Necklace Portrait.png">
-<link rel="preload" as="image" href="Elegant Sapphire Party Jewelry Portrait.png">
-<link rel="preload" as="image" href="Bridal Necklace Elegance.png">
-<link rel="preload" as="image" href="Elegant Maroon Beaded Bridal Jewelry.png">
-<link rel="preload" as="image" href="Elegant Indian Bridal Jewelry Portrait.png">
 
 <style>
 *{box-sizing:border-box}
-
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#fff8f5;
-    color:#30243a;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#fff8f5;color:#17233e}
+a{text-decoration:none}
 
 header{
-    background:linear-gradient(135deg,#20162f,#713b32);
-    color:white;
-    text-align:center;
-    padding:18px 10px;
+ background:#080d25;color:white;
+ border-bottom:4px solid #d5a43b;
+ position:relative;z-index:10;
 }
 
-header h1{margin:0;font-size:26px}
-header p{margin:7px 0 0;font-size:14px}
-
-main{
-    max-width:1050px;
-    margin:12px auto;
-    padding:10px 15px;
+.header-main{
+ max-width:1250px;margin:auto;padding:10px 15px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;
 }
 
-h2{
-    text-align:center;
-    color:#8b5a24;
-    margin:5px 0 8px;
-    font-size:22px;
+.brand{
+ display:flex;align-items:center;gap:10px;
 }
 
-.intro{
-    text-align:center;
-    font-size:13px;
-    color:#666;
-    margin:0 0 14px;
+.logo{
+ background:white;color:#10245e;
+ border:2px solid #d5a43b;border-radius:12px;
+ padding:9px;text-align:center;
+ font-weight:bold;min-width:145px;
+ line-height:1.2;
 }
+
+.logo .small{font-size:9px;color:#bd8a24}
+
+.brand-text{font-size:17px;font-weight:bold}
+.brand-text small{display:block;color:#e8c36a;font-size:10px;margin-top:5px}
+
+nav{
+ display:flex;align-items:center;justify-content:center;
+ flex-wrap:wrap;gap:4px;
+}
+
+nav a{
+ color:white;padding:9px 8px;
+ font-size:12px;font-weight:bold;border-radius:5px;
+}
+
+nav a:hover,nav a.active{
+ background:#d5a43b;color:#10152c;
+}
+
+.contact-buttons{
+ display:flex;gap:7px;flex-wrap:wrap;
+}
+
+.contact-buttons a{
+ padding:10px 12px;border-radius:8px;
+ color:white;font-weight:bold;font-size:12px;
+}
+
+.whatsapp{background:#128c45}
+.email{background:#1746a2}
+
+.hero{
+ background:linear-gradient(120deg,#160c1b,#2d111e,#160c1b);
+ color:white;text-align:center;
+ padding:13px 10px;
+ border-bottom:3px solid #d5a43b;
+}
+
+.hero h1{
+ font-family:Georgia,serif;
+ font-size:30px;margin:0;color:#f8e8d7;
+}
+
+.hero p{margin:6px 0 0;font-size:14px}
+
+main{max-width:1150px;margin:auto;padding:8px 15px 20px}
+
+.breadcrumb{
+ background:#eee9ff;padding:11px 12px;
+ border-radius:5px;font-size:12px;
+ display:flex;gap:9px;flex-wrap:wrap;
+}
+
+.breadcrumb a{color:#10245e;font-weight:bold}
+
+.heading{text-align:center;margin:13px 0 15px}
+.heading h2{font-size:27px;margin:0 0 5px;color:#10245e}
+.heading p{margin:0;font-size:14px;color:#555}
 
 .grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:13px;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
 }
 
 .card{
-    background:white;
-    border-radius:10px;
-    padding:7px;
-    text-align:center;
-    overflow:hidden;
-    box-shadow:0 2px 9px rgba(0,0,0,.13);
-    border:1px solid #eee0d8;
+ background:white;border:1px solid #ded4d0;
+ border-radius:14px;padding:8px;
+ text-align:center;overflow:hidden;
+ box-shadow:0 2px 8px #00000015;
 }
 
-.card img{
-    display:block;
-    width:100%;
-    height:270px;
-    object-fit:contain;
-    object-position:center center;
-    border-radius:7px;
-    background:#fff;
-    cursor:zoom-in;
+.photo{
+ width:100%;height:190px;
+ overflow:hidden;border-radius:10px;
+ background:#f5efec;
 }
+
+.photo img{
+ width:100%;height:100%;object-fit:contain;
+ cursor:zoom-in;display:block;
+ transition:transform .2s;
+}
+
+.photo img:hover{transform:scale(1.025)}
 
 .card h3{
-    color:#713b32;
-    font-size:15px;
-    margin:9px 2px 5px;
-}
-
-.card p{
-    font-size:12px;
-    color:#777;
-    margin:0 0 5px;
+ display:inline-block;
+ margin:-15px 0 5px;
+ position:relative;z-index:1;
+ background:#713b32;color:white;
+ border:2px solid #d5a43b;
+ border-radius:20px;
+ padding:5px 14px;font-size:14px;
 }
 
 .product-code{
-    display:inline-block;
-    color:#713b32 !important;
-    background:#fff1e9;
-    border:1px solid #eee0d8;
-    border-radius:5px;
-    padding:5px 9px;
-    font-size:11px !important;
-    font-weight:bold;
-    margin:5px 0 8px !important;
+ font-size:12px;font-weight:bold;
+ color:#17233e;margin:3px 0 5px;
 }
 
-/* ZOOM AND DRAG PHOTO WINDOW */
+.card p{font-size:12px;color:#555;margin:0 0 5px}
+
+.controls{
+ display:grid;
+ grid-template-columns:1fr 2.5fr 1fr;
+ align-items:center;gap:12px;
+ margin:18px 0 10px;
+}
+
+.controls a{
+ display:block;text-align:center;
+ padding:12px 8px;border-radius:9px;
+ color:white;font-weight:bold;font-size:15px;
+}
+
+.back{background:#a81722}
+.inquiry{background:#0753bd}
+.next{background:#128a35}
+
+.page-number{
+ text-align:center;font-size:14px;
+ font-weight:bold;margin:10px 0 17px;
+}
+
+.dots{text-align:center;color:#c9c9c9;letter-spacing:5px;margin-top:7px}
+.dots .current{color:#a81735}
+
+.features{
+ display:grid;grid-template-columns:repeat(5,1fr);
+ background:#09265d;color:white;
+ text-align:center;padding:13px 5px;
+ border-radius:10px 10px 0 0;
+ gap:4px;
+}
+
+.features div{
+ font-size:12px;font-weight:bold;
+ border-right:1px solid #ffffff55;padding:4px;
+}
+
+footer{
+ background:#09265d;color:white;
+ text-align:center;padding:12px;
+ font-size:12px;border-radius:0 0 10px 10px;
+}
+
+/* IMAGE ZOOM */
 
 .lightbox{
-    display:none;
-    position:fixed;
-    inset:0;
-    z-index:9999;
-    background:rgba(0,0,0,.95);
-    align-items:center;
-    justify-content:center;
-    padding:70px 15px 45px;
-    overflow:hidden;
-    touch-action:none;
+ display:none;position:fixed;inset:0;
+ background:rgba(0,0,0,.96);
+ z-index:99999;align-items:center;
+ justify-content:center;overflow:hidden;
+ padding:65px 12px 45px;
+ touch-action:none;
 }
 
 .lightbox.active{display:flex}
 
-.lightbox img{
-    display:block;
-    max-width:calc(100vw - 30px);
-    max-height:calc(100vh - 120px);
-    width:auto;
-    height:auto;
-    object-fit:contain;
-    transform:translate3d(0,0,0) scale(1);
-    transform-origin:center center;
-    transition:transform .12s ease-out;
-    user-select:none;
-    -webkit-user-select:none;
-    -webkit-user-drag:none;
-    cursor:grab;
-    touch-action:none;
+.zoom-image{
+ max-width:calc(100vw - 25px);
+ max-height:calc(100vh - 120px);
+ width:auto;height:auto;
+ object-fit:contain;
+ transform-origin:center center;
+ cursor:grab;user-select:none;
+ -webkit-user-drag:none;
+ touch-action:none;
 }
 
-.lightbox img.dragging{
-    cursor:grabbing;
-    transition:none;
+.zoom-image.dragging{cursor:grabbing}
+
+.zoom-bar{
+ position:absolute;top:12px;left:50%;
+ transform:translateX(-50%);
+ display:flex;gap:10px;z-index:3;
 }
 
-.zoom-controls{
-    position:absolute;
-    top:12px;
-    left:50%;
-    transform:translateX(-50%);
-    display:flex;
-    gap:10px;
-    z-index:10001;
+.zoom-bar button,.close{
+ width:45px;height:45px;
+ border:0;border-radius:8px;
+ background:white;color:#173b83;
+ font-size:25px;font-weight:bold;
+ cursor:pointer;
 }
 
-.zoom-controls button,
-.lightbox-close{
-    border:none;
-    border-radius:8px;
-    background:white;
-    color:#713b32;
-    font-size:22px;
-    font-weight:bold;
-    width:43px;
-    height:43px;
-    cursor:pointer;
-}
-
-.lightbox-close{
-    position:absolute;
-    top:12px;
-    right:12px;
-    font-size:28px;
-    z-index:10002;
-}
+.close{position:absolute;right:12px;top:12px;z-index:4}
 
 .zoom-hint{
-    position:absolute;
-    bottom:12px;
-    left:0;
-    width:100%;
-    text-align:center;
-    color:white;
-    font-size:12px;
-    pointer-events:none;
-    padding:0 8px;
+ position:absolute;bottom:12px;
+ color:white;font-size:12px;text-align:center;
+ width:100%;padding:0 8px;
 }
 
-.enquiry{
-    text-align:center;
-    margin:17px 0 10px;
-}
-
-.enquiry h2{font-size:19px}
-.enquiry p{font-size:13px}
-
-.enquiry a,.back a{
-    color:#8b5a24;
-    font-weight:bold;
-    text-decoration:none;
-}
-
-.back{
-    text-align:center;
-    margin:12px 0;
-}
-
-footer{
-    background:#20162f;
-    color:white;
-    text-align:center;
-    padding:12px;
-    font-size:13px;
-}
-
-@media(max-width:700px){
-    .grid{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:10px;
-    }
-    .card img{height:165px}
-    header h1{font-size:21px}
+@media(max-width:750px){
+ .header-main{justify-content:center;flex-direction:column}
+ nav{justify-content:center}
+ nav a{font-size:11px;padding:8px 6px}
+ .hero h1{font-size:22px}
+ main{padding:8px}
+ .heading h2{font-size:22px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .photo{height:155px}
+ .card{padding:5px}
+ .card h3{font-size:11px;padding:5px 8px}
+ .card p,.product-code{font-size:10px}
+ .controls{grid-template-columns:1fr;gap:8px}
+ .features{grid-template-columns:repeat(2,1fr)}
+ .brand-text{font-size:14px}
 }
 
 @media(max-width:380px){
-    .card img{height:190px}
-    .card h3{font-size:13px}
+ .photo{height:135px}
+ .card h3{font-size:10px}
 }
 </style>
 </head>
@@ -233,319 +256,313 @@ footer{
 <body>
 
 <header>
-    <h1>Artificial Necklaces Collection</h1>
-    <p>Chandan International | Indian Fashion Jewellery</p>
+<div class="header-main">
+
+<div class="brand">
+<div class="logo">
+🌐 CHANDAN<br>
+INTERNATIONAL
+<div class="small">IMPORT • EXPORT • GLOBAL TRADE</div>
+</div>
+<div class="brand-text">
+CHANDAN INTERNATIONAL
+<small>IMPORT • EXPORT • GLOBAL TRADE</small>
+</div>
+</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="consumer-products.html" class="active">Products ▾</a>
+<a href="services.html">Services</a>
+<a href="business-enquiries.html">Business Inquiry</a>
+<a href="contact-us.html">Contact Us</a>
+</nav>
+
+<div class="contact-buttons">
+<a class="whatsapp" href="https://wa.me/919764409105" target="_blank" rel="noopener">
+WhatsApp Inquiry
+</a>
+<a class="email" href="mailto:inquiry@chandaninternational.com?subject=Necklace%20Inquiry">
+Email Inquiry
+</a>
+</div>
+
+</div>
+
+<div class="hero">
+<h1>Artificial Necklaces Collection</h1>
+<p>Chandan International | Indian Fashion Jewellery</p>
+</div>
 </header>
 
 <main>
 
-<h2>Our Necklace Collection</h2>
+<div class="breadcrumb">
+<a href="index.html">⌂ Home</a> ›
+<a href="consumer-products.html">Products</a> ›
+<a href="fashion-accessories.html">Bindi & Jewellery</a> ›
+<strong>Necklaces</strong>
+</div>
 
-<p class="intro">
-Explore our beautiful traditional, party wear and fashion necklace collections.
-</p>
+<div class="heading">
+<h2>Our Necklace Collection</h2>
+<p>Explore our beautiful traditional, party wear and fashion necklace collections.</p>
+</div>
 
 <div class="grid">
 
 <div class="card">
+<div class="photo">
 <img src="Traditional Indian Bridal Jewelry Portrait.png"
-alt="Traditional Necklace Model"
-loading="eager" fetchpriority="high"
-width="400" height="190" onclick="openZoom(this)">
+alt="Traditional Necklace" onclick="openZoom(this)">
+</div>
 <h3>Traditional Necklace</h3>
-<p class="product-code">CI Product Code: CI-AN-001</p>
+<div class="product-code">CI Product Code: CI-AN-001</div>
 <p>Classic Indian traditional styles.</p>
 </div>
 
 <div class="card">
+<div class="photo">
 <img src="Glamorous Blue Stone Necklace Portrait.png"
-alt="Stone Necklace Model"
-loading="eager" fetchpriority="high"
-width="400" height="190" onclick="openZoom(this)">
+alt="Stone Necklace" onclick="openZoom(this)">
+</div>
 <h3>Stone Necklace</h3>
-<p class="product-code">CI Product Code: CI-AN-002</p>
+<div class="product-code">CI Product Code: CI-AN-002</div>
 <p>Beautiful stone-style designs.</p>
 </div>
 
 <div class="card">
+<div class="photo">
 <img src="Elegant Sapphire Party Jewelry Portrait.png"
-alt="Party Wear Necklace Model"
-loading="eager" fetchpriority="high"
-width="400" height="190" onclick="openZoom(this)">
+alt="Party Wear Necklace" onclick="openZoom(this)">
+</div>
 <h3>Party Wear Necklace</h3>
-<p class="product-code">CI Product Code: CI-AN-003</p>
+<div class="product-code">CI Product Code: CI-AN-003</div>
 <p>Elegant styles for special occasions.</p>
 </div>
 
 <div class="card">
+<div class="photo">
 <img src="Bridal Necklace Elegance.png"
-alt="Bridal Necklace Model"
-loading="eager" fetchpriority="high"
-width="400" height="190" onclick="openZoom(this)">
+alt="Bridal Necklace" onclick="openZoom(this)">
+</div>
 <h3>Bridal Necklace</h3>
-<p class="product-code">CI Product Code: CI-AN-004</p>
+<div class="product-code">CI Product Code: CI-AN-004</div>
 <p>Beautiful wedding jewellery designs.</p>
 </div>
 
 <div class="card">
+<div class="photo">
 <img src="Elegant Maroon Beaded Bridal Jewelry.png"
-alt="Beaded Necklace Model"
-loading="eager" fetchpriority="high"
-width="400" height="190" onclick="openZoom(this)">
+alt="Beaded Necklace" onclick="openZoom(this)">
+</div>
 <h3>Beaded Necklace</h3>
-<p class="product-code">CI Product Code: CI-AN-005</p>
+<div class="product-code">CI Product Code: CI-AN-005</div>
 <p>Colourful bead-inspired designs.</p>
 </div>
 
 <div class="card">
+<div class="photo">
 <img src="Elegant Indian Bridal Jewelry Portrait.png"
-alt="Fashion Necklace Model"
-loading="eager" fetchpriority="high"
-width="400" height="190" onclick="openZoom(this)">
+alt="Fashion Necklace Set" onclick="openZoom(this)">
+</div>
 <h3>Fashion Necklace Set</h3>
-<p class="product-code">CI Product Code: CI-AN-006</p>
+<div class="product-code">CI Product Code: CI-AN-006</div>
 <p>Fashionable necklace set designs.</p>
 </div>
 
 </div>
 
-<section class="enquiry">
-<h2>Wholesale Enquiries</h2>
-<p>
-For product details, bulk requirements and sourcing enquiries,
-please contact us.
-</p>
-<a href="business-enquiries.html">Send a Business Enquiry →</a>
-</section>
+<div class="controls">
 
-<div class="back">
-<a href="fashion-accessories.html">← Back to Bindi & Jewellery</a>
-</div>
+<a class="back" href="earrings.html">← Back</a>
 
-</main>
+<a class="inquiry" href="business-enquiries.html">
+✉ Send Business Inquiry
+</a>
 
-<div class="lightbox" id="photoLightbox"
-onclick="closeZoom(event)">
-
-<button class="lightbox-close"
-type="button" onclick="closeZoom()"
-aria-label="Close">×</button>
-
-<div class="zoom-controls"
-onclick="event.stopPropagation()">
-
-<button type="button"
-onclick="changeZoom(-0.5)">−</button>
-
-<button type="button"
-onclick="resetZoom()">↺</button>
-
-<button type="button"
-onclick="changeZoom(0.5)">+</button>
+<a class="next" href="pendants.html">Next →</a>
 
 </div>
 
-<img id="zoomedPhoto" src=""
-alt="Zoomed Necklace Model" draggable="false">
-
-<div class="zoom-hint">
-Mouse Wheel = Zoom | Hold Left Mouse Button = Drag Photo |
-↺ = Reset
+<div class="page-number">
+Page 10 of 11 (Necklaces)
+<div class="dots">● ● ● ● ● ● <span class="current">●</span> ●</div>
 </div>
 
+<div class="features">
+<div>🚚 Global Export</div>
+<div>🤝 Trusted Supplier</div>
+<div>🏅 Quality Products</div>
+<div>📦 Bulk Orders</div>
+<div>🎧 Dedicated Support</div>
 </div>
 
 <footer>
 © Chandan International | All Rights Reserved
 </footer>
 
+</main>
+
+<!-- ZOOM WINDOW -->
+
+<div class="lightbox" id="lightbox">
+
+<button class="close" onclick="closeZoom()">×</button>
+
+<div class="zoom-bar">
+<button onclick="changeZoom(0.4)">+</button>
+<button onclick="resetZoom()">↺</button>
+<button onclick="changeZoom(-0.4)">−</button>
+</div>
+
+<img id="zoomImage" class="zoom-image" alt="Zoomed Necklace" draggable="false">
+
+<div class="zoom-hint">
+Mouse Wheel: Zoom In / Out | Hold Left Mouse Button: Drag | ↺ Reset
+</div>
+
+</div>
+
 <script>
-let currentZoom=1;
-let panX=0;
-let panY=0;
+const lightbox=document.getElementById("lightbox");
+const zoomImage=document.getElementById("zoomImage");
 
-let isDragging=false;
-let dragStartX=0;
-let dragStartY=0;
-let dragOriginX=0;
-let dragOriginY=0;
+let zoom=1,panX=0,panY=0;
+let pointers=new Map();
+let dragging=false;
+let startX=0,startY=0,originX=0,originY=0;
+let pinchDistance=0,pinchZoom=1;
 
-const lightbox=document.getElementById("photoLightbox");
-const zoomedPhoto=document.getElementById("zoomedPhoto");
-
-function applyPhotoTransform(){
-    zoomedPhoto.style.transform=
-    "translate3d("+panX+"px,"+panY+"px,0) scale("+currentZoom+")";
+function applyTransform(){
+ zoomImage.style.transform=
+ `translate3d(${panX}px,${panY}px,0) scale(${zoom})`;
 }
 
 function limitPan(){
-
-    if(currentZoom<=1){
-        panX=0;
-        panY=0;
-        return;
-    }
-
-    const boxWidth=lightbox.clientWidth-30;
-    const boxHeight=lightbox.clientHeight-120;
-
-    const imageWidth=zoomedPhoto.offsetWidth;
-    const imageHeight=zoomedPhoto.offsetHeight;
-
-    const maxX=Math.max(0,(imageWidth*currentZoom-boxWidth)/2);
-    const maxY=Math.max(0,(imageHeight*currentZoom-boxHeight)/2);
-
-    panX=Math.max(-maxX,Math.min(maxX,panX));
-    panY=Math.max(-maxY,Math.min(maxY,panY));
+ if(zoom<=1){panX=0;panY=0;return}
+ const maxX=Math.max(0,(zoomImage.offsetWidth*zoom-lightbox.clientWidth)/2);
+ const maxY=Math.max(0,(zoomImage.offsetHeight*zoom-lightbox.clientHeight)/2);
+ panX=Math.max(-maxX,Math.min(maxX,panX));
+ panY=Math.max(-maxY,Math.min(maxY,panY));
 }
 
-function openZoom(photo){
-
-    zoomedPhoto.src=photo.src;
-    zoomedPhoto.alt=photo.alt;
-
-    currentZoom=1;
-    panX=0;
-    panY=0;
-    isDragging=false;
-
-    lightbox.classList.add("active");
-    document.body.style.overflow="hidden";
-
-    zoomedPhoto.onload=function(){
-        applyPhotoTransform();
-    };
-
-    applyPhotoTransform();
+function openZoom(img){
+ zoomImage.src=img.src;
+ zoomImage.alt=img.alt;
+ zoom=1;panX=0;panY=0;
+ lightbox.classList.add("active");
+ document.body.style.overflow="hidden";
+ zoomImage.onload=applyTransform;
+ applyTransform();
 }
 
 function changeZoom(amount){
-
-    currentZoom=Math.min(5,Math.max(1,currentZoom+amount));
-
-    if(currentZoom===1){
-        panX=0;
-        panY=0;
-    }
-
-    limitPan();
-    applyPhotoTransform();
+ zoom=Math.max(1,Math.min(5,zoom+amount));
+ limitPan();
+ applyTransform();
 }
 
 function resetZoom(){
-
-    currentZoom=1;
-    panX=0;
-    panY=0;
-
-    applyPhotoTransform();
+ zoom=1;panX=0;panY=0;
+ applyTransform();
 }
 
-function closeZoom(event){
-
-    if(event && event.target!==lightbox){
-        return;
-    }
-
-    lightbox.classList.remove("active");
-    zoomedPhoto.src="";
-    document.body.style.overflow="";
-
-    currentZoom=1;
-    panX=0;
-    panY=0;
-    isDragging=false;
-
-    zoomedPhoto.classList.remove("dragging");
+function closeZoom(){
+ lightbox.classList.remove("active");
+ zoomImage.src="";
+ document.body.style.overflow="";
+ zoom=1;panX=0;panY=0;
+ dragging=false;pointers.clear();
+ zoomImage.classList.remove("dragging");
 }
 
-/* MOUSE WHEEL ZOOM */
+lightbox.addEventListener("click",e=>{
+ if(e.target===lightbox)closeZoom();
+});
 
-lightbox.addEventListener("wheel",function(event){
-
-    if(!lightbox.classList.contains("active"))return;
-
-    event.preventDefault();
-
-    if(event.deltaY<0){
-        changeZoom(0.25);
-    }else{
-        changeZoom(-0.25);
-    }
-
+/* Mouse wheel zoom only when photo viewer is open */
+lightbox.addEventListener("wheel",e=>{
+ e.preventDefault();
+ changeZoom(e.deltaY<0?0.25:-0.25);
 },{passive:false});
 
-/* DRAG WITH LEFT MOUSE BUTTON */
-
-zoomedPhoto.addEventListener("pointerdown",function(event){
-
-    if(event.pointerType==="mouse" && event.button!==0)return;
-    if(currentZoom<=1)return;
-
-    event.preventDefault();
-
-    isDragging=true;
-
-    dragStartX=event.clientX;
-    dragStartY=event.clientY;
-
-    dragOriginX=panX;
-    dragOriginY=panY;
-
-    zoomedPhoto.classList.add("dragging");
-    zoomedPhoto.setPointerCapture(event.pointerId);
-
-});
-
-zoomedPhoto.addEventListener("pointermove",function(event){
-
-    if(!isDragging)return;
-
-    panX=dragOriginX+(event.clientX-dragStartX);
-    panY=dragOriginY+(event.clientY-dragStartY);
-
-    limitPan();
-    applyPhotoTransform();
-
-});
-
-function stopDragging(){
-
-    isDragging=false;
-    zoomedPhoto.classList.remove("dragging");
-
+/* Mouse and touch pointer handling */
+function getDistance(a,b){
+ return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
 }
 
-zoomedPhoto.addEventListener("pointerup",stopDragging);
-zoomedPhoto.addEventListener("pointercancel",stopDragging);
-zoomedPhoto.addEventListener("lostpointercapture",stopDragging);
+zoomImage.addEventListener("pointerdown",e=>{
+ if(e.pointerType==="mouse" && e.button!==0)return;
+ e.preventDefault();
 
-zoomedPhoto.addEventListener("dragstart",function(event){
-    event.preventDefault();
+ pointers.set(e.pointerId,{clientX:e.clientX,clientY:e.clientY});
+ zoomImage.setPointerCapture(e.pointerId);
+
+ if(pointers.size===1){
+  if(zoom>1){
+   dragging=true;
+   startX=e.clientX;startY=e.clientY;
+   originX=panX;originY=panY;
+   zoomImage.classList.add("dragging");
+  }
+ }else if(pointers.size===2){
+  const p=[...pointers.values()];
+  pinchDistance=getDistance(p[0],p[1]);
+  pinchZoom=zoom;
+  dragging=false;
+  zoomImage.classList.remove("dragging");
+ }
 });
 
-/* KEYBOARD SHORTCUTS */
+zoomImage.addEventListener("pointermove",e=>{
+ if(!pointers.has(e.pointerId))return;
 
-document.addEventListener("keydown",function(event){
+ pointers.set(e.pointerId,{clientX:e.clientX,clientY:e.clientY});
 
-    if(!lightbox.classList.contains("active"))return;
+ if(pointers.size===2){
+  const p=[...pointers.values()];
+  const d=getDistance(p[0],p[1]);
+  if(pinchDistance>0){
+   zoom=Math.max(1,Math.min(5,pinchZoom*d/pinchDistance));
+   limitPan();applyTransform();
+  }
+  return;
+ }
 
-    if(event.key==="Escape"){
-        closeZoom();
-    }
+ if(dragging && pointers.size===1){
+  panX=originX+e.clientX-startX;
+  panY=originY+e.clientY-startY;
+  limitPan();applyTransform();
+ }
+});
 
-    if(event.key==="+" || event.key==="="){
-        changeZoom(0.5);
-    }
+function endPointer(e){
+ pointers.delete(e.pointerId);
+ if(pointers.size===0){
+  dragging=false;
+  zoomImage.classList.remove("dragging");
+ }else if(pointers.size===1){
+  const p=[...pointers.values()][0];
+  startX=p.clientX;startY=p.clientY;
+  originX=panX;originY=panY;
+  dragging=zoom>1;
+ }
+}
 
-    if(event.key==="-"){
-        changeZoom(-0.5);
-    }
+zoomImage.addEventListener("pointerup",endPointer);
+zoomImage.addEventListener("pointercancel",endPointer);
+zoomImage.addEventListener("lostpointercapture",endPointer);
 
-    if(event.key==="0"){
-        resetZoom();
-    }
+zoomImage.addEventListener("dragstart",e=>e.preventDefault());
 
+document.addEventListener("keydown",e=>{
+ if(!lightbox.classList.contains("active"))return;
+ if(e.key==="Escape")closeZoom();
+ if(e.key==="+"||e.key==="=")changeZoom(.5);
+ if(e.key==="-")changeZoom(-.5);
+ if(e.key==="0")resetZoom();
 });
 </script>
 
