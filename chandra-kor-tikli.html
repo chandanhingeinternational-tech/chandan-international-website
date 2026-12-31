@@ -2,593 +2,305 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Chandra Kor Tikli Collection | Chandan International</title>
 
-<!-- PRELOAD SIX MODEL PHOTOS -->
-<link rel="preload" as="image" href="traditional%20chandra%20kor.webp">
-<link rel="preload" as="image" href="stone%20chandra%20kor.webp">
-<link rel="preload" as="image" href="gold-tone%20chandra%20kor.webp">
-<link rel="preload" as="image" href="Red%20chandra%20kor.webp">
-<link rel="preload" as="image" href="designer%20chandra%20kor.webp">
-<link rel="preload" as="image" href="bridal%20chandra%20kor.webp">
-
 <style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f7fb;color:#263044}
+header{background:#10172f;color:white;border-bottom:3px solid #d5a43b}
+.header-main{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 3%}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:white}
+.brand-logo{width:145px;height:70px;object-fit:contain;background:white;border-radius:7px;padding:3px}
+.brand-copy strong{display:block;font-size:16px}
+.brand-copy small{display:block;color:#e5bd63;font-size:10px;margin-top:5px}
+nav{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:12px;font-weight:bold;padding:7px 4px}
+nav a:hover{color:#e5bd63}
+.dropdown{position:relative}
+.dropdown-menu{display:none;position:absolute;top:100%;left:0;background:white;min-width:185px;max-height:350px;overflow:auto;z-index:50;box-shadow:0 3px 12px #0003;border-radius:7px}
+.dropdown-menu a{display:block;color:#222;padding:9px 12px}
+.dropdown-menu a:hover{background:#eee}
+.dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{display:block}
+.contact-buttons{display:flex;gap:7px;flex-wrap:wrap}
+.contact-buttons a{color:white;text-decoration:none;padding:9px 11px;border-radius:6px;font-size:12px;font-weight:bold}
+.whatsapp{background:#159447}
+.email{background:#2455c5}
+.hero{text-align:center;padding:13px 8px}
+.hero h1{font-family:Georgia,serif;font-size:27px;margin:3px}
+.hero p{font-size:12px;color:#e5d7b4;margin:5px}
+main{max-width:1250px;margin:auto;padding:12px 16px}
+.breadcrumb{background:#e9eafa;padding:10px 13px;border-radius:6px;font-size:12px;margin-bottom:14px}
+.breadcrumb a{color:#243e75;text-decoration:none}
+.heading{text-align:center;margin:12px 0}
+.heading h2{color:#183b79;margin:7px 0;font-size:24px}
+.heading p{font-size:13px;color:#666}
+.top-controls{display:grid;grid-template-columns:100px 1fr 100px;gap:10px;align-items:center;margin:15px 0 18px}
+.top-controls a{text-align:center;text-decoration:none;color:white;font-weight:bold;padding:10px 8px;border-radius:6px;font-size:12px}
+.back{background:#9a303c}
+.inquiry{background:#1455c9}
+.next{background:#18864a}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:white;border:1px solid #e1e3ed;border-radius:12px;padding:10px;text-align:center;box-shadow:0 3px 12px #00000012}
+.photo-frame{height:400px;background:white;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo-frame img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.card h3{color:#253d72;font-size:16px;margin:11px 0 5px}
+.product-code{font-size:13px;font-weight:bold;color:#444;margin:7px 0}
+.card p{font-size:12px;color:#777}
+.page-number{text-align:center;font-size:13px;color:#263e75;margin:20px}
+.wholesale{text-align:center;background:#e9edfb;padding:18px;border-radius:8px;margin:20px 0}
+.wholesale h3{color:#183b79}
+.wholesale a{display:inline-block;background:#1455c9;color:white;text-decoration:none;padding:10px 18px;border-radius:6px;font-weight:bold;font-size:12px}
+footer{background:#101c4c;color:white;text-align:center;padding:12px;font-size:12px;margin-top:20px}
 
-*{
-    box-sizing:border-box;
+/* PHOTO ZOOM */
+.lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.96);align-items:center;justify-content:center;overflow:hidden}
+.lightbox.active{display:flex}
+.zoom-image{max-width:90vw;max-height:82vh;object-fit:contain;cursor:grab;user-select:none;touch-action:none}
+.zoom-image.dragging{cursor:grabbing}
+.close{position:absolute;right:15px;top:12px;width:42px;height:42px;border:0;border-radius:50%;font-size:27px;cursor:pointer}
+.zoom-bar{position:absolute;top:12px;left:15px;display:flex;gap:8px}
+.zoom-bar button{width:42px;height:42px;border:0;border-radius:50%;font-size:23px;font-weight:bold;cursor:pointer}
+.zoom-hint{position:absolute;bottom:12px;color:white;font-size:12px;text-align:center;width:100%;padding:0 10px}
+
+@media(max-width:850px){
+.header-main{justify-content:center}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.photo-frame{height:320px}
 }
-
-body{
-    font-family:Arial,sans-serif;
-    margin:0;
-    background:#fff8f5;
-    color:#333;
+@media(max-width:600px){
+.header-main{flex-direction:column}
+.brand-logo{width:105px;height:58px}
+nav{gap:8px}
+nav a{font-size:11px}
+.contact-buttons{width:100%;justify-content:center}
+.contact-buttons a{flex:1;text-align:center}
+main{padding:9px}
+.heading h2{font-size:21px}
+.top-controls{grid-template-columns:75px 1fr 75px;gap:5px}
+.top-controls a{font-size:10px;padding:9px 4px}
+.grid{grid-template-columns:1fr;gap:13px}
+.photo-frame{height:390px}
 }
-
-/* HEADER */
-
-header{
-    background:linear-gradient(135deg,#7b1746,#a83265);
-    color:white;
-    text-align:center;
-    padding:18px 12px;
-}
-
-header h1{
-    margin:0;
-    font-size:26px;
-}
-
-header p{
-    margin:7px 0 0;
-    font-size:14px;
-}
-
-/* MAIN */
-
-main{
-    max-width:1100px;
-    margin:12px auto;
-    padding:10px 15px;
-}
-
-h2{
-    color:#7b1746;
-    text-align:center;
-    font-size:22px;
-    margin:5px 0 8px;
-}
-
-.intro{
-    text-align:center;
-    font-size:13px;
-    line-height:1.5;
-    margin:0 0 14px;
-    color:#666;
-}
-
-/* THREE BOXES ABOVE AND THREE BELOW */
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:13px;
-    align-items:stretch;
-}
-
-/* RECTANGLE BOX */
-
-.card{
-    background:white;
-    padding:8px;
-    border-radius:12px;
-    text-align:center;
-    box-shadow:0 2px 10px rgba(0,0,0,0.12);
-    border:1px solid #f0e3e8;
-    overflow:hidden;
-}
-
-/* MODEL PHOTO - CLICK TO ZOOM */
-
-.card img{
-    display:block;
-    width:100%;
-    height:220px;
-    object-fit:contain;
-    object-position:center center;
-    background:#fff;
-    border-radius:8px;
-    cursor:zoom-in;
-    transition:transform 0.2s ease;
-}
-
-/* PRODUCT NAME */
-
-.card h3{
-    color:#7b1746;
-    font-size:15px;
-    margin:9px 2px 5px;
-}
-
-.card p{
-    color:#666;
-    font-size:12px;
-    margin:0 0 5px;
-    line-height:1.4;
-}
-
-/* CI PRODUCT CODE */
-
-.product-code{
-    color:#7b1746 !important;
-    background:#fff0f5;
-    border:1px solid #f0e3e8;
-    border-radius:5px;
-    display:inline-block;
-    padding:5px 9px;
-    font-size:11px !important;
-    font-weight:bold;
-    margin:4px 0 7px !important;
-}
-
-/* WHOLESALE ENQUIRY */
-
-.enquiry{
-    text-align:center;
-    margin:16px 0 12px;
-}
-
-.enquiry h2{
-    font-size:20px;
-}
-
-.enquiry p{
-    font-size:13px;
-}
-
-a{
-    color:#7b1746;
-    font-weight:bold;
-    text-decoration:none;
-}
-
-.back{
-    text-align:center;
-    margin:12px 0;
-    font-size:14px;
-}
-
-/* PHOTO ZOOM LIGHTBOX */
-
-.lightbox{
-    display:none;
-    position:fixed;
-    z-index:9999;
-    inset:0;
-    background:rgba(0,0,0,0.95);
-    align-items:center;
-    justify-content:center;
-    padding:65px 15px 25px;
-    overflow:hidden;
-}
-
-.lightbox.active{
-    display:flex;
-}
-
-.lightbox img{
-    max-width:100%;
-    max-height:100%;
-    width:auto;
-    height:auto;
-    object-fit:contain;
-    transform:scale(1);
-    transform-origin:center center;
-    transition:transform 0.2s ease;
-    cursor:grab;
-    user-select:none;
-    -webkit-user-drag:none;
-}
-
-.zoom-controls{
-    position:absolute;
-    top:12px;
-    left:50%;
-    transform:translateX(-50%);
-    display:flex;
-    gap:10px;
-    align-items:center;
-    z-index:10001;
-}
-
-.zoom-controls button,
-.lightbox-close{
-    border:none;
-    border-radius:8px;
-    background:white;
-    color:#7b1746;
-    font-size:22px;
-    font-weight:bold;
-    width:43px;
-    height:43px;
-    cursor:pointer;
-}
-
-.zoom-controls button:active,
-.lightbox-close:active{
-    background:#f5dce7;
-}
-
-.lightbox-close{
-    position:absolute;
-    top:12px;
-    right:12px;
-    font-size:28px;
-    z-index:10002;
-}
-
-.zoom-hint{
-    position:absolute;
-    bottom:12px;
-    left:0;
-    width:100%;
-    text-align:center;
-    color:white;
-    font-size:12px;
-    pointer-events:none;
-}
-
-/* FOOTER */
-
-footer{
-    text-align:center;
-    background:#7b1746;
-    color:white;
-    padding:14px;
-    font-size:13px;
-}
-
-/* TABLET AND MOBILE */
-
-@media(max-width:700px){
-
-    .grid{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:10px;
-    }
-
-    .card img{
-        height:200px;
-    }
-
-    header h1{
-        font-size:21px;
-    }
-
-}
-
-@media(max-width:380px){
-
-    .card img{
-        height:170px;
-    }
-
-    .card h3{
-        font-size:13px;
-    }
-
-}
-
 </style>
 </head>
 
 <body>
-
 <header>
+<div class="header-main">
+<a class="brand" href="index.html">
+<img class="brand-logo" src="chandan-logo.jpg" alt="Chandan International Logo">
+<span class="brand-copy">
+<strong>CHANDAN INTERNATIONAL</strong>
+<small>IMPORT • EXPORT • GLOBAL TRADE</small>
+</span>
+</a>
 
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<div class="dropdown">
+<a href="consumer-products.html">Products ▼</a>
+<div class="dropdown-menu">
+<a href="consumer-products.html">All Products</a>
+<a href="sticker-bindi.html">Sticker Bindi</a>
+<a href="plain-bindi.html">Plain Bindi</a>
+<a href="velvet-bindi.html">Velvet Bindi</a>
+<a href="fancy-bindi.html">Fancy Bindi</a>
+<a href="bridal-stone-bindi.html">Bridal Stone Bindi</a>
+<a href="chandra-kor-tikli.html">Chandra Kor Tikli</a>
+<a href="multicolor-bindi.html">Multicolor Bindi</a>
+<a href="traditional-tikli.html">Traditional Tikli</a>
+<a href="earrings.html">Earrings</a>
+<a href="necklaces.html">Necklaces</a>
+<a href="pendants.html">Pendants</a>
+</div>
+</div>
+<a href="services.html">Services</a>
+<a href="business-enquiries.html">Business Inquiry</a>
+<a href="contact-us.html">Contact Us</a>
+</nav>
+
+<div class="contact-buttons">
+<a class="whatsapp" href="https://wa.me/919764409105" target="_blank" rel="noopener">WhatsApp Inquiry</a>
+<a class="email" href="mailto:inquiry@chandaninternational.com?subject=Chandra%20Kor%20Tikli%20Inquiry">Email Inquiry</a>
+</div>
+</div>
+
+<div class="hero">
 <h1>Chandra Kor Tikli Collection</h1>
-
-<p>Chandan International | Traditional Indian Products</p>
-
+<p>Chandan International | Indian Traditional Jewellery</p>
+</div>
 </header>
 
 <main>
+<div class="breadcrumb">
+<a href="index.html">Home</a> ›
+<a href="consumer-products.html">Products</a> ›
+<a href="fashion-accessories.html">Bindi & Jewellery</a> ›
+Chandra Kor Tikli
+</div>
 
-<h2>Traditional Maharashtrian Chandra Kor Tikli</h2>
+<div class="heading">
+<h2>Our Chandra Kor Tikli Collection</h2>
+<p>Explore traditional, stone-studded, designer and bridal Chandra Kor styles.</p>
+</div>
 
-<p class="intro">
-Explore traditional crescent-shaped Chandra Kor Tikli designs
-inspired by Maharashtrian culture and Indian festive wear.
-Product options can be discussed according to buyer requirements.
-</p>
+<div class="top-controls">
+<a class="back" href="bridal-stone-bindi.html">← Back</a>
+<a class="inquiry" href="business-enquiries.html">✉ Send Business Inquiry</a>
+<a class="next" href="multicolor-bindi.html">Next →</a>
+</div>
 
 <div class="grid">
 
-<!-- 1 TRADITIONAL CHANDRA KOR -->
-
 <div class="card">
-
-<img
-src="traditional%20chandra%20kor.webp"
-alt="Traditional Chandra Kor Tikli Model"
-loading="eager"
-fetchpriority="high"
-width="400"
-height="220"
-onclick="openZoom(this)">
-
+<div class="photo-frame">
+<img src="Traditional Chandra Kor Tikli Portrait.png" alt="Traditional Chandra Kor" onclick="openZoom(this)">
+</div>
 <h3>Traditional Chandra Kor</h3>
-
-<p class="product-code">CI Product Code: CI-CK-001</p>
-
-<p>Classic crescent-shaped tikli styles.</p>
-
+<div class="product-code">CI Product Code: CI-CK-001</div>
+<p>Classic traditional Chandra Kor design.</p>
 </div>
 
-
-<!-- 2 STONE CHANDRA KOR -->
-
 <div class="card">
-
-<img
-src="stone%20chandra%20kor.webp"
-alt="Stone Chandra Kor Tikli Model"
-loading="eager"
-fetchpriority="high"
-width="400"
-height="220"
-onclick="openZoom(this)">
-
+<div class="photo-frame">
+<img src="Stone Chandra Kor Tikli Portrait.png" alt="Stone Chandra Kor" onclick="openZoom(this)">
+</div>
 <h3>Stone Chandra Kor</h3>
-
-<p class="product-code">CI Product Code: CI-CK-002</p>
-
-<p>Decorative stone-style designs.</p>
-
+<div class="product-code">CI Product Code: CI-CK-002</div>
+<p>Beautiful stone-studded design.</p>
 </div>
 
-
-<!-- 3 GOLD-TONE CHANDRA KOR -->
-
 <div class="card">
-
-<img
-src="gold-tone%20chandra%20kor.webp"
-alt="Gold Tone Chandra Kor Tikli Model"
-loading="eager"
-fetchpriority="high"
-width="400"
-height="220"
-onclick="openZoom(this)">
-
+<div class="photo-frame">
+<img src="Gold Tone Chandra Kor Tikli Portrait.png" alt="Gold Tone Chandra Kor" onclick="openZoom(this)">
+</div>
 <h3>Gold-Tone Chandra Kor</h3>
-
-<p class="product-code">CI Product Code: CI-CK-003</p>
-
-<p>Traditional gold-tone appearance.</p>
-
+<div class="product-code">CI Product Code: CI-CK-003</div>
+<p>Elegant gold-tone traditional style.</p>
 </div>
 
-
-<!-- 4 RED CHANDRA KOR -->
-
 <div class="card">
-
-<img
-src="Red%20chandra%20kor.webp"
-alt="Red Chandra Kor Tikli Model"
-loading="eager"
-fetchpriority="high"
-width="400"
-height="220"
-onclick="openZoom(this)">
-
+<div class="photo-frame">
+<img src="Red Chandra Kor Tikli Portrait.png" alt="Red Chandra Kor" onclick="openZoom(this)">
+</div>
 <h3>Red Chandra Kor</h3>
-
-<p class="product-code">CI Product Code: CI-CK-004</p>
-
-<p>Traditional red colour options.</p>
-
+<div class="product-code">CI Product Code: CI-CK-004</div>
+<p>Traditional red colour design.</p>
 </div>
 
-
-<!-- 5 DESIGNER CHANDRA KOR -->
-
 <div class="card">
-
-<img
-src="designer%20chandra%20kor.webp"
-alt="Designer Chandra Kor Tikli Model"
-loading="eager"
-fetchpriority="high"
-width="400"
-height="220"
-onclick="openZoom(this)">
-
+<div class="photo-frame">
+<img src="Designer Chandra Kor Tikli Portrait.png" alt="Designer Chandra Kor" onclick="openZoom(this)">
+</div>
 <h3>Designer Chandra Kor</h3>
-
-<p class="product-code">CI Product Code: CI-CK-005</p>
-
-<p>Decorative designer patterns.</p>
-
+<div class="product-code">CI Product Code: CI-CK-005</div>
+<p>Decorative designer Chandra Kor.</p>
 </div>
-
-
-<!-- 6 BRIDAL CHANDRA KOR -->
 
 <div class="card">
-
-<img
-src="bridal%20chandra%20kor.webp"
-alt="Bridal Chandra Kor Tikli Model"
-loading="eager"
-fetchpriority="high"
-width="400"
-height="220"
-onclick="openZoom(this)">
-
+<div class="photo-frame">
+<img src="Bridal Chandra Kor Tikli Portrait.png" alt="Bridal Chandra Kor" onclick="openZoom(this)">
+</div>
 <h3>Bridal Chandra Kor</h3>
-
-<p class="product-code">CI Product Code: CI-CK-006</p>
-
-<p>Special occasion and bridal styles.</p>
-
+<div class="product-code">CI Product Code: CI-CK-006</div>
+<p>Beautiful bridal collection design.</p>
 </div>
 
 </div>
 
+<div class="page-number">Page 7 of 11 (Chandra Kor Tikli)</div>
 
-<!-- WHOLESALE ENQUIRIES -->
-
-<section class="enquiry">
-
-<h2>Wholesale Enquiries</h2>
-
-<p>
-For product details, bulk requirements and sourcing enquiries,
-please contact us.
-</p>
-
-<a href="business-enquiries.html">
-Send a Business Enquiry →
-</a>
-
-</section>
-
-
-<!-- BACK LINK -->
-
-<div class="back">
-
-<a href="fashion-accessories.html">
-← Back to Bindi & Jewellery
-</a>
-
+<div class="wholesale">
+<h3>Wholesale Enquiries</h3>
+<p>Contact us for bulk orders and international export enquiries.</p>
+<a href="business-enquiries.html">Send Business Inquiry →</a>
 </div>
-
 </main>
 
-
-<!-- PHOTO ZOOM WINDOW -->
-
-<div class="lightbox" id="photoLightbox"
-     onclick="closeZoom(event)">
-
-<button class="lightbox-close"
-        type="button"
-        onclick="closeZoom()"
-        aria-label="Close">×</button>
-
-<div class="zoom-controls">
-
-<button type="button"
-        onclick="changeZoom(0.5)"
-        aria-label="Zoom out">−</button>
-
-<button type="button"
-        onclick="resetZoom()"
-        aria-label="Reset zoom">↺</button>
-
-<button type="button"
-        onclick="changeZoom(-0.5)"
-        aria-label="Zoom in">+</button>
-
-</div>
-
-<img id="zoomedPhoto"
-     src=""
-     alt="Zoomed Chandra Kor Tikli Model"
-     onclick="event.stopPropagation()">
-
-<div class="zoom-hint">
-Use + and − to zoom. Tap outside the photo or × to close.
-</div>
-
-</div>
-
-
 <footer>
-
-© Chandan International | All Rights Reserved
-
+© Chandan International | All Rights Reserved | Import • Export • Global Trade
 </footer>
 
+<div class="lightbox" id="lightbox">
+<button class="close" onclick="closeZoom()">×</button>
+<div class="zoom-bar">
+<button onclick="changeZoom(-0.25)">−</button>
+<button onclick="resetZoom()">↺</button>
+<button onclick="changeZoom(0.25)">+</button>
+</div>
+<img id="zoomImage" class="zoom-image" alt="Zoomed Chandra Kor photo" draggable="false">
+<div class="zoom-hint">Mouse Wheel: Zoom In / Out | Hold Left Mouse Button: Drag Photo | Esc: Close</div>
+</div>
 
 <script>
+const lightbox=document.getElementById("lightbox");
+const zoomImage=document.getElementById("zoomImage");
+let zoom=1,panX=0,panY=0,dragging=false,startX=0,startY=0,originX=0,originY=0;
 
-let currentZoom = 1;
-
+function applyTransform(){
+zoomImage.style.transform=`translate3d(${panX}px,${panY}px,0) scale(${zoom})`;
+}
 function openZoom(photo){
-
-    const lightbox = document.getElementById("photoLightbox");
-    const zoomedPhoto = document.getElementById("zoomedPhoto");
-
-    zoomedPhoto.src = photo.src;
-    zoomedPhoto.alt = photo.alt;
-
-    currentZoom = 1;
-    zoomedPhoto.style.transform = "scale(1)";
-
-    lightbox.classList.add("active");
-    document.body.style.overflow = "hidden";
+zoomImage.src=photo.src;
+zoomImage.alt=photo.alt;
+zoom=1;panX=0;panY=0;
+lightbox.classList.add("active");
+document.body.style.overflow="hidden";
+applyTransform();
 }
-
 function changeZoom(amount){
-
-    const zoomedPhoto = document.getElementById("zoomedPhoto");
-
-    currentZoom = Math.min(4, Math.max(1, currentZoom + amount));
-
-    zoomedPhoto.style.transform = "scale(" + currentZoom + ")";
+zoom=Math.max(1,Math.min(5,zoom+amount));
+if(zoom===1){panX=0;panY=0}
+applyTransform();
 }
-
 function resetZoom(){
-
-    currentZoom = 1;
-
-    document.getElementById("zoomedPhoto").style.transform = "scale(1)";
+zoom=1;panX=0;panY=0;applyTransform();
 }
-
-function closeZoom(event){
-
-    if(event && event.target !== document.getElementById("photoLightbox")){
-        return;
-    }
-
-    document.getElementById("photoLightbox").classList.remove("active");
-    document.getElementById("zoomedPhoto").src = "";
-    document.body.style.overflow = "";
-
-    currentZoom = 1;
+function closeZoom(){
+lightbox.classList.remove("active");
+zoomImage.src="";
+document.body.style.overflow="";
+resetZoom();
 }
-
-document.addEventListener("keydown", function(event){
-
-    const lightbox = document.getElementById("photoLightbox");
-
-    if(!lightbox.classList.contains("active")){
-        return;
-    }
-
-    if(event.key === "Escape"){
-        closeZoom();
-    }
-
-    if(event.key === "+" || event.key === "="){
-        changeZoom(0.5);
-    }
-
-    if(event.key === "-"){
-        changeZoom(-0.5);
-    }
-
+lightbox.addEventListener("click",e=>{
+if(e.target===lightbox)closeZoom();
 });
+lightbox.addEventListener("wheel",e=>{
+if(!lightbox.classList.contains("active"))return;
+e.preventDefault();
+changeZoom(e.deltaY<0?0.25:-0.25);
+},{passive:false});
 
+zoomImage.addEventListener("pointerdown",e=>{
+if(zoom<=1)return;
+dragging=true;
+startX=e.clientX;startY=e.clientY;
+originX=panX;originY=panY;
+zoomImage.classList.add("dragging");
+zoomImage.setPointerCapture(e.pointerId);
+});
+zoomImage.addEventListener("pointermove",e=>{
+if(!dragging)return;
+panX=originX+(e.clientX-startX);
+panY=originY+(e.clientY-startY);
+applyTransform();
+});
+function stopDrag(){
+dragging=false;
+zoomImage.classList.remove("dragging");
+}
+zoomImage.addEventListener("pointerup",stopDrag);
+zoomImage.addEventListener("pointercancel",stopDrag);
+document.addEventListener("keydown",e=>{
+if(!lightbox.classList.contains("active"))return;
+if(e.key==="Escape")closeZoom();
+if(e.key==="+"||e.key==="=")changeZoom(0.25);
+if(e.key==="-")changeZoom(-0.25);
+if(e.key==="0")resetZoom();
+});
 </script>
-
 </body>
 </html>
