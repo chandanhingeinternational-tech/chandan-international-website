@@ -4,643 +4,267 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Plain Bindi Collection | Chandan International</title>
-
 <style>
-*{
-    box-sizing:border-box;
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#222}
+header{background:#fff;box-shadow:0 2px 10px #0001}
+.header-top{max-width:1200px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:75px;height:75px;object-fit:contain}
+.brand h2{margin:0;color:#123b70;font-size:23px}
+.brand p{margin:5px 0 0;font-size:12px;letter-spacing:1px;color:#555}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:17px;padding:12px 15px;background:#123b70}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:#ffd36a}
+.contact-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.contact-buttons a{padding:11px 16px;border-radius:5px;color:white;text-decoration:none;font-weight:bold;font-size:13px}
+.whatsapp{background:#168b45}
+.email{background:#174c88}
+.hero{background:linear-gradient(120deg,#123b70,#2878ad);color:white;text-align:center;padding:35px 15px}
+.hero h1{margin:0 0 10px;font-size:30px}
+.hero p{margin:0}
+main{max-width:1200px;margin:25px auto;padding:0 18px}
+.breadcrumb{font-size:13px;margin-bottom:25px;color:#555}
+.breadcrumb a{color:#175a9a;text-decoration:none}
+.heading{text-align:center;margin-bottom:20px}
+.heading h2{color:#123b70;font-size:27px;margin-bottom:8px}
+.heading p{color:#555}
+.top-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:25px 0}
+.top-controls a{text-decoration:none;color:white;padding:12px 20px;border-radius:5px;font-weight:bold;font-size:14px}
+.back{background:#555}
+.inquiry{background:#168b45}
+.next{background:#174c88}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:white;border-radius:10px;padding:14px;text-align:center;box-shadow:0 3px 14px #0001;border:1px solid #e5e5e5}
+.photo-frame{width:100%;height:290px;background:#f1f1f1;border-radius:7px;overflow:hidden}
+.photo-frame img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.card h3{color:#123b70;margin:14px 0 8px}
+.product-code{display:inline-block;background:#eaf2ff;color:#174c88;padding:8px 12px;border-radius:5px;font-size:14px;font-weight:bold}
+.card p{font-size:13px;color:#666}
+.page-number{text-align:center;margin:30px 0;color:#555;font-weight:bold}
+footer{text-align:center;background:#123b70;color:white;padding:22px 15px;margin-top:35px;font-size:13px}
+.lightbox{display:none;position:fixed;z-index:9999;inset:0;background:rgba(0,0,0,.94);align-items:center;justify-content:center;overflow:hidden}
+.lightbox.active{display:flex}
+.zoom-image{max-width:85vw;max-height:82vh;object-fit:contain;cursor:grab;user-select:none;transform:translate(0px,0px) scale(1)}
+.zoom-controls{position:absolute;top:18px;right:18px;display:flex;gap:8px;z-index:2}
+.zoom-controls button{width:42px;height:42px;border:0;border-radius:5px;background:white;color:#123b70;font-size:23px;font-weight:bold;cursor:pointer}
+.zoom-help{position:absolute;bottom:18px;color:white;text-align:center;font-size:13px;padding:0 10px}
+@media(max-width:750px){
+.header-top{justify-content:center;text-align:center}
+.brand{justify-content:center}
+nav{gap:12px}
+nav a{font-size:12px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.photo-frame{height:210px}
+.card{padding:9px}
+.card h3{font-size:15px}
+.product-code{font-size:12px;padding:7px}
+.top-controls{justify-content:center}
+.top-controls a{padding:10px 12px;font-size:12px}
+.hero h1{font-size:24px}
 }
-
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#fff8f6;
-    color:#30243a;
-    line-height:1.4;
+@media(max-width:420px){
+.grid{grid-template-columns:1fr}
+.photo-frame{height:280px}
 }
-
-/* HEADER */
-
-header{
-    background:#20162f;
-    color:white;
-    padding:10px 5%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-}
-
-header h2{
-    color:#edc27e;
-    margin:0;
-    font-size:20px;
-}
-
-nav a{
-    color:white;
-    text-decoration:none;
-    margin:6px;
-    font-size:13px;
-}
-
-nav a:hover{
-    color:#edc27e;
-}
-
-/* COMPACT HERO */
-
-.hero{
-    background:linear-gradient(120deg,#492344,#9a5267);
-    color:white;
-    text-align:center;
-    padding:12px 10px;
-}
-
-.hero h1{
-    font-size:23px;
-    margin:0 0 5px;
-}
-
-.hero p{
-    font-size:12px;
-    margin:4px 0;
-}
-
-.btn{
-    display:inline-block;
-    background:#e9b875;
-    color:#28172f;
-    padding:6px 15px;
-    border-radius:5px;
-    text-decoration:none;
-    font-weight:bold;
-    font-size:12px;
-    margin-top:5px;
-}
-
-/* PRODUCT SECTION */
-
-.container{
-    max-width:1150px;
-    margin:auto;
-    padding:10px 15px 20px;
-}
-
-.section-title{
-    text-align:center;
-    color:#492344;
-    font-size:22px;
-    margin:0 0 3px;
-}
-
-.section-description{
-    text-align:center;
-    font-size:12px;
-    margin:0 0 10px;
-}
-
-/* SIX MODEL GRID */
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:12px;
-}
-
-.card{
-    background:white;
-    padding:8px;
-    border-radius:9px;
-    text-align:center;
-    box-shadow:0 3px 12px #0001;
-    overflow:hidden;
-}
-
-.card img{
-    width:100%;
-    height:130px;
-    object-fit:cover;
-    object-position:center 30%;
-    border-radius:8px;
-    display:block;
-    cursor:zoom-in;
-}
-
-.card h3{
-    color:#8c3e60;
-    margin:5px 0 2px;
-    font-size:14px;
-    line-height:1.3;
-}
-
-.card p{
-    font-size:11px;
-    color:#655b66;
-    margin:2px 0;
-}
-
-/* CI PRODUCT CODE */
-
-.product-code{
-    color:#8c3e60 !important;
-    font-size:11px !important;
-    font-weight:bold;
-    margin:5px 0 !important;
-}
-
-/* ENQUIRY */
-
-.cta{
-    text-align:center;
-    background:#30203c;
-    color:white;
-    padding:25px 15px;
-}
-
-.cta h2{
-    font-size:20px;
-    margin:0 0 5px;
-}
-
-.cta p{
-    font-size:13px;
-}
-
-/* FOOTER */
-
-footer{
-    text-align:center;
-    background:#20162f;
-    color:white;
-    padding:18px;
-    font-size:12px;
-}
-
-footer a{
-    color:#edc27e;
-    text-decoration:none;
-}
-
-/* PHOTO ZOOM */
-
-.lightbox{
-    display:none;
-    position:fixed;
-    z-index:9999;
-    inset:0;
-    background:rgba(0,0,0,0.94);
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-    padding:55px 12px 35px;
-    overflow:hidden;
-}
-
-.lightbox.active{
-    display:flex;
-}
-
-.lightbox img{
-    max-width:95%;
-    max-height:78vh;
-    width:auto;
-    height:auto;
-    object-fit:contain;
-    transform:scale(1);
-    transform-origin:center center;
-    transition:transform 0.12s ease;
-}
-
-.lightbox-close{
-    position:absolute;
-    top:12px;
-    right:18px;
-    background:white;
-    color:#333;
-    border:0;
-    border-radius:50%;
-    width:38px;
-    height:38px;
-    font-size:26px;
-    cursor:pointer;
-    z-index:2;
-}
-
-.zoom-controls{
-    position:absolute;
-    top:13px;
-    left:15px;
-    display:flex;
-    gap:8px;
-    z-index:2;
-}
-
-.zoom-controls button{
-    width:38px;
-    height:38px;
-    border:0;
-    border-radius:50%;
-    background:white;
-    color:#333;
-    font-size:23px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.zoom-hint{
-    color:white;
-    font-size:12px;
-    margin-top:12px;
-    text-align:center;
-}
-
-/* LAPTOP AND MOBILE */
-
-@media(max-width:600px){
-
-    header{
-        padding:9px 10px;
-        justify-content:center;
-        text-align:center;
-    }
-
-    header h2{
-        font-size:17px;
-    }
-
-    nav{
-        margin-top:5px;
-    }
-
-    nav a{
-        font-size:11px;
-        margin:4px;
-    }
-
-    .hero{
-        padding:10px 8px;
-    }
-
-    .hero h1{
-        font-size:19px;
-    }
-
-    .hero p{
-        font-size:10px;
-    }
-
-    .container{
-        padding:8px 8px 15px;
-    }
-
-    .section-title{
-        font-size:19px;
-    }
-
-    .section-description{
-        font-size:10px;
-        margin-bottom:8px;
-    }
-
-    .grid{
-        grid-template-columns:repeat(3,minmax(0,1fr));
-        gap:7px;
-    }
-
-    .card{
-        padding:5px;
-    }
-
-    .card img{
-        height:90px;
-    }
-
-    .card h3{
-        font-size:11px;
-        margin:4px 0;
-    }
-
-    .card p{
-        font-size:9px;
-    }
-}
-
 </style>
 </head>
-
 <body>
 
-<!-- HEADER -->
-
 <header>
-
-<h2>CHANDAN INTERNATIONAL</h2>
+<div class="header-top">
+<div class="brand">
+<img src="chandan-logo.jpg" alt="Chandan International Logo">
+<div>
+<h2>Chandan International</h2>
+<p>IMPORT • EXPORT • GLOBAL TRADE</p>
+</div>
+</div>
+<div class="contact-buttons">
+<a class="whatsapp" href="https://wa.me/919764409105" target="_blank" rel="noopener">WhatsApp Inquiry</a>
+<a class="email" href="mailto:inquiry@chandaninternational.com?subject=Plain%20Bindi%20Inquiry">Email Inquiry</a>
+</div>
+</div>
 
 <nav>
 <a href="index.html">Home</a>
-<a href="fashion-accessories.html">Bindi & Jewellery</a>
-<a href="business-enquiries.html">Contact</a>
+<a href="about.html">About</a>
+<a href="consumer-products.html">Products</a>
+<a href="services.html">Services</a>
+<a href="business-enquiries.html">Business Inquiry</a>
+<a href="contact-us.html">Contact Us</a>
 </nav>
 
+<div class="hero">
+<h1>Plain Bindi Collection</h1>
+<p>Chandan International | Indian Traditional Products</p>
+</div>
 </header>
 
-<!-- SMALL HERO SECTION -->
+<main>
+<div class="breadcrumb">
+<a href="index.html">Home</a> ›
+<a href="consumer-products.html">Products</a> ›
+<a href="fashion-accessories.html">Bindi & Jewellery</a> ›
+Plain Bindi
+</div>
 
-<section class="hero">
+<div class="heading">
+<h2>Our Plain Bindi Collection</h2>
+<p>Explore our beautiful everyday, traditional and colourful plain bindi designs.</p>
+</div>
 
-<h1>Indian Plain Bindi Collection</h1>
-
-<p>Traditional Indian Bindis for Everyday Wear and Global Markets</p>
-
-<a class="btn" href="business-enquiries.html">
-Wholesale Enquiry
-</a>
-
-</section>
-
-<!-- SIX MODEL COLLECTION -->
-
-<div class="container">
-
-<h2 class="section-title">
-Our Plain Bindi Collection
-</h2>
-
-<p class="section-description">
-Explore Our Traditional Indian Plain Sticker Bindis
-</p>
+<div class="top-controls">
+<a class="back" href="sticker-bindi.html">← Back</a>
+<a class="inquiry" href="business-enquiries.html">✉ Send Business Inquiry</a>
+<a class="next" href="velvet-bindi.html">Next →</a>
+</div>
 
 <div class="grid">
 
-<!-- 1 ROUND PLAIN BINDI -->
-
 <div class="card">
-
-<img
-src="54dfc994-6f47-421d-ab14-7345f14c9d88.png"
-alt="Round Plain Bindi Model"
-onclick="openZoom(this)">
-
+<div class="photo-frame">
+<img src="Round Plain Bindi Portrait.png" alt="Round Plain Bindi" onclick="openZoom(this)">
+</div>
 <h3>Round Plain Bindi</h3>
-
-<p class="product-code">CI Product Code: CI-PB-001</p>
-
-<p>Classic Round Red Bindi</p>
-
+<div class="product-code">CI Product Code: CI-PB-001</div>
+<p>Classic round plain bindi designs.</p>
 </div>
-
-<!-- 2 BLACK BINDI -->
 
 <div class="card">
-
-<img
-src="85d53e7d-0282-4f45-b56d-317e5b1d12de.png"
-alt="Black Bindi Model"
-onclick="openZoom(this)">
-
-<h3>Black Bindi</h3>
-
-<p class="product-code">CI Product Code: CI-PB-002</p>
-
-<p>Traditional Black Bindi</p>
-
+<div class="photo-frame">
+<img src="Small Plain Bindi Portrait.png" alt="Small Plain Bindi" onclick="openZoom(this)">
 </div>
-
-<!-- 3 RED BINDI -->
+<h3>Small Plain Bindi</h3>
+<div class="product-code">CI Product Code: CI-PB-002</div>
+<p>Simple and elegant small bindi designs.</p>
+</div>
 
 <div class="card">
-
-<img
-src="6af0fd2f-fe25-4538-ab51-2b0c0bfa72db.png"
-alt="Red Bindi Model"
-onclick="openZoom(this)">
-
-<h3>Red Bindi</h3>
-
-<p class="product-code">CI Product Code: CI-PB-003</p>
-
-<p>Classic Red Sticker Bindi</p>
-
+<div class="photo-frame">
+<img src="Big Plain Bindi Portrait.png" alt="Big Plain Bindi" onclick="openZoom(this)">
 </div>
-
-<!-- 4 SMALL DAILY WEAR BINDI -->
+<h3>Big Plain Bindi</h3>
+<div class="product-code">CI Product Code: CI-PB-003</div>
+<p>Traditional large-size plain bindi designs.</p>
+</div>
 
 <div class="card">
-
-<img
-src="c763e85b-a318-4963-acc1-3c6d1413f723.png"
-alt="Small Daily Wear Bindi Model"
-onclick="openZoom(this)">
-
-<h3>Small Daily Wear Bindi</h3>
-
-<p class="product-code">CI Product Code: CI-PB-004</p>
-
-<p>Tiny Everyday Bindi</p>
-
+<div class="photo-frame">
+<img src="Red Plain Bindi Portrait.png" alt="Red Plain Bindi" onclick="openZoom(this)">
 </div>
-
-<!-- 5 MULTICOLOUR BINDI -->
+<h3>Red Plain Bindi</h3>
+<div class="product-code">CI Product Code: CI-PB-004</div>
+<p>Traditional red plain bindi collection.</p>
+</div>
 
 <div class="card">
-
-<img
-src="5faa9a92-93e1-4d0f-b6fd-7db3a16544a7.png"
-alt="Multicolour Bindi Model"
-onclick="openZoom(this)">
-
-<h3>Multicolour Bindi</h3>
-
-<p class="product-code">CI Product Code: CI-PB-005</p>
-
-<p>Colourful Sticker Bindi</p>
-
+<div class="photo-frame">
+<img src="Maroon Plain Bindi Portrait.png" alt="Maroon Plain Bindi" onclick="openZoom(this)">
 </div>
-
-<!-- 6 TRADITIONAL BINDI -->
+<h3>Maroon Plain Bindi</h3>
+<div class="product-code">CI Product Code: CI-PB-005</div>
+<p>Beautiful maroon plain bindi designs.</p>
+</div>
 
 <div class="card">
-
-<img
-src="9f6419a2-1d8b-4d46-b717-9ccfcb757032.png"
-alt="Traditional Bindi Model"
-onclick="openZoom(this)">
-
-<h3>Traditional Bindi</h3>
-
-<p class="product-code">CI Product Code: CI-PB-006</p>
-
-<p>Traditional Indian Bindi</p>
-
+<div class="photo-frame">
+<img src="Multicolor Plain Bindi Portrait.png" alt="Multicolor Plain Bindi" onclick="openZoom(this)">
+</div>
+<h3>Multicolor Plain Bindi</h3>
+<div class="product-code">CI Product Code: CI-PB-006</div>
+<p>Colourful plain bindi options.</p>
 </div>
 
 </div>
+
+<div class="page-number">Page 2 of 11 — Plain Bindi</div>
+
+<div class="top-controls">
+<a class="back" href="sticker-bindi.html">← Back</a>
+<a class="inquiry" href="business-enquiries.html">✉ Send Business Inquiry</a>
+<a class="next" href="velvet-bindi.html">Next →</a>
 </div>
-
-<!-- ENQUIRY SECTION -->
-
-<section class="cta">
-
-<h2>Looking for Plain Bindi Suppliers in India?</h2>
-
-<p>
-Contact Chandan International for wholesale
-and bulk sourcing enquiries.
-</p>
-
-<a class="btn" href="business-enquiries.html">
-Send Business Enquiry
-</a>
-
-</section>
-
-<!-- FOOTER -->
+</main>
 
 <footer>
-
-<p>© 2026 Chandan International. All Rights Reserved.</p>
-
-<p>Indian Bindi & Traditional Products Export</p>
-
-<a href="index.html">Back to Home</a>
-
+<strong>CHANDAN INTERNATIONAL</strong><br>
+IMPORT • EXPORT • GLOBAL TRADE<br><br>
+WhatsApp: +91 97644 09105<br>
+Email: inquiry@chandaninternational.com<br><br>
+© 2026 Chandan International. All Rights Reserved.
 </footer>
 
-<!-- PHOTO ZOOM WINDOW -->
-
-<div class="lightbox" id="photoLightbox"
-onclick="closeZoom(event)">
-
-<button class="lightbox-close" type="button"
-onclick="closeZoom()" aria-label="Close">×</button>
-
+<div class="lightbox" id="lightbox" onclick="closeZoom(event)">
 <div class="zoom-controls">
-
-<button type="button" onclick="changeZoom(-0.5)"
-aria-label="Zoom out">−</button>
-
-<button type="button" onclick="resetZoom()"
-aria-label="Reset zoom">↺</button>
-
-<button type="button" onclick="changeZoom(0.5)"
-aria-label="Zoom in">+</button>
-
+<button onclick="zoomIn(event)">+</button>
+<button onclick="zoomOut(event)">−</button>
+<button onclick="resetZoom(event)">↺</button>
+<button onclick="closeZoom()">×</button>
 </div>
-
-<img id="zoomedPhoto" src="" alt="Zoomed Bindi Model"
-onclick="event.stopPropagation()">
-
-<div class="zoom-hint">
-Scroll mouse wheel to zoom in and out.
-Use + and − buttons or tap outside to close.
-</div>
-
+<img id="zoomImage" class="zoom-image" alt="Zoomed Product">
+<div class="zoom-help">Use mouse wheel or + / − to zoom. Drag the image to move. Press ESC to close.</div>
 </div>
 
 <script>
+const lightbox=document.getElementById("lightbox");
+const zoomImage=document.getElementById("zoomImage");
+let scale=1,posX=0,posY=0,dragging=false,startX=0,startY=0;
 
-let currentZoom = 1;
-
-function openZoom(photo){
-
-    const lightbox = document.getElementById("photoLightbox");
-    const zoomedPhoto = document.getElementById("zoomedPhoto");
-
-    zoomedPhoto.src = photo.src;
-    zoomedPhoto.alt = photo.alt;
-
-    currentZoom = 1;
-    zoomedPhoto.style.transform = "scale(1)";
-
-    lightbox.classList.add("active");
-    document.body.style.overflow = "hidden";
+function updateZoom(){
+zoomImage.style.transform=`translate(${posX}px,${posY}px) scale(${scale})`;
 }
-
-function applyZoom(){
-
-    const zoomedPhoto = document.getElementById("zoomedPhoto");
-
-    zoomedPhoto.style.transform = "scale(" + currentZoom + ")";
+function openZoom(img){
+zoomImage.src=img.src;
+zoomImage.alt=img.alt;
+scale=1;posX=0;posY=0;
+updateZoom();
+lightbox.classList.add("active");
 }
-
-function changeZoom(amount){
-
-    currentZoom = Math.min(
-        5,
-        Math.max(1, currentZoom + amount)
-    );
-
-    applyZoom();
-}
-
-function resetZoom(){
-
-    currentZoom = 1;
-    applyZoom();
-}
-
-/* MOUSE WHEEL ZOOM */
-
-const zoomedPhoto = document.getElementById("zoomedPhoto");
-
-zoomedPhoto.addEventListener("wheel",function(event){
-
-    event.preventDefault();
-    event.stopPropagation();
-
-    if(event.deltaY < 0){
-        currentZoom = Math.min(5,currentZoom + 0.25);
-    }else{
-        currentZoom = Math.max(1,currentZoom - 0.25);
-    }
-
-    applyZoom();
-
-},{passive:false});
-
-/* CLOSE PHOTO */
-
 function closeZoom(event){
-
-    if(event &&
-       event.target !== document.getElementById("photoLightbox")){
-        return;
-    }
-
-    document.getElementById("photoLightbox").classList.remove("active");
-
-    document.getElementById("zoomedPhoto").src = "";
-
-    document.body.style.overflow = "";
-
-    currentZoom = 1;
+if(event&&event.target!==lightbox)return;
+lightbox.classList.remove("active");
 }
-
-/* KEYBOARD CONTROLS */
-
-document.addEventListener("keydown",function(event){
-
-    const lightbox = document.getElementById("photoLightbox");
-
-    if(!lightbox.classList.contains("active")) return;
-
-    if(event.key === "Escape"){
-        closeZoom();
-    }
-
-    if(event.key === "+" || event.key === "="){
-        changeZoom(0.5);
-    }
-
-    if(event.key === "-"){
-        changeZoom(-0.5);
-    }
-
+function zoomIn(event){
+if(event)event.stopPropagation();
+scale=Math.min(scale+0.25,5);updateZoom();
+}
+function zoomOut(event){
+if(event)event.stopPropagation();
+scale=Math.max(scale-0.25,0.5);updateZoom();
+}
+function resetZoom(event){
+if(event)event.stopPropagation();
+scale=1;posX=0;posY=0;updateZoom();
+}
+lightbox.addEventListener("wheel",function(e){
+if(!lightbox.classList.contains("active"))return;
+e.preventDefault();
+scale=e.deltaY<0?Math.min(scale+0.15,5):Math.max(scale-0.15,0.5);
+updateZoom();
+},{passive:false});
+zoomImage.addEventListener("mousedown",function(e){
+if(scale<=1)return;
+dragging=true;
+startX=e.clientX-posX;
+startY=e.clientY-posY;
+zoomImage.style.cursor="grabbing";
+e.preventDefault();
 });
-
+window.addEventListener("mousemove",function(e){
+if(!dragging)return;
+posX=e.clientX-startX;
+posY=e.clientY-startY;
+updateZoom();
+});
+window.addEventListener("mouseup",function(){
+dragging=false;
+zoomImage.style.cursor="grab";
+});
+document.addEventListener("keydown",function(e){
+if(e.key==="Escape")lightbox.classList.remove("active");
+});
 </script>
-
 </body>
 </html>
