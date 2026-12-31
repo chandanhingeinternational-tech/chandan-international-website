@@ -4,122 +4,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Traditional Tikli Collection | Chandan International</title>
+<title>Traditional Tikli | Chandan International</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#fff8f5;
- color:#17233e;
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#222}
+header{background:#102b50;color:white;padding:16px 4%;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{width:65px;height:65px;object-fit:contain;background:white;border-radius:8px}
+.brand h1{margin:0;font-size:25px}
+.brand p{margin:5px 0 0;font-size:12px;letter-spacing:1.5px}
+nav{background:#173e6d;padding:13px 10px;text-align:center}
+nav a{color:white;text-decoration:none;margin:7px 12px;font-weight:bold;font-size:14px}
+nav a:hover{text-decoration:underline}
+.actions{text-align:center;padding:18px 8px}
+.btn{display:inline-block;padding:11px 17px;margin:5px;border-radius:6px;text-decoration:none;color:white;font-weight:bold}
+.whatsapp{background:#159b50}
+.email{background:#155a9b}
+.container{max-width:1150px;margin:auto;padding:15px}
+.breadcrumb{font-size:13px;color:#666;margin:10px 0 18px}
+h2{text-align:center;color:#173e6d;margin:15px 0 8px}
+.intro{text-align:center;color:#555;margin-bottom:25px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product{background:white;border-radius:10px;padding:13px;text-align:center;box-shadow:0 3px 12px #00000012}
+.product img{width:100%;height:280px;object-fit:contain;background:#f7f7f7;border-radius:7px;cursor:zoom-in}
+.product h3{font-size:17px;margin:12px 0 5px;color:#173e6d}
+.code{font-weight:bold;color:#b47700;font-size:15px}
+.page-nav{text-align:center;padding:25px 5px}
+.page-nav a{display:inline-block;background:#173e6d;color:white;text-decoration:none;padding:11px 20px;border-radius:6px;margin:5px}
+footer{background:#102b50;color:white;text-align:center;padding:20px;margin-top:25px;font-size:13px}
+
+/* Photo zoom viewer */
+#viewer{display:none;position:fixed;z-index:9999;inset:0;background:#000e;align-items:center;justify-content:center;flex-direction:column}
+#viewer img{max-width:90vw;max-height:75vh;object-fit:contain;transform:scale(1);cursor:grab;touch-action:none}
+.zoom-controls{margin:15px}
+.zoom-controls button,#close{border:0;border-radius:5px;padding:10px 15px;margin:4px;font-size:17px;cursor:pointer}
+#close{position:absolute;right:18px;top:15px}
+@media(max-width:750px){
+ .products{grid-template-columns:repeat(2,1fr);gap:12px}
+ .product img{height:210px}
+ nav a{display:inline-block;margin:7px}
 }
-header{
- background:#080d25;
- color:white;
- border-bottom:3px solid #d5a43b;
+@media(max-width:450px){
+ .products{grid-template-columns:1fr}
+ .product img{height:280px}
+ .brand h1{font-size:21px}
 }
-.header-main{
- max-width:1450px;
- margin:auto;
- padding:8px 14px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- flex-wrap:wrap;
+</style>
+</head>
+
+<body>
+
+<header>
+<img class="logo" src="chandan-logo.jpg" alt="Chandan International Logo">
+<div class="brand">
+<h1>Chandan International</h1>
+<p>IMPORT • EXPORT • GLOBAL TRADE</p>
+</div>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="consumer-products.html">Products</a>
+<a href="services.html">Services</a>
+<a href="business-enquiries.html">Business Inquiry</a>
+<a href="contact-us.html">Contact Us</a>
+</nav>
+
+<div class="actions">
+<a class="btn whatsapp" href="https://wa.me/919764409105" target="_blank">WhatsApp Inquiry</a>
+<a class="btn email" href="mailto:inquiry@chandaninternational.com?subject=Traditional%20Tikli%20Inquiry">Email Inquiry</a>
+</div>
+
+<main class="container">
+<div class="breadcrumb">
+Home / Products / Traditional Tikli
+</div>
+
+<h2>Traditional Tikli Collection</h2>
+<p class="intro">Explore our traditional and designer Tikli collection. Contact us for product details and bulk orders.</p>
+
+<div class="products">
+
+<div class="product">
+<img src="Bridal Tikli Portrait.png" alt="Bridal Tikli" onclick="openViewer(this)">
+<h3>Bridal Tikli</h3>
+<div class="code">CI-TT-001</div>
+</div>
+
+<div class="product">
+<img src="Classic Round Tikli Portrait.png" alt="Classic Round Tikli" onclick="openViewer(this)">
+<h3>Classic Round Tikli</h3>
+<div class="code">CI-TT-002</div>
+</div>
+
+<div class="product">
+<img src="Decorative Tikli Portrait.png" alt="Decorative Tikli" onclick="openViewer(this)">
+<h3>Decorative Tikli</h3>
+<div class="code">CI-TT-003</div>
+</div>
+
+<div class="product">
+<img src="Festive Tikli Portrait.png" alt="Festive Tikli" onclick="openViewer(this)">
+<h3>Festive Tikli</h3>
+<div class="code">CI-TT-004</div>
+</div>
+
+<div class="product">
+<img src="Floral Tikli Portrait.png" alt="Floral Tikli" onclick="openViewer(this)">
+<h3>Floral Tikli</h3>
+<div class="code">CI-TT-005</div>
+</div>
+
+<div class="product">
+<img src="Traditional Chandrakor Portrait.png" alt="Traditional Chandrakor" onclick="openViewer(this)">
+<h3>Traditional Chandrakor</h3>
+<div class="code">CI-TT-006</div>
+</div>
+
+</div>
+
+<div class="page-nav">
+<a href="multicolor-bindi.html">← Back</a>
+<a href="business-enquiries.html">Send Business Inquiry</a>
+<a href="earrings.html">Next →</a>
+<p>Page 8 of 11</p>
+</div>
+</main>
+
+<footer>
+© 2026 Chandan International. All Rights Reserved.
+</footer>
+
+<div id="viewer" onclick="backgroundClose(event)">
+<button id="close" onclick="closeViewer()">✕</button>
+<img id="zoomImage" alt="Zoomed product photo">
+<div class="zoom-controls">
+<button onclick="changeZoom(0.2)">＋</button>
+<button onclick="changeZoom(-0.2)">－</button>
+<button onclick="resetZoom()">Reset</button>
+</div>
+</div>
+
+<script>
+const viewer=document.getElementById("viewer");
+const zoomImage=document.getElementById("zoomImage");
+let scale=1, posX=0, posY=0, dragging=false, startX=0, startY=0;
+
+function openViewer(img){
+ zoomImage.src=img.src;
+ viewer.style.display="flex";
+ resetZoom();
 }
-.brand{
- display:flex;
- align-items:center;
- gap:10px;
- text-decoration:none;
+function closeViewer(){viewer.style.display="none"}
+function backgroundClose(e){if(e.target===viewer)closeViewer()}
+function changeZoom(amount){
+ scale=Math.max(1,Math.min(4,scale+amount));
+ applyZoom();
 }
-.brand-logo{
- width:170px;
- height:75px;
- object-fit:contain;
- background:white;
- border-radius:8px;
- padding:3px;
+function resetZoom(){
+ scale=1;posX=0;posY=0;applyZoom();
 }
-.brand-copy strong{
- display:block;
- font-size:15px;
- color:white;
+function applyZoom(){
+ zoomImage.style.transform=`translate(${posX}px,${posY}px) scale(${scale})`;
 }
-.brand-copy small{
- display:block;
- color:#e8c36a;
- font-size:11px;
- margin-top:5px;
- font-weight:bold;
-}
-nav{
- display:flex;
- align-items:center;
- justify-content:center;
- flex-wrap:wrap;
- gap:3px;
-}
-nav a{
- color:white;
- text-decoration:none;
- padding:9px 8px;
- font-size:12px;
- font-weight:bold;
- border-radius:5px;
-}
-nav a:hover{
- background:#d5a43b;
- color:#10152c;
-}
-.dropdown{position:relative}
-.dropdown-menu{
- display:none;
- position:absolute;
- top:100%;
- left:0;
- min-width:190px;
- max-height:350px;
- overflow:auto;
- background:white;
- border:1px solid #d5a43b;
- border-radius:7px;
- z-index:100;
-}
-.dropdown:hover .dropdown-menu,
-.dropdown:focus-within .dropdown-menu{display:block}
-.dropdown-menu a{
- display:block;
- color:#10245e;
- padding:9px 12px;
-}
-.contact-buttons{
- display:flex;
- gap:6px;
- flex-wrap:wrap;
-}
-.contact-buttons a{
- padding:10px;
- border-radius:7px;
- color:white;
- text-decoration:none;
- font-size:12px;
- font-weight:bold;
-}
-.whatsapp{background:#128c45}
-.email{background:#1746a2}
-.hero{
- background:linear-gradient(120deg,#160c1b,#2d111e,#160c1b);
- color:white;
- text-align:center;
- padding:12px;
- border-bottom:2px solid #d5a43b;
-}
-.hero h1{
- font-family:Georgia,serif;
- font-size:29px;
- margin:0;
-}
-.hero
+viewer.addEventListener("wheel",e=>{
+ if(viewer.style.display==="flex"){
+  e.preventDefault();
+  changeZoom(e.deltaY<0?0.15:-0.15);
+ }
+},{passive:false});
+
+zoomImage.addEventListener("pointerdown",e=>{
+ if(scale<=1)return;
+ dragging=true;
+ startX=e.clientX-posX;
+ startY=e.clientY-posY;
+ zoomImage.setPointerCapture(e.pointerId);
+ zoomImage.style.cursor="grabbing";
+});
+zoomImage.addEventListener("pointermove",e=>{
+ if(!dragging)return;
+ posX=e.clientX-startX;
+ posY=e.clientY-startY;
+ applyZoom();
+});
+zoomImage.addEventListener("pointerup",()=>{
+ dragging=false;
+ zoomImage.style.cursor="grab";
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeViewer();
+});
+</script>
+
+</body>
+</html>
