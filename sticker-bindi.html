@@ -9,17 +9,20 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#fff8f5;
  color:#17233e;
 }
+
 header{
  background:#080d25;
  color:white;
  border-bottom:3px solid #d5a43b;
 }
+
 .header-main{
  max-width:1450px;
  margin:auto;
@@ -30,12 +33,14 @@ header{
  gap:12px;
  flex-wrap:wrap;
 }
+
 .brand{
  display:flex;
  align-items:center;
  gap:10px;
  text-decoration:none;
 }
+
 .brand-logo{
  width:170px;
  height:75px;
@@ -44,11 +49,13 @@ header{
  border-radius:8px;
  padding:3px;
 }
+
 .brand-copy strong{
  display:block;
  font-size:16px;
  color:white;
 }
+
 .brand-copy small{
  display:block;
  color:#e8c36a;
@@ -56,6 +63,7 @@ header{
  margin-top:5px;
  font-weight:bold;
 }
+
 nav{
  display:flex;
  align-items:center;
@@ -63,6 +71,7 @@ nav{
  flex-wrap:wrap;
  gap:3px;
 }
+
 nav a{
  color:white;
  text-decoration:none;
@@ -71,11 +80,14 @@ nav a{
  font-weight:bold;
  border-radius:5px;
 }
+
 nav a:hover{
  background:#d5a43b;
  color:#10152c;
 }
+
 .dropdown{position:relative}
+
 .dropdown-menu{
  display:none;
  position:absolute;
@@ -90,23 +102,28 @@ nav a:hover{
  z-index:100;
  box-shadow:0 5px 15px #0003;
 }
+
 .dropdown:hover .dropdown-menu,
 .dropdown:focus-within .dropdown-menu,
 .dropdown-menu.show{display:block}
+
 .dropdown-menu a{
  display:block;
  color:#10245e;
  padding:9px 12px;
 }
+
 .dropdown-menu a:hover{
  background:#eee5d0;
  color:#713b32;
 }
+
 .contact-buttons{
  display:flex;
  gap:6px;
  flex-wrap:wrap;
 }
+
 .contact-buttons a{
  padding:10px 11px;
  border-radius:7px;
@@ -115,8 +132,10 @@ nav a:hover{
  font-size:12px;
  font-weight:bold;
 }
+
 .whatsapp{background:#128c45}
 .email{background:#1746a2}
+
 .hero{
  background:linear-gradient(120deg,#160c1b,#2d111e,#160c1b);
  color:white;
@@ -125,21 +144,25 @@ nav a:hover{
  border-top:1px solid #ffffff20;
  border-bottom:2px solid #d5a43b;
 }
+
 .hero h1{
  font-family:Georgia,serif;
  font-size:30px;
  margin:0;
 }
+
 .hero p{
  margin:6px 0 0;
  font-size:13px;
  color:#e5bd63;
 }
+
 main{
  max-width:1450px;
  margin:auto;
  padding:12px 18px 20px;
 }
+
 .breadcrumb{
  background:#eee9ff;
  padding:9px 12px;
@@ -147,24 +170,29 @@ main{
  font-size:12px;
  margin-bottom:14px;
 }
+
 .breadcrumb a{
  color:#10245e;
  font-weight:bold;
  text-decoration:none;
 }
+
 .heading{
  text-align:center;
  margin:12px 0;
 }
+
 .heading h2{
  font-size:27px;
  margin:0 0 5px;
  color:#10245e;
 }
+
 .heading p{
  font-size:13px;
  color:#555;
 }
+
 .top-controls{
  display:grid;
  grid-template-columns:1fr 2fr 1fr;
@@ -172,6 +200,7 @@ main{
  align-items:center;
  margin:12px 0 18px;
 }
+
 .top-controls a{
  display:block;
  text-align:center;
@@ -180,28 +209,33 @@ main{
  font-weight:bold;
  border-radius:8px;
 }
+
 .back{
  justify-self:start;
  background:#a81722;
  padding:10px 13px;
  font-size:12px;
 }
+
 .next{
  justify-self:end;
  background:#128a35;
  padding:10px 13px;
  font-size:12px;
 }
+
 .inquiry{
  background:#0753bd;
  padding:12px;
  font-size:13px;
 }
+
 .grid{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
  gap:18px;
 }
+
 .card{
  background:white;
  border:1px solid #dcd1cc;
@@ -211,6 +245,7 @@ main{
  overflow:hidden;
  box-shadow:0 3px 12px #00000016;
 }
+
 .photo-frame{
  width:100%;
  height:440px;
@@ -221,6 +256,7 @@ main{
  background:#f5efec;
  border-radius:10px;
 }
+
 .photo-frame img{
  display:block;
  width:100%;
@@ -229,6 +265,7 @@ main{
  object-position:center;
  cursor:zoom-in;
 }
+
 .card h3{
  display:inline-block;
  margin:10px 0 5px;
@@ -239,6 +276,7 @@ main{
  padding:8px 14px;
  font-size:14px;
 }
+
 .product-code{
  display:block;
  background:#fff2d9;
@@ -250,11 +288,13 @@ main{
  font-weight:bold;
  margin:7px 0;
 }
+
 .card p{
  font-size:12px;
  color:#555;
  margin:5px;
 }
+
 .page-number{
  text-align:center;
  font-size:14px;
@@ -262,6 +302,7 @@ main{
  color:#183b79;
  margin:20px 0;
 }
+
 .wholesale{
  text-align:center;
  background:#e9edfb;
@@ -269,8 +310,10 @@ main{
  border-radius:8px;
  margin:22px 0;
 }
+
 .wholesale h3{color:#183b79}
 .wholesale p{font-size:13px;color:#555}
+
 .wholesale a{
  display:inline-block;
  background:#1455c9;
@@ -281,6 +324,7 @@ main{
  font-weight:bold;
  font-size:12px;
 }
+
 footer{
  background:#09265d;
  color:white;
@@ -290,7 +334,8 @@ footer{
  line-height:1.8;
 }
 
-/* PHOTO ZOOM */
+/* FULL SCREEN PHOTO ZOOM */
+
 .lightbox{
  display:none;
  position:fixed;
@@ -303,7 +348,9 @@ footer{
  padding:70px 15px 45px;
  touch-action:none;
 }
+
 .lightbox.active{display:flex}
+
 .zoom-image{
  max-width:calc(100vw - 30px);
  max-height:calc(100vh - 120px);
@@ -317,7 +364,9 @@ footer{
  -webkit-user-drag:none;
  touch-action:none;
 }
+
 .zoom-image.dragging{cursor:grabbing}
+
 .zoom-bar{
  position:absolute;
  top:12px;
@@ -327,6 +376,7 @@ footer{
  gap:10px;
  z-index:3;
 }
+
 .zoom-bar button,.close{
  width:43px;
  height:43px;
@@ -338,12 +388,14 @@ footer{
  font-weight:bold;
  cursor:pointer;
 }
+
 .close{
  position:absolute;
  right:12px;
  top:12px;
  z-index:4;
 }
+
 .zoom-hint{
  position:absolute;
  bottom:12px;
@@ -353,11 +405,13 @@ footer{
  width:100%;
  padding:0 8px;
 }
+
 @media(max-width:1000px){
  .header-main{justify-content:center}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .photo-frame{height:380px}
 }
+
 @media(max-width:600px){
  .header-main{flex-direction:column}
  .brand-logo{width:125px;height:60px}
@@ -408,6 +462,7 @@ alt="Chandan International Company Logo">
 
 <div class="dropdown">
 <a href="consumer-products.html" id="productsToggle">Products ▼</a>
+
 <div class="dropdown-menu" id="productsMenu">
 <a href="consumer-products.html">All Products</a>
 <a href="sticker-bindi.html">Sticker Bindi</a>
@@ -467,17 +522,20 @@ Sticker Bindi
 
 <div class="top-controls">
 <a class="back" href="consumer-products.html">← Back</a>
+
 <a class="inquiry" href="business-enquiries.html">
 ✉ Send Business Inquiry
 </a>
+
 <a class="next" href="plain-bindi.html">Next →</a>
 </div>
 
 <div class="grid">
 
+<!-- MODEL 1 -->
 <div class="card">
 <div class="photo-frame">
-<img src="sticker-bindi-001.jpg"
+<img src="sticker-bindi-model-01.jpg"
 alt="Traditional Sticker Bindi"
 loading="eager"
 onclick="openZoom(this)">
@@ -487,9 +545,10 @@ onclick="openZoom(this)">
 <p>Traditional decorative sticker bindi design.</p>
 </div>
 
+<!-- MODEL 2 -->
 <div class="card">
 <div class="photo-frame">
-<img src="sticker-bindi-002.jpg"
+<img src="sticker-bindi-model-02.jpg"
 alt="Round Sticker Bindi"
 loading="eager"
 onclick="openZoom(this)">
@@ -499,9 +558,10 @@ onclick="openZoom(this)">
 <p>Beautiful round sticker bindi design.</p>
 </div>
 
+<!-- MODEL 3 -->
 <div class="card">
 <div class="photo-frame">
-<img src="sticker-bindi-003.jpg"
+<img src="sticker-bindi-model-03.jpg"
 alt="Maroon Sticker Bindi"
 loading="eager"
 onclick="openZoom(this)">
@@ -511,9 +571,10 @@ onclick="openZoom(this)">
 <p>Elegant maroon sticker bindi design.</p>
 </div>
 
+<!-- MODEL 4 -->
 <div class="card">
 <div class="photo-frame">
-<img src="sticker-bindi-004.jpg"
+<img src="sticker-bindi-model-04.jpg"
 alt="Stone Sticker Bindi"
 loading="eager"
 onclick="openZoom(this)">
@@ -523,9 +584,10 @@ onclick="openZoom(this)">
 <p>Attractive stone work sticker bindi.</p>
 </div>
 
+<!-- MODEL 5 -->
 <div class="card">
 <div class="photo-frame">
-<img src="sticker-bindi-005.jpg"
+<img src="sticker-bindi-model-05.jpg"
 alt="Designer Sticker Bindi"
 loading="eager"
 onclick="openZoom(this)">
@@ -535,9 +597,10 @@ onclick="openZoom(this)">
 <p>Beautiful designer sticker bindi pattern.</p>
 </div>
 
+<!-- MODEL 6 -->
 <div class="card">
 <div class="photo-frame">
-<img src="sticker-bindi-006.jpg"
+<img src="sticker-bindi-model-06.jpg"
 alt="Multicolor Sticker Bindi"
 loading="eager"
 onclick="openZoom(this)">
@@ -569,18 +632,21 @@ Email: inquiry@chandaninternational.com<br>
 © Chandan International. All Rights Reserved.
 </footer>
 
+<!-- PHOTO ZOOM WINDOW -->
+
 <div class="lightbox" id="lightbox">
 
 <button class="close" onclick="closeZoom()" aria-label="Close">×</button>
 
 <div class="zoom-bar">
-<button onclick="changeZoom(-0.25)">−</button>
-<button onclick="resetZoom()">↺</button>
-<button onclick="changeZoom(0.25)">+</button>
+<button onclick="changeZoom(-0.25)" aria-label="Zoom out">−</button>
+<button onclick="resetZoom()" aria-label="Reset zoom">↺</button>
+<button onclick="changeZoom(0.25)" aria-label="Zoom in">+</button>
 </div>
 
 <img id="zoomImage" class="zoom-image"
-alt="Zoomed Sticker Bindi Photo" draggable="false">
+alt="Zoomed Sticker Bindi Photo"
+draggable="false">
 
 <div class="zoom-hint">
 Mouse Wheel: Zoom In / Out |
@@ -629,15 +695,23 @@ function limitPan(){
   panY=0;
   return;
  }
+
  const maxX=Math.max(0,
  (zoomImage.offsetWidth*zoom-lightbox.clientWidth)/2);
+
  const maxY=Math.max(0,
  (zoomImage.offsetHeight*zoom-lightbox.clientHeight)/2);
+
  panX=Math.max(-maxX,Math.min(maxX,panX));
  panY=Math.max(-maxY,Math.min(maxY,panY));
 }
 
 function openZoom(img){
+ if(!img.complete || img.naturalWidth===0){
+  alert("This photo could not be loaded. Please check the image file.");
+  return;
+ }
+
  zoomImage.src=img.src;
  zoomImage.alt=img.alt;
  zoom=1;
@@ -686,6 +760,7 @@ lightbox.addEventListener("wheel",e=>{
 zoomImage.addEventListener("pointerdown",e=>{
  if(e.pointerType==="mouse"&&e.button!==0)return;
  if(zoom<=1)return;
+
  e.preventDefault();
  dragging=true;
  startX=e.clientX;
@@ -698,8 +773,10 @@ zoomImage.addEventListener("pointerdown",e=>{
 
 zoomImage.addEventListener("pointermove",e=>{
  if(!dragging)return;
+
  panX=originX+e.clientX-startX;
  panY=originY+e.clientY-startY;
+
  limitPan();
  applyTransform();
 });
@@ -712,11 +789,11 @@ function stopDrag(){
 zoomImage.addEventListener("pointerup",stopDrag);
 zoomImage.addEventListener("pointercancel",stopDrag);
 zoomImage.addEventListener("lostpointercapture",stopDrag);
-
 zoomImage.addEventListener("dragstart",e=>e.preventDefault());
 
 document.addEventListener("keydown",e=>{
  if(!lightbox.classList.contains("active"))return;
+
  if(e.key==="Escape")closeZoom();
  if(e.key==="+"||e.key==="=")changeZoom(0.25);
  if(e.key==="-")changeZoom(-0.25);
