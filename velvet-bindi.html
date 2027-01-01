@@ -8,26 +8,30 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#f7f8fc;
- color:#263044;
+ background:#f8f5f1;
+ color:#252525;
 }
+a{text-decoration:none}
+
+/* HEADER - NECKLACES STYLE */
 
 header{
- background:linear-gradient(120deg,#080e19,#17243b,#101827);
+ background:#071c49;
  color:white;
- border-bottom:3px solid #c9a24b;
+ border-bottom:4px solid #d6a64b;
 }
 
-.header-main{
+.header-top{
+ max-width:1400px;
+ margin:auto;
+ padding:12px 20px;
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:14px;
- padding:12px 3%;
  flex-wrap:wrap;
 }
 
@@ -35,77 +39,52 @@ header{
  display:flex;
  align-items:center;
  gap:12px;
- text-decoration:none;
- color:white;
 }
 
-.brand-logo{
- width:125px;
- height:70px;
+.brand img{
+ width:100px;
+ height:65px;
  object-fit:contain;
  background:white;
- border-radius:7px;
- padding:4px;
+ border-radius:5px;
+ padding:3px;
 }
 
-.brand-copy strong{
- display:block;
- font-size:17px;
- letter-spacing:.4px;
+.brand-name{
+ color:#ffffff;
+ font-size:22px;
+ font-weight:bold;
+ letter-spacing:.5px;
 }
 
-.brand-copy small{
- display:block;
- color:#e5bd63;
- font-size:10px;
+.brand-tagline{
+ color:#e6c16d;
+ font-size:12px;
+ font-weight:bold;
  margin-top:5px;
+ letter-spacing:.7px;
 }
 
 nav{
  display:flex;
+ flex-wrap:wrap;
  align-items:center;
  justify-content:center;
- gap:12px;
- flex-wrap:wrap;
+ gap:7px;
 }
 
 nav a{
  color:white;
- text-decoration:none;
+ border:1px solid #c9a34e;
+ padding:9px 10px;
+ border-radius:5px;
  font-size:12px;
  font-weight:bold;
- padding:8px 3px;
 }
 
-nav a:hover{color:#e5bd63}
-
-.dropdown{position:relative}
-
-.dropdown-menu{
- display:none;
- position:absolute;
- top:100%;
- left:0;
- background:white;
- min-width:190px;
- max-height:350px;
- overflow-y:auto;
- z-index:100;
- box-shadow:0 4px 14px #0003;
- border-radius:7px;
-}
-
-.dropdown-menu.show{display:block}
-
-.dropdown-menu a{
- display:block;
- color:#222;
- padding:10px 13px;
-}
-
-.dropdown-menu a:hover{
- background:#eef1f8;
- color:#183b79;
+nav a:hover{
+ background:#d6a64b;
+ color:#071c49;
 }
 
 .contact-buttons{
@@ -116,293 +95,321 @@ nav a:hover{color:#e5bd63}
 
 .contact-buttons a{
  color:white;
- text-decoration:none;
  padding:10px 12px;
- border-radius:6px;
+ border-radius:20px;
  font-size:12px;
  font-weight:bold;
 }
 
 .whatsapp{background:#159447}
-.email{background:#2455c5}
+.email{background:#176bc0}
 
-.contact-buttons a:hover{opacity:.85}
+/* MAROON TITLE BANNER */
 
-.hero{
+.page-title{
+ background:linear-gradient(110deg,#4b101d,#851f32,#4b101d);
  text-align:center;
- padding:17px 8px 20px;
- border-top:1px solid #ffffff20;
+ padding:27px 12px;
+ border-bottom:3px solid #d6a64b;
 }
 
-.hero h1{
+.page-title h1{
+ color:white;
  font-family:Georgia,serif;
- font-size:29px;
- margin:3px;
+ font-size:31px;
+ margin:0 0 9px;
 }
 
-.hero p{
- font-size:12px;
- color:#e5d7b4;
- margin:7px;
+.page-title p{
+ color:#f6dfb1;
+ font-size:14px;
+ margin:0;
 }
+
+/* MAIN CONTENT */
 
 main{
- max-width:1250px;
+ max-width:1350px;
  margin:auto;
- padding:14px 16px;
+ padding:20px;
 }
 
 .breadcrumb{
- background:#e9eefa;
- padding:11px 14px;
- border-radius:6px;
- font-size:12px;
- margin-bottom:16px;
+ font-size:13px;
+ color:#666;
+ margin-bottom:24px;
 }
 
-.breadcrumb a{
- color:#24477e;
- text-decoration:none;
-}
+.breadcrumb a{color:#8a2639}
 
 .heading{
  text-align:center;
- margin:15px 0;
+ margin-bottom:22px;
 }
 
 .heading h2{
- color:#183b79;
- margin:7px 0;
- font-size:25px;
+ color:#092b60;
+ font-size:27px;
+ margin:0 0 10px;
+ font-family:Georgia,serif;
 }
 
 .heading p{
- font-size:13px;
  color:#666;
+ font-size:14px;
+ line-height:1.6;
 }
+
+/* TOP BUTTONS */
 
 .top-controls{
  display:grid;
- grid-template-columns:105px 1fr 105px;
- gap:10px;
+ grid-template-columns:110px 1fr 110px;
+ gap:12px;
  align-items:center;
- margin:18px 0 20px;
+ margin:22px 0 27px;
 }
 
 .top-controls a{
+ display:block;
  text-align:center;
- text-decoration:none;
+ padding:13px 8px;
+ border-radius:7px;
  color:white;
+ font-size:14px;
  font-weight:bold;
- padding:11px 8px;
- border-radius:6px;
- font-size:12px;
 }
 
-.back{background:#9a303c}
-.inquiry{background:#1455c9}
-.next{background:#18864a}
+.back{
+ background:#781e30;
+}
+
+.inquiry{
+ background:#176bc0;
+}
+
+.next{
+ background:#168a45;
+}
+
+.top-controls a:hover{
+ filter:brightness(.88);
+}
+
+/* PRODUCT CARDS */
 
 .grid{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
- gap:18px;
+ gap:22px;
 }
 
 .card{
  background:white;
- border:1px solid #e1e3ed;
- border-radius:12px;
- padding:11px;
+ border:1px solid #e4d7ca;
+ border-radius:10px;
+ padding:12px;
  text-align:center;
- box-shadow:0 3px 12px #00000012;
+ box-shadow:0 4px 15px #00000012;
  overflow:hidden;
 }
 
 .photo-frame{
- height:310px;
- background:#fff;
- border-radius:8px;
- display:flex;
- align-items:center;
- justify-content:center;
+ width:100%;
+ height:400px;
+ background:#f7f3ef;
+ border-radius:7px;
  overflow:hidden;
+ display:flex;
+ justify-content:center;
+ align-items:center;
 }
 
 .photo-frame img{
  width:100%;
  height:100%;
  object-fit:contain;
- object-position:center;
  cursor:zoom-in;
 }
 
 .card h3{
- color:#253d72;
- font-size:16px;
- margin:12px 0 6px;
+ display:inline-block;
+ background:#781e30;
+ border:1px solid #d6a64b;
+ color:white;
+ border-radius:5px;
+ padding:10px 15px;
+ font-size:17px;
+ margin:15px 0 9px;
 }
 
 .product-code{
+ background:#f4ead8;
+ color:#713b24;
+ border-radius:4px;
  display:inline-block;
- background:#eaf2ff;
- color:#174c88;
  padding:8px 12px;
- border-radius:5px;
  font-size:13px;
  font-weight:bold;
- margin:8px 0;
+ margin:5px;
 }
 
-.card p{
- font-size:12px;
- color:#777;
+.description{
+ font-size:13px;
+ color:#666;
+ margin:8px 0 5px;
+ line-height:1.5;
 }
+
+/* PAGE NUMBER */
 
 .page-number{
  text-align:center;
- font-size:13px;
- color:#263e75;
- margin:22px;
-}
-
-.wholesale{
- text-align:center;
- background:#e9edfb;
- padding:20px;
- border-radius:8px;
- margin:22px 0;
-}
-
-.wholesale h3{color:#183b79}
-
-.wholesale p{
- font-size:13px;
- color:#555;
-}
-
-.wholesale a{
- display:inline-block;
- background:#1455c9;
- color:white;
- text-decoration:none;
- padding:11px 18px;
- border-radius:6px;
+ margin:25px 0;
  font-weight:bold;
- font-size:12px;
+ color:#444;
 }
+
+/* FOOTER */
 
 footer{
- background:#101b2d;
+ background:#071c49;
  color:white;
+ border-top:4px solid #d6a64b;
  text-align:center;
- padding:17px 10px;
- font-size:12px;
- margin-top:20px;
- line-height:1.8;
+ padding:22px 10px;
+ line-height:1.9;
+ font-size:13px;
 }
 
-/* PHOTO ZOOM */
+/* IMAGE ZOOM VIEWER */
 
 .lightbox{
  display:none;
  position:fixed;
  inset:0;
- z-index:9999;
- background:rgba(0,0,0,.96);
- align-items:center;
- justify-content:center;
- padding:70px 15px 45px;
- overflow:hidden;
- touch-action:none;
+ z-index:99999;
+ background:rgba(0,0,0,.97);
 }
 
-.lightbox.active{display:flex}
+.lightbox.active{display:block}
 
-.lightbox img{
- max-width:calc(100vw - 30px);
- max-height:calc(100vh - 120px);
- width:auto;
- height:auto;
- object-fit:contain;
- transform-origin:center center;
- user-select:none;
- -webkit-user-select:none;
- -webkit-user-drag:none;
+.viewer-top{
+ position:absolute;
+ top:12px;
+ left:12px;
+ right:12px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ z-index:5;
+}
+
+.zoom-buttons{
+ display:flex;
+ gap:7px;
+ align-items:center;
+}
+
+.viewer-top button{
+ width:43px;
+ height:43px;
+ border:0;
+ border-radius:6px;
+ background:white;
+ color:#111;
+ font-size:23px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.viewer-top .close{
+ background:#b91f36;
+ color:white;
+}
+
+.zoom-percent{
+ background:#263449;
+ color:white;
+ border-radius:5px;
+ padding:12px;
+ font-size:13px;
+}
+
+.viewer-area{
+ position:absolute;
+ inset:70px 0 42px;
+ overflow:hidden;
+ display:flex;
+ justify-content:center;
+ align-items:center;
  cursor:grab;
  touch-action:none;
 }
 
-.lightbox img.dragging{cursor:grabbing}
+.viewer-area.dragging{cursor:grabbing}
 
-.zoom-controls{
+#zoomImage{
  position:absolute;
- top:12px;
- left:50%;
- transform:translateX(-50%);
- display:flex;
- gap:10px;
- z-index:10001;
+ max-width:94%;
+ max-height:94%;
+ width:auto;
+ height:auto;
+ object-fit:contain;
+ user-select:none;
+ pointer-events:none;
+ -webkit-user-drag:none;
+ transform-origin:center center;
 }
 
-.zoom-controls button,.lightbox-close{
- border:0;
- border-radius:8px;
- background:white;
- color:#183b79;
- font-size:22px;
- font-weight:bold;
- width:43px;
- height:43px;
- cursor:pointer;
-}
-
-.lightbox-close{
+.viewer-hint{
  position:absolute;
- top:12px;
- right:12px;
- font-size:28px;
- z-index:10002;
-}
-
-.zoom-hint{
- position:absolute;
- bottom:12px;
+ bottom:10px;
  left:0;
- width:100%;
- text-align:center;
+ right:0;
  color:white;
  font-size:12px;
- padding:0 8px;
+ text-align:center;
+ padding:7px;
 }
 
-@media(max-width:950px){
- .header-main{justify-content:center}
+/* RESPONSIVE */
+
+@media(max-width:900px){
+ .header-top{justify-content:center}
+ nav{width:100%}
+ .contact-buttons{justify-content:center}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .photo-frame{height:300px}
+ .photo-frame{height:330px}
 }
 
 @media(max-width:600px){
- .header-main{
-  flex-direction:column;
-  padding:10px;
- }
- .brand-logo{width:105px;height:58px}
- .brand-copy strong{font-size:14px}
- nav{gap:8px}
- nav a{font-size:11px}
- .contact-buttons{width:100%;justify-content:center}
+ .brand img{width:75px;height:55px}
+ .brand-name{font-size:17px}
+ .brand-tagline{font-size:10px}
+ nav{gap:5px}
+ nav a{font-size:11px;padding:8px 7px}
+ .contact-buttons{width:100%}
  .contact-buttons a{flex:1;text-align:center}
- main{padding:9px}
- .heading h2{font-size:21px}
+ .page-title h1{font-size:23px}
+ main{padding:12px}
+ .heading h2{font-size:22px}
  .top-controls{
-  grid-template-columns:75px 1fr 75px;
+  grid-template-columns:72px 1fr 72px;
   gap:5px;
  }
- .top-controls a{font-size:10px;padding:10px 4px}
+ .top-controls a{font-size:11px;padding:11px 3px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:6px}
+ .photo-frame{height:230px}
+ .card h3{font-size:12px;padding:8px 5px}
+ .product-code{font-size:10px;padding:7px 4px}
+ .description{font-size:11px}
+}
+
+@media(max-width:380px){
  .grid{grid-template-columns:1fr}
- .photo-frame{height:390px}
- .hero h1{font-size:23px}
+ .photo-frame{height:340px}
 }
 </style>
 </head>
@@ -411,77 +418,48 @@ footer{
 
 <header>
 
-<div class="header-main">
+<div class="header-top">
 
-<a class="brand" href="index.html">
+<div class="brand">
+<img
+src="chandan-logo.jpg"
+alt="Chandan International Logo">
 
-<img class="brand-logo"
-src="./chandan-logo.jpg"
-alt="Chandan International Company Logo">
-
-<span class="brand-copy">
-<strong>CHANDAN INTERNATIONAL</strong>
-<small>IMPORT • EXPORT • GLOBAL TRADE</small>
-</span>
-
-</a>
+<div>
+<div class="brand-name">CHANDAN INTERNATIONAL</div>
+<div class="brand-tagline">IMPORT • EXPORT • GLOBAL TRADE</div>
+</div>
+</div>
 
 <nav>
-
 <a href="index.html">Home</a>
 <a href="about.html">About</a>
-
-<div class="dropdown">
-
-<a href="#" id="productsToggle">Products ▼</a>
-
-<div class="dropdown-menu" id="productsMenu">
-
-<a href="consumer-products.html">All Products</a>
-<a href="sticker-bindi.html">Sticker Bindi</a>
-<a href="plain-bindi.html">Plain Bindi</a>
-<a href="velvet-bindi.html">Velvet Bindi</a>
-<a href="fancy-bindi.html">Fancy Bindi</a>
-<a href="bridal-stone-bindi.html">Bridal Stone Bindi</a>
-<a href="chandra-kor-tikli.html">Chandra Kor Tikli</a>
-<a href="multicolor-bindi.html">Multicolor Bindi</a>
-<a href="traditional-tikli.html">Traditional Tikli</a>
-<a href="earrings.html">Earrings</a>
-<a href="necklaces.html">Necklaces</a>
-<a href="pendants.html">Pendants</a>
-
-</div>
-</div>
-
+<a href="consumer-products.html">Products ▾</a>
 <a href="services.html">Services</a>
 <a href="business-enquiries.html">Business Inquiry</a>
 <a href="contact-us.html">Contact Us</a>
-
 </nav>
 
 <div class="contact-buttons">
 
 <a class="whatsapp"
 href="https://wa.me/919764409105"
-target="_blank" rel="noopener">
-☎ WhatsApp Inquiry
+target="_blank"
+rel="noopener">
+☏ WhatsApp Inquiry
 </a>
 
 <a class="email"
-href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=inquiry%40chandaninternational.com"
-target="_blank" rel="noopener">
+href="mailto:inquiry@chandaninternational.com?subject=Velvet%20Bindi%20Product%20Inquiry">
 ✉ Email Inquiry
 </a>
 
 </div>
-
 </div>
 
-<div class="hero">
-
+<div class="page-title">
 <h1>Velvet Bindi Collection</h1>
 <p>Chandan International | Indian Traditional Products</p>
-
 </div>
 
 </header>
@@ -489,108 +467,111 @@ target="_blank" rel="noopener">
 <main>
 
 <div class="breadcrumb">
-
 <a href="index.html">Home</a> ›
 <a href="consumer-products.html">Products</a> ›
 <a href="fashion-accessories.html">Bindi & Jewellery</a> ›
 Velvet Bindi
-
 </div>
 
 <div class="heading">
-
 <h2>Our Velvet Bindi Collection</h2>
-
-<p>Explore our beautiful traditional, colourful and designer velvet bindi models.</p>
-
+<p>
+Explore our beautiful traditional, colourful and designer velvet bindi models.
+</p>
 </div>
 
-<!-- TOP BUTTONS ONLY -->
+<!-- BUTTONS ONLY AT TOP -->
 
 <div class="top-controls">
 
-<a class="back" href="plain-bindi.html">← Back</a>
+<a class="back" href="plain-bindi.html">
+← Back
+</a>
 
 <a class="inquiry" href="business-enquiries.html">
 ✉ Send Business Inquiry
 </a>
 
-<a class="next" href="fancy-bindi.html">Next →</a>
+<a class="next" href="fancy-bindi.html">
+Next →
+</a>
 
 </div>
+
+<!-- SIX VELVET BINDI MODELS -->
 
 <div class="grid">
 
 <div class="card">
 <div class="photo-frame">
-<img src="./Red%20Velvet%20Bindi%20Portrait.png"
-alt="Red Velvet Bindi"
-loading="eager"
-onclick="openZoom(this)">
-</div>
-<h3>Red Velvet Bindi</h3>
-<div class="product-code">CI Product Code: CI-VB-001</div>
-<p>Classic red velvet bindi designs.</p>
-</div>
-
-<div class="card">
-<div class="photo-frame">
-<img src="./Maroon%20Velvet%20Bindi%20Portrait.png"
-alt="Maroon Velvet Bindi"
-loading="eager"
-onclick="openZoom(this)">
-</div>
-<h3>Maroon Velvet Bindi</h3>
-<div class="product-code">CI Product Code: CI-VB-002</div>
-<p>Elegant maroon velvet bindi collection.</p>
-</div>
-
-<div class="card">
-<div class="photo-frame">
-<img src="./Black%20Velvet%20Bindi%20Portrait.png"
+<img
+src="Black Velvet Bindi Beauty Ad.png"
 alt="Black Velvet Bindi"
-loading="eager"
 onclick="openZoom(this)">
 </div>
 <h3>Black Velvet Bindi</h3>
-<div class="product-code">CI Product Code: CI-VB-003</div>
-<p>Beautiful black velvet bindi designs.</p>
+<div class="product-code">CI Product Code: CI-VB-001</div>
+<p class="description">Elegant black velvet bindi designs.</p>
 </div>
 
 <div class="card">
 <div class="photo-frame">
-<img src="./Green%20Velvet%20Bindi%20Portrait.png"
+<img
+src="Decorative Velvet Bindi Beauty Portrait.png"
+alt="Decorative Velvet Bindi"
+onclick="openZoom(this)">
+</div>
+<h3>Decorative Velvet Bindi</h3>
+<div class="product-code">CI Product Code: CI-VB-002</div>
+<p class="description">Beautiful decorative velvet bindi collection.</p>
+</div>
+
+<div class="card">
+<div class="photo-frame">
+<img
+src="Green Velvet Bindi Beauty Close-Up.png"
 alt="Green Velvet Bindi"
-loading="eager"
 onclick="openZoom(this)">
 </div>
 <h3>Green Velvet Bindi</h3>
+<div class="product-code">CI Product Code: CI-VB-003</div>
+<p class="description">Traditional green velvet bindi styles.</p>
+</div>
+
+<div class="card">
+<div class="photo-frame">
+<img
+src="Maroon Velvet Bindi Beauty Close-Up.png"
+alt="Maroon Velvet Bindi"
+onclick="openZoom(this)">
+</div>
+<h3>Maroon Velvet Bindi</h3>
 <div class="product-code">CI Product Code: CI-VB-004</div>
-<p>Traditional green velvet bindi styles.</p>
+<p class="description">Elegant maroon velvet bindi collection.</p>
 </div>
 
 <div class="card">
 <div class="photo-frame">
-<img src="./Multicolor%20Velvet%20Bindi%20Portrait.png"
-alt="Multicolor Velvet Bindi"
-loading="eager"
+<img
+src="Red Velvet Bindi Beauty Portrait.png"
+alt="Red Velvet Bindi"
 onclick="openZoom(this)">
 </div>
-<h3>Multicolor Velvet Bindi</h3>
+<h3>Red Velvet Bindi</h3>
 <div class="product-code">CI Product Code: CI-VB-005</div>
-<p>Colourful velvet bindi for festive occasions.</p>
+<p class="description">Classic red velvet bindi designs.</p>
 </div>
 
 <div class="card">
 <div class="photo-frame">
-<img src="./Designer%20Velvet%20Bindi%20Portrait.png"
-alt="Designer Velvet Bindi"
-loading="eager"
+<img
+src="Multicolor Velvet Floral Bindi.png"
+alt="Multicolor Velvet Floral Bindi"
 onclick="openZoom(this)">
 </div>
-<h3>Designer Velvet Bindi</h3>
+<h3>Multicolor Velvet Floral Bindi</h3>
 <div class="product-code">CI Product Code: CI-VB-006</div>
-<p>Decorative designer velvet bindi models.</p>
+<p class="description">Colourful velvet bindi for festive occasions.</p>
 </div>
 
 </div>
@@ -599,236 +580,181 @@ onclick="openZoom(this)">
 Page 3 of 11 — Velvet Bindi
 </div>
 
-<div class="wholesale">
-
-<h3>Wholesale Enquiries</h3>
-
-<p>Contact us for bulk orders and international export enquiries.</p>
-
-<a href="business-enquiries.html">
-Send Business Inquiry →
-</a>
-
-</div>
-
 </main>
 
 <footer>
-
 <strong>CHANDAN INTERNATIONAL</strong><br>
-IMPORT • EXPORT • GLOBAL TRADE<br><br>
-
+IMPORT • EXPORT • GLOBAL TRADE<br>
 WhatsApp: +91 97644 09105<br>
-Email: inquiry@chandaninternational.com<br><br>
-
-© Chandan International. All Rights Reserved.
-
+Email: inquiry@chandaninternational.com<br>
+© 2027 Chandan International | All Rights Reserved
 </footer>
 
-<!-- ZOOM WINDOW -->
+<!-- ZOOM IMAGE WINDOW -->
 
-<div class="lightbox" id="photoLightbox">
+<div class="lightbox" id="lightbox">
 
-<button class="lightbox-close"
-type="button"
-onclick="closeZoom()">
-×
-</button>
+<div class="viewer-top">
 
-<div class="zoom-controls">
+<div class="zoom-buttons">
+<button onclick="zoom(-0.25)">−</button>
+<button onclick="zoom(0.25)">+</button>
+<button onclick="resetZoom()">↺</button>
+<span class="zoom-percent" id="zoomPercent">100%</span>
+</div>
 
-<button type="button" onclick="changeZoom(0.5)">+</button>
-
-<button type="button" onclick="changeZoom(-0.5)">−</button>
-
-<button type="button" onclick="resetZoom()">↺</button>
+<button class="close" onclick="closeZoom()">×</button>
 
 </div>
 
-<img id="zoomedPhoto"
-src=""
-alt="Zoomed Velvet Bindi Photo"
-draggable="false">
+<div class="viewer-area" id="viewerArea">
+<img id="zoomImage" alt="Large Velvet Bindi">
+</div>
 
-<div class="zoom-hint">
-Mouse wheel or + / − to zoom. Drag to move. ESC to close.
+<div class="viewer-hint">
+Mouse Wheel: Zoom In / Out | Drag: Move Photo | + / −: Zoom
 </div>
 
 </div>
 
 <script>
 
-/* PRODUCTS DROPDOWN */
+const lightbox=document.getElementById("lightbox");
+const viewerArea=document.getElementById("viewerArea");
+const zoomImage=document.getElementById("zoomImage");
+const zoomPercent=document.getElementById("zoomPercent");
 
-const productsToggle=document.getElementById("productsToggle");
-const productsMenu=document.getElementById("productsMenu");
+let scale=1;
+let posX=0;
+let posY=0;
+let pointers=new Map();
+let startDistance=0;
+let startScale=1;
+let lastX=0;
+let lastY=0;
+let pinchCenter=null;
 
-productsToggle.addEventListener("click",function(e){
- e.preventDefault();
- e.stopPropagation();
- productsMenu.classList.toggle("show");
-});
-
-document.addEventListener("click",function(e){
- if(!e.target.closest(".dropdown")){
-  productsMenu.classList.remove("show");
- }
-});
-
-/* PHOTO ZOOM AND DRAG */
-
-let currentZoom=1;
-let panX=0;
-let panY=0;
-let dragging=false;
-let startX=0;
-let startY=0;
-let originX=0;
-let originY=0;
-
-const lightbox=document.getElementById("photoLightbox");
-const zoomedPhoto=document.getElementById("zoomedPhoto");
-
-function applyTransform(){
-
- zoomedPhoto.style.transform=
- "translate3d("+panX+"px,"+panY+"px,0) scale("+currentZoom+")";
-
-}
-
-function openZoom(photo){
-
- zoomedPhoto.src=photo.src;
- zoomedPhoto.alt=photo.alt;
-
- currentZoom=1;
- panX=0;
- panY=0;
- dragging=false;
-
+function openZoom(img){
+ zoomImage.src=img.src;
  lightbox.classList.add("active");
  document.body.style.overflow="hidden";
-
- applyTransform();
-
-}
-
-function changeZoom(amount){
-
- currentZoom=Math.max(1,Math.min(5,currentZoom+amount));
-
- if(currentZoom===1){
-  panX=0;
-  panY=0;
- }
-
- applyTransform();
-
-}
-
-function resetZoom(){
-
- currentZoom=1;
- panX=0;
- panY=0;
-
- applyTransform();
-
+ resetZoom();
 }
 
 function closeZoom(){
-
  lightbox.classList.remove("active");
- zoomedPhoto.src="";
  document.body.style.overflow="";
- resetZoom();
-
+ pointers.clear();
 }
 
-/* CLICK OUTSIDE PHOTO TO CLOSE */
+function updateZoom(){
+ scale=Math.max(1,Math.min(6,scale));
+ zoomImage.style.transform=
+ `translate(${posX}px,${posY}px) scale(${scale})`;
+ zoomPercent.textContent=Math.round(scale*100)+"%";
+}
 
-lightbox.addEventListener("click",function(e){
+function zoom(amount){
+ scale=Math.max(1,Math.min(6,scale+amount));
+ if(scale===1){posX=0;posY=0}
+ updateZoom();
+}
 
- if(e.target===lightbox){
-  closeZoom();
- }
+function resetZoom(){
+ scale=1;
+ posX=0;
+ posY=0;
+ updateZoom();
+}
 
-});
-
-/* MOUSE WHEEL ZOOM */
-
-lightbox.addEventListener("wheel",function(e){
-
- if(!lightbox.classList.contains("active"))return;
-
+viewerArea.addEventListener("wheel",function(e){
  e.preventDefault();
-
- changeZoom(e.deltaY<0?0.25:-0.25);
-
+ zoom(e.deltaY<0?0.2:-0.2);
 },{passive:false});
 
-/* MOUSE AND TOUCH DRAG */
-
-zoomedPhoto.addEventListener("pointerdown",function(e){
-
- if(currentZoom<=1)return;
-
- dragging=true;
-
- startX=e.clientX;
- startY=e.clientY;
-
- originX=panX;
- originY=panY;
-
- zoomedPhoto.classList.add("dragging");
-
- zoomedPhoto.setPointerCapture(e.pointerId);
-
+viewerArea.addEventListener("pointerdown",function(e){
  e.preventDefault();
+ viewerArea.setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
 
+ if(pointers.size===1){
+  lastX=e.clientX;
+  lastY=e.clientY;
+  viewerArea.classList.add("dragging");
+ }
+
+ if(pointers.size===2){
+  const pts=[...pointers.values()];
+  startDistance=Math.hypot(
+   pts[1].x-pts[0].x,
+   pts[1].y-pts[0].y
+  );
+  startScale=scale;
+  pinchCenter={
+   x:(pts[0].x+pts[1].x)/2,
+   y:(pts[0].y+pts[1].y)/2
+  };
+ }
 });
 
-zoomedPhoto.addEventListener("pointermove",function(e){
+viewerArea.addEventListener("pointermove",function(e){
+ if(!pointers.has(e.pointerId))return;
 
- if(!dragging)return;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
 
- panX=originX+(e.clientX-startX);
- panY=originY+(e.clientY-startY);
+ if(pointers.size===2){
+  const pts=[...pointers.values()];
+  const distance=Math.hypot(
+   pts[1].x-pts[0].x,
+   pts[1].y-pts[0].y
+  );
 
- applyTransform();
+  const center={
+   x:(pts[0].x+pts[1].x)/2,
+   y:(pts[0].y+pts[1].y)/2
+  };
 
+  if(startDistance>0){
+   scale=Math.max(1,Math.min(
+    6,startScale*distance/startDistance
+   ));
+  }
+
+  posX+=center.x-pinchCenter.x;
+  posY+=center.y-pinchCenter.y;
+  pinchCenter=center;
+  updateZoom();
+ }
+
+ else if(pointers.size===1 && scale>1){
+  posX+=e.clientX-lastX;
+  posY+=e.clientY-lastY;
+  lastX=e.clientX;
+  lastY=e.clientY;
+  updateZoom();
+ }
 });
 
-function stopDragging(){
-
- dragging=false;
-
- zoomedPhoto.classList.remove("dragging");
-
+function releasePointer(e){
+ pointers.delete(e.pointerId);
+ if(pointers.size<2)startDistance=0;
+ if(pointers.size===0){
+  viewerArea.classList.remove("dragging");
+ }
 }
 
-zoomedPhoto.addEventListener("pointerup",stopDragging);
-zoomedPhoto.addEventListener("pointercancel",stopDragging);
-
-/* KEYBOARD CONTROLS */
+viewerArea.addEventListener("pointerup",releasePointer);
+viewerArea.addEventListener("pointercancel",releasePointer);
 
 document.addEventListener("keydown",function(e){
-
  if(!lightbox.classList.contains("active"))return;
-
  if(e.key==="Escape")closeZoom();
-
- if(e.key==="+"||e.key==="=")changeZoom(0.5);
-
- if(e.key==="-")changeZoom(-0.5);
-
- if(e.key==="0")resetZoom();
-
+ if(e.key==="+" || e.key==="=")zoom(.25);
+ if(e.key==="-")zoom(-.25);
 });
 
-zoomedPhoto.addEventListener("dragstart",function(e){
- e.preventDefault();
+lightbox.addEventListener("click",function(e){
+ if(e.target===lightbox)closeZoom();
 });
 
 </script>
